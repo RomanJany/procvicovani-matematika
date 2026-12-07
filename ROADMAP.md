@@ -8,11 +8,11 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - Decision: git repository with `main`; each step on its own `step/<goal>` branch, one commit per unit
 - [ ] Practice loop: a random a × b problem shows with the input focused; the input accepts only digits; a correct answer shows the next problem without Enter; Enter clears the input
   - Decision: both factors are 2–10 (×1 skipped)
+  - Decision: a wrong answer turns the input red once it has as many digits as the answer; Enter clears it
+  - Decision: the same problem never comes up twice in a row (it may come back later in the round)
 - [ ] Timed round: a Start button begins the round and the timer; after 10 correct answers the time shows in seconds with 2 decimals, and a new round can be started
 
 ## Open questions
-- What should happen on a wrong answer: nothing until Enter clears it, or a visual hint once enough digits are typed? (practice loop step)
-- Can the same problem come up twice in a round, or only never twice in a row? (practice loop step)
 - What does the screen show during a round: progress like 3/10, a running timer, neither? (timed round step)
 
 ## Notes
