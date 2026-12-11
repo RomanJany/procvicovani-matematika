@@ -35,6 +35,11 @@ Pure functions for multiplication problems, with no React or UI code.
 - `generateProblem( previous? )`: random problem in the range that never repeats `previous`, in either order
 - `checkAnswer( problem, input )`: `'correct'`, `'incomplete'` while the digits can still become the answer, or `'wrong'` as soon as they can't
 
+## Round logic (`src/lib/round.ts`)
+Pure helpers for the timed round, with no React or UI code.
+- `ROUND_LENGTH`: correct answers needed to finish a round, 10
+- `formatSeconds( ms )`: a duration as Czech text with two decimals, e.g. `"12,35 s"`
+
 ## UI components (`src/components/ui/`)
 shadcn/ui components added with `npx shadcn@latest add <name>`. Generated code: change only when a component's look or behaviour must differ from shadcn's. One change to every added component: import `cn` from `@/lib/utils` instead of the `cn` package.
 - `button.tsx`: `Button` with `variant` and `size` props
