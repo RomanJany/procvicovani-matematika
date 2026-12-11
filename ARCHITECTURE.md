@@ -2,6 +2,9 @@
 
 Vite + React + TypeScript single-page app, styled with Tailwind v4 and shadcn/ui (Base UI primitives, `nova` preset). Imports use the `@/` alias for `src/`.
 
+## Deployment (`.github/workflows/deploy.yml`, `vite.config.ts`)
+Every push to `main` builds the app on GitHub Actions and publishes `dist/` on GitHub Pages at https://romanjany.github.io/procvicovani-matematika/. Vite's `base: './'` keeps asset paths relative, so the build works under that sub-path. `npm run preview -- --base /procvicovani-matematika/` (the `pages-preview` launch config) serves the build the same way locally.
+
 ## App (`src/App.tsx`)
 Root component and route table. `src/main.tsx` wraps it in react-router's `HashRouter`, so URLs look like `/#/nasobilka` and work on any static host.
 - `/`: Menu

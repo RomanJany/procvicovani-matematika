@@ -25,7 +25,7 @@ Single-page React app for practising the multiplication table. UI text is in Cze
 - [ ] The app is published on GitHub Pages
   - Decision: comes right after the Menu step, so the first published version has the menu
   - Decision: a GitHub Actions workflow builds and deploys `dist/` to Pages on every push to `main`; Vite `base` is `./`
-  - Decision (Menu review): check that the built `dist/index.html` links the favicon relative to the app, not as `/favicon.svg` from the site root, and fix it if not
+  - Decision (Menu review): check that the built `dist/index.html` links the favicon relative to the app, not as `/favicon.svg` from the site root, and fix it if not. Checked: with `base: './'` Vite writes `./favicon.svg`, so no change was needed
   - Decision: the developer creates an empty public repo on github.com and sets Settings → Pages → Source to "GitHub Actions"; Claude adds it as `origin` and pushes `main` (this step only)
   - Decision: the repository is https://github.com/RomanJany/procvicovani-matematika (created, empty)
   - Decision: commits use the GitHub noreply address (repo-local `user.email`); the author of the commits made before that is rewritten before the first push
@@ -46,10 +46,11 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - From an explore note: each problem type is a template with the maths apart from the texts, one parameter list per variant and several contexts with their own Czech text (mistr a učeň, malíři, bazén a dva přívody, bagry, babička a vnučka, tiskárny); variants: both work from the start, one works alone for z days and then both (together days t = (a − z)·b / (a + b)), both start and then one leaves; questions: days working together, total days from the start, or how long one would take alone (unknown in the denominator, harder); parameter sets come from trying every a, b, z in the context's range and keeping results that are whole or a fraction with a denominator up to 10 (for one starts alone with a ≤ 20 and b ≤ 40 that is 135 whole and 1166 fractions); texts have only numbers and units as slots, worded so the unit forms are den/dny/dní or hodinu/hodiny/hodin (za 6 dní, pracuje 3 dny), with a plural helper on `Intl.PluralRules('cs')` and gender fixed in each context's text, e.g. „Mistr udělá zakázku sám za 6 dní, učeň sám za 12 dní. Nejdřív pracuje 3 dny jen mistr, potom pokračují oba společně. Kolik dní pracují společně?“ (2); a test generates every template 1000 times and checks the answer, the ranges and that the text has no NaN or undefined
 - [ ] More word problem types on the same template system
   - From an explore note: age and more/less (Petr je o 3 roky starší než Jana, dohromady mají 27 let) and motion (two trains towards each other, catching up) as equations, heads and legs (slepice a králíci) and tickets for adults and children as systems; answer fields are labelled by meaning (Jana: ___ let), not x and y; numbers are generated backwards from realistic answers
+- [ ] A theme switch changes between light and dark
+  - From a note (noted during: Menu step)
 
 ## Open questions
 - What does the screen show during a round: progress like 3/10, a running timer, neither? (timed round step)
 
 ## Notes
 - Note: one-problem topics (equations, systems, word problems): a wrong answer turns red as in the practice loop and the child can fix it and try again; a „Ukázat řešení“ button shows the set-up equation and the result; after a correct answer or the shown solution, a „Další příklad“ button (or Enter) brings the next problem; difficulty has no setting: every problem comes from a random mix of forms and of whole and fraction results (from explore: equations and word problems)
-- Add theme switch (noted during: Menu step)

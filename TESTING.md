@@ -1,5 +1,12 @@
 # Testing
 
+## Published site
+### The site works on GitHub Pages
+- Start: https://romanjany.github.io/procvicovani-matematika/ after a push to `main` (the Actions run "Deploy to GitHub Pages" has finished)
+- Steps: look at the menu and the tab icon; open Malá násobilka; answer a problem; reload the page on `#/nasobilka`
+- Expected: the styled menu with the Geist font and the tab icon; the exercise works as on the dev server; the reload stays on Malá násobilka instead of a 404
+- Last tested: never
+
 ## Menu
 ### Menu shows the exercises
 - Start: open the app (`npm run dev`, http://localhost:5173)
