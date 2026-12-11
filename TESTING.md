@@ -1,0 +1,50 @@
+# Testing
+
+## Practice loop
+### Page opens with a problem and the input ready
+- Start: open the app (`npm run dev`, http://localhost:5173)
+- Steps: just look, and type a digit without clicking anywhere
+- Expected: a problem "a × b =" with both numbers from 2 to 10, and the input to its right on the same line; the digit appears in the input, because the input is focused
+- Last tested: never
+
+### Input stays focused after a click elsewhere
+- Start: the app open with a problem showing
+- Steps: click an empty spot on the page, then on the problem text, then type a digit each time without clicking the input
+- Expected: each digit appears in the input; the input never loses focus
+- Last tested: never
+
+### Only digits can be typed
+- Start: the app open with a problem showing
+- Steps: type letters, a minus sign, a dot, a comma, a space; then paste "1a2" into the input
+- Expected: letters and symbols don't appear; the paste leaves only "12"
+- Last tested: never
+
+### Correct answer moves on without Enter
+- Start: the app open with a problem showing, e.g. 8 × 2
+- Steps: type the correct answer digit by digit (1, then 6)
+- Expected: after the first digit the input shows "1" with a normal border; right after the last digit a new problem appears and the input is empty and still focused; no Enter needed
+- Last tested: never
+
+### Wrong digit turns the digits red right away
+- Start: the app open with a problem showing, e.g. 7 × 9 (= 63)
+- Steps: type 5
+- Expected: the typed digit turns red at once, without waiting for a second digit, while the input's border stays grey; typing 6 instead keeps the digit black, and 64 turns the digits red
+- Last tested: never
+
+### Enter clears the input
+- Start: the app open with some digits typed, red or not
+- Steps: press Enter
+- Expected: the input is empty; the same problem stays, and the next digit typed is black again unless it's wrong
+- Last tested: never
+
+### At most 3 digits
+- Start: the app open with a problem showing
+- Steps: type 9999
+- Expected: the input shows "999" in red
+- Last tested: never
+
+### The same problem never comes twice in a row
+- Start: the app open with a problem showing, e.g. 3 × 4
+- Steps: answer correctly many times in a row, watching each next problem
+- Expected: the next problem is never the same as the previous one, also not with the numbers swapped (4 × 3 never follows 3 × 4); a problem may come back later
+- Last tested: never
