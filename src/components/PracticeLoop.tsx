@@ -95,6 +95,7 @@ export function PracticeLoop() {
 
   return (
     <div className="flex items-center gap-4">
+      <title>Malá násobilka</title>
       <p className="text-6xl font-semibold tabular-nums">
         {problem.a} × {problem.b} =
       </p>

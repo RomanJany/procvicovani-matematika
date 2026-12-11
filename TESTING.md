@@ -1,8 +1,33 @@
 # Testing
 
+## Menu
+### Menu shows the exercises
+- Start: open the app (`npm run dev`, http://localhost:5173)
+- Steps: just look
+- Expected: the heading "Procvičování matematiky" and a big "Malá násobilka" button below it; the browser tab says "Procvičování matematiky"
+- Last tested: never
+
+### Choosing Malá násobilka opens it
+- Start: the menu
+- Steps: click "Malá násobilka"
+- Expected: the address ends with `#/nasobilka` and the tab says "Malá násobilka"; a "Menu" button in the top-left corner and a problem with the input focused in the middle
+- Last tested: never
+
+### Menu button and browser Back
+- Start: Malá násobilka open from the menu
+- Steps: click "Menu"; then press the browser's Back button
+- Expected: "Menu" shows the menu again; Back returns to Malá násobilka with a new problem and the input focused
+- Last tested: never
+
+### Unknown address goes to the menu
+- Start: any page of the app
+- Steps: change the address to end with `#/neexistuje` and press Enter
+- Expected: the menu shows and the address ends with `#/`
+- Last tested: never
+
 ## Practice loop
 ### Page opens with a problem and the input ready
-- Start: open the app (`npm run dev`, http://localhost:5173)
+- Start: open Malá násobilka from the menu
 - Steps: just look, and type a digit without clicking anywhere
 - Expected: a problem "a × b =" with both numbers from 2 to 10, and the input to its right on the same line; the digit appears in the input, because the input is focused
 - Last tested: never
