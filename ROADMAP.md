@@ -22,13 +22,14 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - Decision: the tab title is set per page with a React `<title>`: "Procvičování matematiky" on the menu (also the default in `index.html`), the exercise's title on its screen
   - Decision (review): the menu entries and the "Menu" button stay Base UI Buttons rendered as links, so screen readers announce them as buttons
   - Decision: a "Menu" button is always visible on an exercise screen, also mid-round
-- [ ] The app is published on GitHub Pages
+- [x] The app is published on GitHub Pages
   - Decision: comes right after the Menu step, so the first published version has the menu
   - Decision: a GitHub Actions workflow builds and deploys `dist/` to Pages on every push to `main`; Vite `base` is `./`
   - Decision (Menu review): check that the built `dist/index.html` links the favicon relative to the app, not as `/favicon.svg` from the site root, and fix it if not. Checked: with `base: './'` Vite writes `./favicon.svg`, so no change was needed
   - Decision: the developer creates an empty public repo on github.com and sets Settings → Pages → Source to "GitHub Actions"; Claude adds it as `origin` and pushes `main` (this step only)
   - Decision: the repository is https://github.com/RomanJany/procvicovani-matematika (created, empty)
   - Decision: commits use the GitHub noreply address (repo-local `user.email`); the author of the commits made before that is rewritten before the first push
+  - Decision (review): only the deploy job gets `pages: write` and `id-token: write`; the build job runs `npm run lint` before the build; CI uses the Node major in `.nvmrc`; `npm run preview:pages` builds before serving the sub-path preview
 - [ ] Timed round: a Start button begins the round and the timer; after 10 correct answers the time shows in seconds with 2 decimals, and a new round can be started
   - Decision: the button label stays "Start" (normal Czech too)
   - Decision: the menu item only opens the Malá násobilka screen; the Start button there starts the round and the timer
@@ -53,4 +54,3 @@ Single-page React app for practising the multiplication table. UI text is in Cze
 - What does the screen show during a round: progress like 3/10, a running timer, neither? (timed round step)
 
 ## Notes
-- Note: one-problem topics (equations, systems, word problems): a wrong answer turns red as in the practice loop and the child can fix it and try again; a „Ukázat řešení“ button shows the set-up equation and the result; after a correct answer or the shown solution, a „Další příklad“ button (or Enter) brings the next problem; difficulty has no setting: every problem comes from a random mix of forms and of whole and fraction results (from explore: equations and word problems)

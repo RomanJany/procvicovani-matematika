@@ -10,7 +10,7 @@
     {
       "name": "pages-preview",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "preview", "--", "--base", "/procvicovani-matematika/", "--port", "4173", "--strictPort"],
+      "runtimeArgs": ["run", "preview:pages", "--", "--port", "4173", "--strictPort"],
       "port": 4173
     }
   ]
