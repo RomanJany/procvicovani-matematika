@@ -35,7 +35,8 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - Decision: the menu item only opens the Malá násobilka screen; the Start button there starts the round and the timer
   - Decision: flow: choosing Malá násobilka shows a Start button; Start begins the round with the timer; after 10 correct answers a results page shows the time and "Zkusit znovu"
   - Decision: a `TimedRound` component wraps `PracticeLoop` and holds the phase, start time and count; `PracticeLoop` reports each correct answer through an `onCorrect` callback; `exercises.ts` shows `TimedRound`
-  - Decision: during the round only the progress shows (e.g. "3 / 10"); the time appears on the results page
+  - Decision: during the round only the progress shows; it counts the problem being solved, from "1 / 10" to "10 / 10"; the time appears on the results page
+  - Decision: the results are a screen of `TimedRound` at the same address (`#/nasobilka`), not their own route
   - Decision: the time is shown with a Czech decimal comma, e.g. "12,35 s" (`formatSeconds` in `src/lib/round.ts`)
 - [ ] Topic selection and exercise kinds
   - From an explore note: a start screen picks the topic (multiplication, division, equations, systems of equations, word problems); the practice loop is generalized so each topic supplies its problem text, its answer fields and its correctness check (such as an `Exercise` with `fields` and `isCorrect`); multiplication and division keep the timed round of 10 problems, while equations, systems and word problems show one problem at a time with no timer; the roadmap title and intro then describe a general maths practice app, not only the multiplication table
@@ -55,6 +56,5 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - From a note (noted during: Menu step)
 
 ## Open questions
-- Is the results page its own route (e.g. `#/nasobilka/vysledek`) or a screen inside the exercise? (timed round step)
 
 ## Notes

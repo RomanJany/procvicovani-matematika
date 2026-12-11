@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { PracticeLoop } from '@/components/PracticeLoop'
+import { TimedRound } from '@/components/TimedRound'
 
 /** One exercise the app offers: its address, its name and its screen. */
 export type ExerciseRoute = {
@@ -16,5 +16,5 @@ export type ExerciseRoute = {
  * the routes in App are built from this list.
  */
 export const exercises: ExerciseRoute[] = [
-  { path: '/nasobilka', title: 'Malá násobilka', Component: PracticeLoop },
+  { path: '/nasobilka', title: 'Malá násobilka', Component: TimedRound },
 ]

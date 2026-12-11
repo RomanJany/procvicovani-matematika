@@ -3,8 +3,8 @@
 ## Published site
 ### The site works on GitHub Pages
 - Start: https://romanjany.github.io/procvicovani-matematika/ after a push to `main` (the Actions run "Deploy to GitHub Pages" has finished)
-- Steps: look at the menu and the tab icon; open Malá násobilka; answer a problem; reload the page on `#/nasobilka`
-- Expected: the styled menu with the Geist font and the tab icon; the exercise works as on the dev server; the reload stays on Malá násobilka instead of a 404
+- Steps: look at the menu and the tab icon; open Malá násobilka, press Start and answer a problem; reload the page on `#/nasobilka`
+- Expected: the styled menu with the Geist font and the tab icon; the exercise works as on the dev server; the reload stays on Malá násobilka (back at its Start button) instead of a 404
 - Last tested: never
 
 ## Menu
@@ -17,13 +17,13 @@
 ### Choosing Malá násobilka opens it
 - Start: the menu
 - Steps: click "Malá násobilka"
-- Expected: the address ends with `#/nasobilka` and the tab says "Malá násobilka"; a "Menu" button in the top-left corner and a problem with the input focused in the middle
+- Expected: the address ends with `#/nasobilka` and the tab says "Malá násobilka"; a "Menu" button in the top-left corner and a big "Start" button in the middle
 - Last tested: never
 
 ### Menu button and browser Back
 - Start: Malá násobilka open from the menu
 - Steps: click "Menu"; then press the browser's Back button
-- Expected: "Menu" shows the menu again; Back returns to Malá násobilka with a new problem and the input focused
+- Expected: "Menu" shows the menu again; Back returns to Malá násobilka with its Start button
 - Last tested: never
 
 ### Unknown address goes to the menu
@@ -32,9 +32,40 @@
 - Expected: the menu shows and the address ends with `#/`
 - Last tested: never
 
+## Timed round
+### Start begins the round
+- Start: open Malá násobilka from the menu
+- Steps: click "Start" (or press Enter, since Start is focused)
+- Expected: "1 / 10" above a problem, the input focused; the clock starts now
+- Last tested: never
+
+### Counter shows the problem being solved
+- Start: a round just started ("1 / 10")
+- Steps: answer problems correctly one by one
+- Expected: after each correct answer the counter goes up by one: "2 / 10", "3 / 10" … and shows "10 / 10" on the last problem; wrong digits don't change it
+- Last tested: never
+
+### Results after 10 correct answers
+- Start: a round at "10 / 10"
+- Steps: answer the last problem correctly
+- Expected: the problem and input disappear; "Hotovo!" and "Čas: X,XX s" with a decimal comma and two decimals, about as long as the round took; a "Zkusit znovu" button, not focused, so a stray Enter does nothing
+- Last tested: never
+
+### Zkusit znovu starts a new round
+- Start: the results screen
+- Steps: click "Zkusit znovu"
+- Expected: a fresh round at "1 / 10" with the input focused; the next result times only this round
+- Last tested: never
+
+### Leaving mid-round
+- Start: a round at, say, "4 / 10"
+- Steps: click "Menu", then open Malá násobilka again
+- Expected: the Start button, not the old round; nothing from the left round is shown
+- Last tested: never
+
 ## Practice loop
 ### Page opens with a problem and the input ready
-- Start: open Malá násobilka from the menu
+- Start: open Malá násobilka from the menu and press Start
 - Steps: just look, and type a digit without clicking anywhere
 - Expected: a problem "a × b =" with both numbers from 2 to 10, and the input to its right on the same line; the digit appears in the input, because the input is focused
 - Last tested: never

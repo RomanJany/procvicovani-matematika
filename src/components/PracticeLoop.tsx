@@ -40,8 +40,9 @@ function toDigits(text: string): string {
  * Shows one a × b problem at a time with a digits-only input.
  * A correct answer moves straight to the next problem, without Enter;
  * Enter clears the input. The input stays focused at all times.
+ * `onCorrect` is called after each correct answer, e.g. to count them.
  */
-export function PracticeLoop() {
+export function PracticeLoop({ onCorrect }: { onCorrect?: () => void }) {
   const [problem, setProblem] = useState(() => generateProblem())
   const [value, setValue] = useState('')
 
@@ -51,6 +52,7 @@ export function PracticeLoop() {
     if (checkAnswer(problem, digits) === 'correct') {
       setProblem(generateProblem(problem))
       setValue('')
+      onCorrect?.()
     } else {
       setValue(digits)
     }

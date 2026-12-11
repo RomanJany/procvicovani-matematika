@@ -8,7 +8,7 @@ Every push to `main` lints and builds the app on GitHub Actions, on the Node maj
 ## App (`src/App.tsx`)
 Root component and route table. `src/main.tsx` wraps it in react-router's `HashRouter`, so URLs look like `/#/nasobilka` and work on any static host.
 - `/`: Menu
-- one route per entry in Exercises, its `Component` inside Exercise layout (now `/nasobilka`: Practice loop)
+- one route per entry in Exercises, its `Component` inside Exercise layout (now `/nasobilka`: Timed round)
 - any other path: redirects to `/`
 
 ## Exercises (`src/exercises.ts`)
@@ -24,9 +24,13 @@ Start screen with the tab title and heading "Procvičování matematiky" and one
 Frame for every exercise screen: sets the tab title, shows an always-visible "Menu" button in the top-left corner that goes back to `/`, and centers the exercise below.
 - `ExerciseLayout({ title, children })`: `title` is the tab title, `children` the exercise
 
+## Timed round (`src/components/TimedRound.tsx`)
+The Malá násobilka screen. Holds the round's phase (`ready` → `running` → `finished`), the number of solved problems and the time. `ready` shows a Start button; Start notes `performance.now()` and shows "1 / 10" (the problem being solved, counting from 1) above Practice loop; after `ROUND_LENGTH` correct answers it shows "Hotovo!", the time (`formatSeconds`) and "Zkusit znovu", which starts a new round. All at the same address.
+- `TimedRound()`: no props
+
 ## Practice loop (`src/components/PracticeLoop.tsx`)
 Shows one problem at a time, with a digits-only input (at most 3 digits) to its right that takes focus back whenever it loses it. The Czech keyboard's number row without Shift (`+ěščřžýáíé`) types digits too; other characters are blocked before they're inserted, so the cursor never jumps. Holds its own state: the current problem and the typed digits. Uses Problem logic on every keystroke: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter clears the input.
-- `PracticeLoop()`: no props
+- `PracticeLoop({ onCorrect? })`: `onCorrect` is called after each correct answer
 
 ## Problem logic (`src/lib/problem.ts`)
 Pure functions for multiplication problems, with no React or UI code.
