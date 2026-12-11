@@ -1,8 +1,6 @@
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
-
-/** The exercises the menu offers, in the order they're shown. */
-const exercises = [{ path: '/nasobilka', title: 'Malá násobilka' }]
+import { exercises } from '@/exercises'
 
 /** Start screen: a heading and one big button per exercise. */
 export function Menu() {

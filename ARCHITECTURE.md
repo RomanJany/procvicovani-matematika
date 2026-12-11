@@ -5,16 +5,21 @@ Vite + React + TypeScript single-page app, styled with Tailwind v4 and shadcn/ui
 ## App (`src/App.tsx`)
 Root component and route table. `src/main.tsx` wraps it in react-router's `HashRouter`, so URLs look like `/#/nasobilka` and work on any static host.
 - `/`: Menu
-- `/nasobilka`: Practice loop inside Exercise layout
+- one route per entry in Exercises, its `Component` inside Exercise layout (now `/nasobilka`: Practice loop)
 - any other path: redirects to `/`
 
+## Exercises (`src/exercises.ts`)
+The one list of exercises the app offers, in menu order. Menu and the routes in App are both built from it, so a new exercise is one entry here.
+- `ExerciseRoute`: `{ path, title, Component }`; `title` is the menu label and the tab title
+- `exercises`: the list, for now only Malá násobilka at `/nasobilka`
+
 ## Menu (`src/components/Menu.tsx`)
-Start screen with the heading "Procvičování matematiky" and one big link button per exercise. The exercises are a list in this file (`exercises`: `{ path, title }`); a new exercise needs an entry here and a route in App.
+Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
 - `Menu()`: no props
 
 ## Exercise layout (`src/components/ExerciseLayout.tsx`)
-Frame for every exercise screen: an always-visible "Menu" button in the top-left corner that goes back to `/`, and the exercise centered below.
-- `ExerciseLayout({ children })`: `children` is the exercise
+Frame for every exercise screen: sets the tab title, shows an always-visible "Menu" button in the top-left corner that goes back to `/`, and centers the exercise below.
+- `ExerciseLayout({ title, children })`: `title` is the tab title, `children` the exercise
 
 ## Practice loop (`src/components/PracticeLoop.tsx`)
 Shows one problem at a time, with a digits-only input (at most 3 digits) to its right that takes focus back whenever it loses it. The Czech keyboard's number row without Shift (`+ěščřžýáíé`) types digits too; other characters are blocked before they're inserted, so the cursor never jumps. Holds its own state: the current problem and the typed digits. Uses Problem logic on every keystroke: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter clears the input.
