@@ -2,6 +2,7 @@ import {
   useState,
   type ChangeEvent,
   type FocusEvent,
+  type InputEvent,
   type KeyboardEvent,
 } from 'react'
 import { Input } from '@/components/ui/input'
@@ -12,6 +13,30 @@ import { cn } from '@/lib/utils'
 const MAX_DIGITS = 3
 
 /**
+ * What the number row types on a Czech keyboard without Shift, keys 1 to 0.
+ * These count as the digits printed on the keys.
+ */
+const CZECH_NUMBER_ROW: Record<string, string> = {
+  '+': '1',
+  'ě': '2',
+  'š': '3',
+  'č': '4',
+  'ř': '5',
+  'ž': '6',
+  'ý': '7',
+  'á': '8',
+  'í': '9',
+  'é': '0',
+}
+
+/** Turns Czech number-row characters into digits and drops everything else. */
+function toDigits(text: string): string {
+  return Array.from(text, (char) => CZECH_NUMBER_ROW[char] ?? char)
+    .join('')
+    .replace(/\D/g, '')
+}
+
+/**
  * Shows one a × b problem at a time with a digits-only input.
  * A correct answer moves straight to the next problem, without Enter;
  * Enter clears the input. The input stays focused at all times.
@@ -20,15 +45,38 @@ export function PracticeLoop() {
   const [problem, setProblem] = useState(() => generateProblem())
   const [value, setValue] = useState('')
 
-  function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    // Drops anything that isn't a digit, also when text is pasted.
-    const digits = event.target.value.replace(/\D/g, '').slice(0, MAX_DIGITS)
+  /** Keeps at most MAX_DIGITS digits, or moves on when they're the answer. */
+  function applyInput(text: string) {
+    const digits = toDigits(text).slice(0, MAX_DIGITS)
     if (checkAnswer(problem, digits) === 'correct') {
       setProblem(generateProblem(problem))
       setValue('')
     } else {
       setValue(digits)
     }
+  }
+
+  function handleBeforeInput(event: InputEvent<HTMLInputElement>) {
+    // Digits go in as the browser inserts them. Anything else is stopped
+    // before it reaches the input, so the value never has to be rewritten
+    // and the cursor stays where it is. A Czech number-row character goes
+    // in as its digit instead.
+    if (/^\d+$/.test(event.data)) return
+    event.preventDefault()
+    const digits = toDigits(event.data)
+    if (digits === '') return
+    const input = event.currentTarget
+    const start = input.selectionStart ?? input.value.length
+    const end = input.selectionEnd ?? input.value.length
+    // maxLength only limits what the browser inserts itself, so check here.
+    if (input.value.length - (end - start) + digits.length > MAX_DIGITS) return
+    input.setRangeText(digits, start, end, 'end')
+    applyInput(input.value)
+  }
+
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    // Also filters what gets past handleBeforeInput, such as some pastes.
+    applyInput(event.target.value)
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -57,6 +105,7 @@ export function PracticeLoop() {
         maxLength={MAX_DIGITS}
         aria-label="Výsledek"
         value={value}
+        onBeforeInput={handleBeforeInput}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
         onBlur={handleBlur}

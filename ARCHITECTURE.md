@@ -6,7 +6,7 @@ Vite + React + TypeScript single-page app, styled with Tailwind v4 and shadcn/ui
 Root component, rendered by `src/main.tsx`. Shows Practice loop centered on the page. The Start button comes back in the timed-round step.
 
 ## Practice loop (`src/components/PracticeLoop.tsx`)
-Shows one problem at a time, with a digits-only input (at most 3 digits) to its right that takes focus back whenever it loses it. Holds its own state: the current problem and the typed digits. Uses Problem logic on every keystroke: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter clears the input.
+Shows one problem at a time, with a digits-only input (at most 3 digits) to its right that takes focus back whenever it loses it. The Czech keyboard's number row without Shift (`+ěščřžýáíé`) types digits too; other characters are blocked before they're inserted, so the cursor never jumps. Holds its own state: the current problem and the typed digits. Uses Problem logic on every keystroke: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter clears the input.
 - `PracticeLoop()`: no props
 
 ## Problem logic (`src/lib/problem.ts`)

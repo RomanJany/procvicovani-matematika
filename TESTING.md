@@ -19,6 +19,18 @@
 - Expected: letters and symbols don't appear; the paste leaves only "12"
 - Last tested: never
 
+### Czech number-row keys type digits
+- Start: the app open with a problem showing, on a Czech keyboard layout
+- Steps: answer with the number row without Shift, e.g. for 3 × 6 press the keys 1 and 8 (they type "+" and "á")
+- Expected: "1" and then "8" appear, and the next problem comes up; the numpad and Shift + number row work too
+- Last tested: never
+
+### A blocked character doesn't move the cursor
+- Start: the app open with "25" typed (a wrong answer)
+- Steps: click between 2 and 5 (or press Left once), type a letter, then press the 3 key
+- Expected: the letter doesn't appear and the cursor stays between 2 and 5; the 3 goes there, giving "235"
+- Last tested: never
+
 ### Correct answer moves on without Enter
 - Start: the app open with a problem showing, e.g. 8 × 2
 - Steps: type the correct answer digit by digit (1, then 6)
