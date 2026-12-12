@@ -30,13 +30,14 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - Decision: the repository is https://github.com/RomanJany/procvicovani-matematika (created, empty)
   - Decision: commits use the GitHub noreply address (repo-local `user.email`); the author of the commits made before that is rewritten before the first push
   - Decision (review): only the deploy job gets `pages: write` and `id-token: write`; the build job runs `npm run lint` before the build; CI uses the Node major in `.nvmrc`; `npm run preview:pages` builds before serving the sub-path preview
-- [ ] Timed round: a Start button begins the round and the timer; after 10 correct answers the time shows in seconds with 2 decimals, and a new round can be started
+- [x] Timed round: a Start button begins the round and the timer; after 10 correct answers the time shows in seconds with 2 decimals, and a new round can be started
   - Decision: the first button is labelled "Start"; the results page has a "Zkusit znovu" button that starts a new round
   - Decision: the menu item only opens the Malá násobilka screen; the Start button there starts the round and the timer
   - Decision: flow: choosing Malá násobilka shows a Start button; Start begins the round with the timer; after 10 correct answers a results page shows the time and "Zkusit znovu"
   - Decision: a `TimedRound` component wraps `PracticeLoop` and holds the phase, start time and count; `PracticeLoop` reports each correct answer through an `onCorrect` callback; `exercises.ts` shows `TimedRound`
   - Decision: during the round only the progress shows; it counts the problem being solved, from "1 / 10" to "10 / 10"; the time appears on the results page
   - Decision: the results are a screen of `TimedRound` at the same address (`#/nasobilka`), not their own route
+  - Decision (review): a new round's first problem may repeat the last problem of the round before; "never twice in a row" holds within a round
   - Decision: the time is shown with a Czech decimal comma, e.g. "12,35 s" (`formatSeconds` in `src/lib/round.ts`)
 - [ ] Topic selection and exercise kinds
   - From an explore note: a start screen picks the topic (multiplication, division, equations, systems of equations, word problems); the practice loop is generalized so each topic supplies its problem text, its answer fields and its correctness check (such as an `Exercise` with `fields` and `isCorrect`); multiplication and division keep the timed round of 10 problems, while equations, systems and word problems show one problem at a time with no timer; the roadmap title and intro then describe a general maths practice app, not only the multiplication table

@@ -16,15 +16,20 @@ export function TimedRound() {
   const [solved, setSolved] = useState(0)
   const [elapsedMs, setElapsedMs] = useState(0)
   const startedAt = useRef(0)
+  // The count the round logic uses. A ref, not the `solved` state, so two
+  // calls before React re-renders still both count; `solved` is for display.
+  const solvedCount = useRef(0)
 
   function start() {
     startedAt.current = performance.now()
+    solvedCount.current = 0
     setSolved(0)
     setPhase('running')
   }
 
   function handleCorrect() {
-    const next = solved + 1
+    solvedCount.current += 1
+    const next = solvedCount.current
     setSolved(next)
     if (next === ROUND_LENGTH) {
       setElapsedMs(performance.now() - startedAt.current)
