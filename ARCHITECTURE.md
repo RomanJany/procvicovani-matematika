@@ -30,7 +30,7 @@ One `Exercise` per topic, built from its logic module.
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
 - `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
 - `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
-- `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (joint work, ages, motion, counting; exported for the generator check), its text, the mixed-number hint when an answer can be a fraction, and the answers it asks for, stacked
+- `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (joint work, ages, motion, counting; exported for the generator check), its text, the mixed-number hint when an answer can be a fraction, the Nápověda (WordHints), and the answers it asks for, stacked
 
 ## Theme toggle (`src/components/ThemeToggle.tsx`)
 A button in the top-right corner (scrolling with the page) that switches between the light and the dark theme and saves the choice; it shows a moon in the light theme and a sun in the dark one, and pressing it doesn't move focus off the answers. Until a theme is chosen it follows changes of the system's preference, and it follows a choice made in another tab.
@@ -58,6 +58,10 @@ Shows one problem of a topic at a time with its answers, and holds the problem, 
 
 ## Mixed-number hint (`src/components/MixedNumberHint.tsx`)
 - `MixedNumberHint()`: the line "Zlomek piš jako smíšené číslo v základním tvaru, např. 3 1/2." shown by topics with fraction answers
+
+## Word hints (`src/components/WordHints.tsx`)
+The Nápověda for one word problem, shown by Slovní úlohy under the story.
+- `WordHints({ hints })`: a "Nápověda" button; each press shows one more hint as a numbered line drawn with MathText, and the button goes after the last one; no button when there are no hints; pressing it never takes focus from the answers; keyed by the problem's text, so a new problem starts with none shown
 
 ## Math text (`src/components/MathText.tsx`)
 Shows a formula from its `MathPart`s: text as it is, fractions with the numerator over the denominator and a fraction bar.

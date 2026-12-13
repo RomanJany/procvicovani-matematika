@@ -1,4 +1,5 @@
 import { MixedNumberHint } from '@/components/MixedNumberHint'
+import { WordHints } from '@/components/WordHints'
 import { checkEach } from '@/lib/answer'
 import type { Exercise } from '@/lib/exercise'
 import { agesTemplate } from '@/lib/ages'
@@ -16,8 +17,8 @@ export const TEMPLATES: WordTemplate[] = [
 ]
 
 /**
- * Slovní úlohy: one word problem at a time, its Czech text above the
- * answers it asks for, each labelled by meaning.
+ * Slovní úlohy: one word problem at a time, its Czech text and the
+ * Nápověda above the answers it asks for, each labelled by meaning.
  */
 export const wordProblems: Exercise<WordProblem> = {
   layout: 'stacked',
@@ -27,6 +28,8 @@ export const wordProblems: Exercise<WordProblem> = {
       <p className="text-left text-2xl leading-relaxed sm:text-3xl">{problem.text}</p>
       {/* Only when an answer can be a fraction. */}
       {problem.fields.some((field) => field.kind === 'fraction') && <MixedNumberHint />}
+      {/* Keyed by the text, so the next problem starts with no hints shown. */}
+      <WordHints key={problem.text} hints={problem.hints} />
     </div>
   ),
   fields: (problem) => problem.fields,

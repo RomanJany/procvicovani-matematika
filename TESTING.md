@@ -181,6 +181,30 @@
 - Expected: after 18 the highlight moves to "Děti:" by itself; after 25 the next problem appears and the counter goes up; no mixed-number hint and no − ␣ / keypad row for whole answers like these
 - Last tested: never
 
+### Nápověda shows one hint per press
+- Start: Slovní úlohy with an "o d let starší" problem, e.g. "Petr je o 6 let starší než Jana. Dohromady je jim 26 let." (reload until one appears)
+- Steps: press Nápověda three times
+- Expected: each press adds one numbered line under the story: "1. Řekněme, že Jana má x let.", "2. Petr je o 6 let starší, má tedy x + 6 let.", "3. Dohromady je jim 26 let: x + (x + 6) = 26"; after the third the button is gone; no hint gives the ages themselves
+- Last tested: never
+
+### Nápověda keeps the answers focused
+- Start: Slovní úlohy with an "o d let starší" problem
+- Steps: press Nápověda, then type the first answer on the keyboard (or tap the keypad on a phone)
+- Expected: the answer box keeps its highlight after the press, and the digits go straight into it
+- Last tested: never
+
+### The next problem starts without hints
+- Start: Slovní úlohy with an "o d let starší" problem and some hints shown
+- Steps: solve it
+- Expected: "Vyřešeno" goes up as usual, and the next problem shows no hints; if it is an "o d let starší" problem again, only the Nápověda button
+- Last tested: never
+
+### No Nápověda where a problem has no hints yet
+- Start: Slovní úlohy
+- Steps: go through problems of other kinds (joint work, "kolikrát starší", motion, counting)
+- Expected: no Nápověda button on them (until their hints are added)
+- Last tested: never
+
 ## Answer typing (Malá násobilka)
 ### Page opens with a problem and the answer ready
 - Start: open Malá násobilka from the menu and press Start
