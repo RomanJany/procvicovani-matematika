@@ -13,6 +13,11 @@ export function checkTyped(expected: string, input: string): AnswerStatus {
   return 'wrong'
 }
 
+/** checkTyped for each answer field: expected[i] against inputs[i]. */
+export function checkEach(expected: string[], inputs: string[]): AnswerStatus[] {
+  return expected.map((spelling, i) => checkTyped(spelling, inputs[i] ?? ''))
+}
+
 /** What a typed answer may hold: whole numbers only, or fractions too. */
 export type AnswerKind = 'whole' | 'fraction'
 

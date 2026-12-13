@@ -1,6 +1,6 @@
-# Malá násobilka trainer
+# Procvičování matematiky
 
-Single-page React app for practising the multiplication table. UI text is in Czech, code in English.
+Single-page React app for practising maths: the multiplication table, division, equations, systems of equations and word problems. UI text is in Czech, code in English.
 
 ## Steps
 - [x] Project scaffold runs in the browser: Vite + React + TypeScript + Tailwind v4 + shadcn/ui, showing a shadcn Button

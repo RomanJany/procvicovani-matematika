@@ -1,15 +1,17 @@
-import type { ComponentType } from 'react'
-import { DivisionLoop } from '@/components/DivisionLoop'
-import { PracticeLoop } from '@/components/PracticeLoop'
+import type { Exercise } from '@/lib/exercise'
+import { division } from '@/topics/division'
+import { multiplication } from '@/topics/multiplication'
 
-/** One exercise the app offers: its address, its name and its problems. */
+/** One exercise the app offers: its address, its name and its topic. */
 export type ExerciseRoute = {
   /** Route path, e.g. `/nasobilka`. */
   path: string
   /** Shown on the menu button and as the tab title. */
   title: string
-  /** Shows the problems one by one; App wraps it in a TimedRound. */
-  Loop: ComponentType<{ onCorrect: () => void }>
+  /** The topic's problems, answers and check. */
+  exercise: Exercise<unknown>
+  /** A timed round of 10 problems, or practice without a timer. */
+  timed: boolean
 }
 
 /**
@@ -17,6 +19,6 @@ export type ExerciseRoute = {
  * the routes in App are built from this list.
  */
 export const exercises: ExerciseRoute[] = [
-  { path: '/nasobilka', title: 'Malá násobilka', Loop: PracticeLoop },
-  { path: '/deleni', title: 'Dělení', Loop: DivisionLoop },
+  { path: '/nasobilka', title: 'Malá násobilka', exercise: multiplication, timed: true },
+  { path: '/deleni', title: 'Dělení', exercise: division, timed: true },
 ]

@@ -1,7 +1,5 @@
-import { checkTyped, type AnswerStatus } from '@/lib/answer'
-
 /** A multiplication problem: a × b. */
-export type Problem = { a: number; b: number }
+export type MultiplicationProblem = { a: number; b: number }
 
 export const MIN_FACTOR = 2
 export const MAX_FACTOR = 10
@@ -12,7 +10,7 @@ function randomFactor(): number {
 }
 
 /** True when q is p, or p with its factors swapped (3 × 4 and 4 × 3). */
-function isSameProblem(p: Problem, q: Problem): boolean {
+function isSameProblem(p: MultiplicationProblem, q: MultiplicationProblem): boolean {
   return (p.a === q.a && p.b === q.b) || (p.a === q.b && p.b === q.a)
 }
 
@@ -21,19 +19,10 @@ function isSameProblem(p: Problem, q: Problem): boolean {
  * Never repeats `previous`, in either order: after 3 × 4, neither
  * 3 × 4 nor 4 × 3 can come next.
  */
-export function generateProblem(previous?: Problem): Problem {
-  let problem: Problem
+export function generateMultiplication(previous?: MultiplicationProblem): MultiplicationProblem {
+  let problem: MultiplicationProblem
   do {
     problem = { a: randomFactor(), b: randomFactor() }
   } while (previous !== undefined && isSameProblem(problem, previous))
   return problem
-}
-
-/**
- * Compares the typed digits with a × b. The input is 'wrong' as soon as
- * it can no longer become the answer: for 7 × 9 = 63, "" and "6" are
- * 'incomplete', "63" is 'correct', and "5", "64" or "630" are 'wrong'.
- */
-export function checkAnswer(problem: Problem, input: string): AnswerStatus {
-  return checkTyped(String(problem.a * problem.b), input)
 }

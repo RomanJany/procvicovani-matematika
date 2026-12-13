@@ -8,13 +8,23 @@ Every push to `main` lints and builds the app on GitHub Actions, on the Node maj
 ## App (`src/App.tsx`)
 Root component and route table. `src/main.tsx` wraps it in react-router's `HashRouter`, so URLs look like `/#/nasobilka` and work on any static host.
 - `/`: Menu
-- one route per entry in Exercises, its `Component` inside Exercise layout (now `/nasobilka`: Timed round)
+- one route per entry in Exercises, inside Exercise layout (keyed by path, so each exercise has its own state): Timed round for a `timed` entry, Free practice otherwise
 - any other path: redirects to `/`
 
 ## Exercises (`src/exercises.ts`)
-The one list of exercises the app offers, in menu order. Menu and the routes in App are both built from it, so a new exercise is one entry here.
-- `ExerciseRoute`: `{ path, title, Loop }`; `title` is the menu label and the tab title, `Loop` shows the problems and App wraps it in a Timed round
-- `exercises`: the list: Malá násobilka at `/nasobilka` (Practice loop) and Dělení at `/deleni` (Division loop)
+The one list of exercises the app offers, in menu order. Menu and the routes in App are both built from it, so a new exercise is one entry here plus its topic.
+- `ExerciseRoute`: `{ path, title, exercise, timed }`; `title` is the menu label and the tab title, `exercise` the topic, `timed` picks a timed round of 10 or practice without a timer
+- `exercises`: the list (see Topics)
+
+## Exercise interface (`src/lib/exercise.ts`)
+The shape every topic has, as data, so one loop shows any topic. Types only.
+- `AnswerField`: `{ label?, unit?, kind }`, one answer the child types, e.g. `{ label: 'x =', kind: 'fraction' }`
+- `Exercise<P>`: `layout` (`'inline'`: answers follow the problem on one line; `'stacked'`: problem above, answers below), `generate( previous? )`, `render( problem )`, `fields( problem )` and `check( problem, inputs )` (one `AnswerStatus` per field)
+
+## Topics (`src/topics/`)
+One `Exercise` per topic, built from its logic module.
+- `multiplication.tsx`: `multiplication`, a × b with one whole answer, inline
+- `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
 
 ## Menu (`src/components/Menu.tsx`)
 Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
@@ -25,31 +35,34 @@ Frame for every exercise screen: sets the tab title, shows an always-visible "Me
 - `ExerciseLayout({ title, children })`: `title` is the tab title, `children` the exercise
 
 ## Timed round (`src/components/TimedRound.tsx`)
-The screen of a timed exercise. Holds the round's phase (`ready` → `running` → `finished`), the number of solved problems and the time. `ready` shows a Start button; Start notes `performance.now()` and shows "1 / 10" (the problem being solved, counting from 1) above the exercise's `Loop`; after `ROUND_LENGTH` correct answers it shows "Hotovo!", the time (`formatSeconds`) and "Zkusit znovu", which starts a new round. All at the same address.
-- `TimedRound({ Loop })`: `Loop` shows the problems and calls `onCorrect` after each correct answer
+The screen of a timed exercise. Holds the round's phase (`ready` → `running` → `finished`), the number of solved problems and the time. `ready` shows a Start button; Start notes `performance.now()` and shows "1 / 10" (the problem being solved, counting from 1) above Exercise loop; after `ROUND_LENGTH` correct answers it shows "Hotovo!", the time (`formatSeconds`) and "Zkusit znovu", which starts a new round. All at the same address.
+- `TimedRound({ exercise })`
 
-## Practice loop (`src/components/PracticeLoop.tsx`)
-Shows one problem at a time, with an answer input to its right that takes focus back whenever it loses it. Every edit goes through Typed answer: physical key presses via `keyFromKeyboard` and `applyKey` (kind `'whole'`), and on touch devices the on-screen Keypad below the problem; any other change to the input, such as a paste, is dropped. So digits only go in at the end, at most 3, and the caret and any selection are kept at the end. The phone's own keyboard stays closed (`inputMode="none"`), and the Keypad shows whenever the device has a touch screen (`any-pointer: coarse`). Holds its own state: the current problem and the typed text. Uses Problem logic on every key: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter or ↵ clears the input.
-- `PracticeLoop({ onCorrect? })`: `onCorrect` is called after each correct answer
+## Free practice (`src/components/FreePractice.tsx`)
+The screen of an exercise without a timer: Exercise loop for as long as the child likes, with "Vyřešeno: N" above it.
+- `FreePractice({ exercise })`
 
-## Division loop (`src/components/DivisionLoop.tsx`)
-Shows one `dividend : divisor` problem at a time, answered in Fraction boxes. The answer is a focusable box (not an input, so a phone never opens its own keyboard) that takes focus back whenever it loses it; typing goes through `keyFromKeyboard` and `applyKey` (kind `'fraction'`), and on touch devices through the Keypad with its − ␣ / row. A correct answer shows the next problem right away, a wrong one turns the digits red, and Enter or ↵ clears the answer.
-- `DivisionLoop({ onCorrect? })`: `onCorrect` is called after each correct answer
+## Exercise loop (`src/components/ExerciseLoop.tsx`)
+Shows one problem of a topic at a time with its answers, and holds the problem, the typed text of each answer and which answer is active. The problem and its answers sit in one focusable box (not inputs, so a phone never opens its own keyboard) that takes focus back whenever it loses it. Physical keys go through `keyFromKeyboard` and `applyKey` into the active answer, and on touch devices (`any-pointer: coarse`) the Keypad below does the same, with the − ␣ / row when the active answer is a fraction. An answer that becomes correct hands over to the next open one; when all are correct the next problem appears right away, without Enter. A wrong answer turns its digits red; Enter or ↵ clears the active answer; Tab, Shift+Tab or a click picks another answer.
+- `ExerciseLoop({ exercise, onCorrect? })`: `onCorrect` is called after each fully solved problem
+
+## Answer box (`src/components/AnswerBox.tsx`)
+Displays one typed answer; it holds no state and doesn't handle typing.
+- `AnswerBox({ kind, text, wrong, focused })`: one box for a whole number (highlighted while `focused`), or Fraction boxes for a fraction
 
 ## Keypad (`src/components/Keypad.tsx`)
 On-screen keypad for typing answers on phones and tablets; it holds no state.
-- `Keypad({ kind, onKey, onEnter })`: phone-style 1–9, then ⌫ 0 ↵ (lucide icons Delete and CornerDownLeft; ␣ is the Space icon), plus a top row − ␣ / when `kind` is `'fraction'`; each key calls `onKey` with an `AnswerKey`, ↵ calls `onEnter`, and pressing a key doesn't move focus off the answer input
+- `Keypad({ kind, onKey, onEnter })`: phone-style 1–9, then ⌫ 0 ↵ (lucide icons Delete and CornerDownLeft; ␣ is the Space icon), plus a top row − ␣ / when `kind` is `'fraction'`; each key calls `onKey` with an `AnswerKey`, ↵ calls `onEnter`, and pressing a key doesn't move focus off the answers
 
 ## Fraction boxes (`src/components/FractionBoxes.tsx`)
 Displays a typed fraction answer; it holds no state and doesn't handle typing.
 - `FractionBoxes({ text, wrong, focused })`: a minus when negative, the whole-part box, and the numerator over the denominator with a fraction bar; the box the next digit goes into is highlighted while `focused`, and `wrong` turns the digits red
 
-## Problem logic (`src/lib/problem.ts`)
+## Multiplication logic (`src/lib/multiplication.ts`)
 Pure functions for multiplication problems, with no React or UI code.
-- `Problem`: `{ a, b }`, meaning a × b
+- `MultiplicationProblem`: `{ a, b }`, meaning a × b
 - `MIN_FACTOR`, `MAX_FACTOR`: the factor range, 2–10
-- `generateProblem( previous? )`: random problem in the range that never repeats `previous`, in either order
-- `checkAnswer( problem, input )`: the typed digits checked against `a × b` through Typed answer's `checkTyped`
+- `generateMultiplication( previous? )`: random problem in the range that never repeats `previous`, in either order
 
 ## Division logic (`src/lib/division.ts`)
 Pure functions for division problems, with no React or UI code.
@@ -67,6 +80,7 @@ Pure helpers for the timed round, with no React or UI code.
 Edits and checks the typed answer text for every kind of answer, with no React or UI code. Both the physical keyboard and the on-screen keypad go through `applyKey`.
 - `AnswerStatus`: `'incomplete' | 'correct' | 'wrong'`
 - `checkTyped( expected, input )`: `'correct'` on an exact match, `'incomplete'` while `expected` still starts with the input, otherwise `'wrong'`
+- `checkEach( expected, inputs )`: `checkTyped` for each answer field
 - `AnswerKind`: `'whole'` (digits only) or `'fraction'` (also `-`, space and `/`)
 - `AnswerKey`: a digit, `'-'`, `' '`, `'/'` or `'Backspace'`
 - `applyKey( text, key, kind )`: the text after one key press, edited only at its end; a key that isn't allowed there leaves it unchanged (at most 3 digits per part, `-` only first, one space before `/`, one `/`)
@@ -82,7 +96,6 @@ Exact fractions for answers that aren't whole numbers, with no React or UI code 
 ## UI components (`src/components/ui/`)
 shadcn/ui components added with `npx shadcn@latest add <name>`. Generated code: change only when a component's look or behaviour must differ from shadcn's. One change to every added component: import `cn` from `@/lib/utils` instead of the `cn` package.
 - `button.tsx`: `Button` with `variant` and `size` props
-- `input.tsx`: `Input`, a styled `<input>`; `aria-invalid` gives it a red border
 
 ## Utilities (`src/lib/utils.ts`)
 - `cn(...classes)`: merges Tailwind class names (re-exported from shadcn's `cn` package)

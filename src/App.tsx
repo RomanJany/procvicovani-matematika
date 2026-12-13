@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { ExerciseLayout } from '@/components/ExerciseLayout'
+import { FreePractice } from '@/components/FreePractice'
 import { Menu } from '@/components/Menu'
 import { TimedRound } from '@/components/TimedRound'
 import { exercises } from '@/exercises'
@@ -8,7 +9,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Menu />} />
-      {exercises.map(({ path, title, Loop }) => (
+      {exercises.map(({ path, title, exercise, timed }) => (
         <Route
           key={path}
           path={path}
@@ -18,7 +19,7 @@ function App() {
             // round would carry over when the address switches straight to
             // another exercise.
             <ExerciseLayout key={path} title={title}>
-              <TimedRound Loop={Loop} />
+              {timed ? <TimedRound exercise={exercise} /> : <FreePractice exercise={exercise} />}
             </ExerciseLayout>
           }
         />

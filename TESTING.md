@@ -94,22 +94,22 @@
 - Expected: the minus after a digit, the second space and the slash right after a space type nothing; the answer shows 7 in the whole-part box with the numerator highlighted
 - Last tested: never
 
-## Practice loop
+## Answer typing (Malá násobilka)
 ### Page opens with a problem and the input ready
 - Start: open Malá násobilka from the menu and press Start
 - Steps: just look, and type a digit without clicking anywhere
-- Expected: a problem "a × b =" with both numbers from 2 to 10, and the input to its right on the same line; the digit appears in the input, because the input is focused
+- Expected: a problem "a × b =" with both numbers from 2 to 10, and the answer box to its right on the same line, highlighted; the digit appears in the box, because the answer has the focus
 - Last tested: never
 
-### Input stays focused after a click elsewhere
+### The answer stays focused after a click elsewhere
 - Start: the app open with a problem showing
-- Steps: click an empty spot on the page, then on the problem text, then type a digit each time without clicking the input
-- Expected: each digit appears in the input; the input never loses focus
+- Steps: click an empty spot on the page, then on the problem text, then type a digit each time without clicking the answer box
+- Expected: each digit appears in the answer box, which stays highlighted
 - Last tested: never
 
 ### Only digits can be typed
 - Start: the app open with a problem showing
-- Steps: type letters, a minus sign, a dot, a comma, a space; then paste "12" into the input
+- Steps: type letters, a minus sign, a dot, a comma, a space; then press Ctrl+V with "12" copied
 - Expected: letters and symbols don't appear, and the paste doesn't either: only digit keys (and the keypad) type
 - Last tested: never
 
@@ -121,8 +121,8 @@
 
 ### New digits always go at the end
 - Start: the app open with "25" typed (a wrong answer)
-- Steps: click between 2 and 5 (or press Left once), then press the 3 key; then press Ctrl+A; then press Backspace twice
-- Expected: the caret jumps back to the end after the click, and the 3 goes at the end, giving "253"; Ctrl+A selects nothing; each Backspace removes the last digit, leaving "2"
+- Steps: click between 2 and 5 (or press Left once), then press the 3 key; then press Backspace twice
+- Expected: there is no caret to move, and the 3 goes at the end, giving "253"; each Backspace removes the last digit, leaving "2"
 - Last tested: never
 
 ### Correct answer moves on without Enter
@@ -168,10 +168,10 @@
 - Expected: "2" appears in red; ⌫ removes it; ↵ clears the "1"; after 1 and 5 the next problem appears with an empty input and the counter goes up
 - Last tested: never
 
-### Tapping the keypad keeps focus on the input
+### Tapping the keypad keeps focus on the answer
 - Start: a phone or tablet with a problem showing
 - Steps: tap several keypad keys, then type on a connected physical keyboard if there is one
-- Expected: the tapped key never stays highlighted as focused, the input keeps its focus ring, and physical typing still goes into the input
+- Expected: the tapped key never stays highlighted as focused, the answer box keeps its highlight, and physical typing still goes into it
 - Last tested: never
 
 ### Switching straight to another exercise mid-round
