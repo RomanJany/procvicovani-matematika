@@ -30,7 +30,7 @@ One `Exercise` per topic, built from its logic module.
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
 - `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
 - `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
-- `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (exported for the generator check) (its text and the mixed-number hint), with the answers it asks for, stacked
+- `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (joint work, ages, motion, counting; exported for the generator check), its text, the mixed-number hint when an answer can be a fraction, and the answers it asks for, stacked
 
 ## Menu (`src/components/Menu.tsx`)
 Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
@@ -109,8 +109,27 @@ The joint-work template: A alone takes a days (or hours), B alone b. Six context
 - parameter sets come from trying every a, b, z in the context's range and keeping positive answers that are whole or have a denominator up to 10, computed once per context and question
 - `jointWorkTemplate`: a random context, a question that has parameter sets there, and a random parameter set, about half with a whole answer; one fraction answer "Počet dní:" or "Počet hodin:"
 
+## Age problems (`src/lib/ages.ts`)
+The ages template, solved with an equation; every age asked for is at least 5, so "let" fits after the answer.
+- older by d with the sum of both ages (two siblings, either older), or k times older now and m times older in n years (a parent or grandparent and a child, worked backwards from the child's age so n is whole and the gap realistic)
+- `agesTemplate`: two whole answers labelled by name, e.g. "Jana:" … "let"
+
+## Motion problems (`src/lib/motion.ts`)
+The motion template, solved with an equation.
+- towards each other (trains, cyclists, walkers): worked backwards from a meeting time of 1/2–5 hours, so the distance is whole; asks for the time or the first one's distance
+- catching up (walker and cyclist, cyclist and car, lorry and car): the slower leaves 1–3 hours earlier; time v1·z / (v2 − v1) up to 6 hours with a denominator up to 10; asks for the time or the distance from the start
+- `motionTemplate`: one answer, "Počet hodin:" (fraction) or "Počet km:" (whole)
+
+## Counting problems (`src/lib/counting.ts`)
+The counting template, solved with a system of two equations.
+- heads and legs (slepice a králíci, pštrosi a ovce, auta a motorky), 3–20 of each kind
+- tickets for adults and children (kino, ZOO, divadlo, aquapark), 2–30 of each, prices in multiples of 10 Kč
+- `countingTemplate`: two whole answers labelled by meaning, e.g. "Dospělí:" and "Děti:"
+
 ## Czech units (`src/lib/czech.ts`)
-- `UnitForms`, `DAYS` (den / dny / dní), `HOURS` (hodinu / hodiny / hodin)
+- `UnitForms`, `DAYS` (den / dny / dní), `HOURS` (hodinu / hodiny / hodin), `YEARS` (rok / roky / let)
+- `TIMES`: 2–6 as "dvakrát" … "šestkrát"
+- `formatCrowns( amount )`: e.g. "6 900 Kč" with Czech digit grouping
 - `withUnit( n, forms )`: the number and the right form via `Intl.PluralRules('cs')`, joined by a non-breaking space, e.g. "3 dny"
 
 ## Formula formatting (`src/lib/formula.ts`)

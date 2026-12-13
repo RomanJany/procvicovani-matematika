@@ -169,6 +169,18 @@
 - Expected: all six stories and all question kinds turn up (together from the start, one starts alone, one leaves, how long one would take alone); numbers and units agree in Czech ("1 den", "3 dny", "5 dní", "1 hodinu", "2 hodiny", "6 hodin") and never split across two lines; no "NaN" or "undefined"; the faster one (mistr, velký bagr, babička, nová tiskárna) is always faster
 - Last tested: never
 
+### Age, motion and counting problems
+- Start: Slovní úlohy open
+- Steps: go through about 30 problems, solving a few of each kind
+- Expected: besides joint work there are age problems ("Petr je o 3 roky starší než Jana…", "Otec je třikrát starší než syn…") with two answers labelled by name and "let" after them; motion problems (towards each other, catching up) asking "Počet hodin:" or "Počet km:"; and heads-and-legs or ticket problems with two answers such as "Slepice:" and "Králíci:" or "Dospělí:" and "Děti:"; amounts like "6 460 Kč" have a digit space; numbers and units never split across lines
+- Last tested: never
+
+### Two answers in a word problem
+- Start: Slovní úlohy with a ticket problem, e.g. 43 people, 220 Kč and 100 Kč, 6 460 Kč in total (18 adults, 25 children)
+- Steps: type 18, then 25
+- Expected: after 18 the highlight moves to "Děti:" by itself; after 25 the next problem appears and the counter goes up; no mixed-number hint and no − ␣ / keypad row for whole answers like these
+- Last tested: never
+
 ## Answer typing (Malá násobilka)
 ### Page opens with a problem and the answer ready
 - Start: open Malá násobilka from the menu and press Start
