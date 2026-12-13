@@ -1,8 +1,11 @@
 import { useEffect, useId, useReducer, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react'
+import { Keyboard, KeyboardOff } from 'lucide-react'
 import { AnswerBox } from '@/components/AnswerBox'
 import { Keypad } from '@/components/Keypad'
+import { Button } from '@/components/ui/button'
 import { applyKey, keyFromKeyboard, type AnswerKey, type AnswerStatus } from '@/lib/answer'
 import type { Exercise } from '@/lib/exercise'
+import { initialKeypad, saveKeypad } from '@/lib/keypad'
 import { cn } from '@/lib/utils'
 
 /** The problem on screen, the typed text of each answer, and which one is typed into. */
@@ -75,8 +78,10 @@ type ExerciseLoopProps<P> = {
 
 /**
  * Shows one problem of `exercise` at a time with its answers. Typing
- * goes through applyKey, from the physical keyboard or, on touch
- * devices, the on-screen keypad, into the active answer. An answer that
+ * goes through applyKey, from the physical keyboard or the on-screen
+ * keypad, into the active answer. A button under the answers shows or
+ * hides the keypad and remembers the choice; until the child chooses,
+ * it shows only on devices with a touch screen. An answer that
  * becomes correct hands over to the next open one; when all are correct
  * the next problem appears right away, without Enter. Enter clears the
  * active answer, Tab or a click picks another open one. The answers are
@@ -90,6 +95,7 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
     (initial) => startProblem(initial, initial.generate(), 0),
   )
   const [focused, setFocused] = useState(false)
+  const [keypadShown, setKeypadShown] = useState(initialKeypad)
   const boxRef = useRef<HTMLDivElement>(null)
   const problemId = useId()
   // The latest onCorrect, so a parent passing a new function each render
@@ -118,6 +124,12 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
 
   function clearActive() {
     dispatch({ type: 'clear' })
+  }
+
+  function toggleKeypad() {
+    const shown = !keypadShown
+    setKeypadShown(shown)
+    saveKeypad(shown)
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -193,10 +205,19 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
           ))}
         </div>
       </div>
-      {/* Whenever the device has a touch screen, even next to a mouse or
-          touchpad, because the phone's own keyboard never opens. */}
-      <div className="hidden any-pointer-coarse:block">
-        <Keypad kind={fields[active].kind} onKey={pressKey} onEnter={clearActive} />
+      <div className="flex flex-col items-center gap-4">
+        <Button
+          type="button"
+          variant="outline"
+          className="h-10 touch-manipulation gap-2 px-3 text-base"
+          // Keeps focus on the answers, as the keypad keys do; the click still fires.
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={toggleKeypad}
+        >
+          {keypadShown ? <KeyboardOff className="size-5" /> : <Keyboard className="size-5" />}
+          {keypadShown ? 'Skrýt klávesnici' : 'Zobrazit klávesnici'}
+        </Button>
+        {keypadShown && <Keypad kind={fields[active].kind} onKey={pressKey} onEnter={clearActive} />}
       </div>
     </div>
   )

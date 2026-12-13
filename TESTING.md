@@ -303,10 +303,16 @@
 - Last tested: never
 
 ## Keypad
-### Keypad shows only on touch devices
-- Start: open Malá násobilka and press Start, once on a computer with only a mouse, once on a phone or tablet, and once on a laptop with a touch screen
+### Keypad starts shown only on touch devices
+- Start: a browser where the keypad was never shown or hidden (or after clearing the site's data); open Malá násobilka and press Start, once on a computer with only a mouse, once on a phone or tablet, and once on a laptop with a touch screen
 - Steps: just look below the problem
-- Expected: on the mouse-only computer there's no keypad; on the phone, tablet and touch-screen laptop a keypad with 1 2 3 / 4 5 6 / 7 8 9 / ⌫ 0 ↵ appears below the problem, and the phone's own keyboard doesn't open
+- Expected: on the mouse-only computer only a "Zobrazit klávesnici" button shows under the answer; on the phone, tablet and touch-screen laptop a "Skrýt klávesnici" button with a keypad 1 2 3 / 4 5 6 / 7 8 9 / ⌫ 0 ↵ below it appears, and the phone's own keyboard doesn't open
+- Last tested: never
+
+### Showing and hiding the keypad is remembered
+- Start: a computer, Malá násobilka running with the keypad hidden
+- Steps: press "Zobrazit klávesnici", tap 9 and 0 on the keypad for 10 × 9; reload the page and open Rovnice; press "Skrýt klávesnici"; open Slovní úlohy
+- Expected: the keypad appears and the button reads "Skrýt klávesnici"; the tapped digits go into the answer, which keeps its highlight; after the reload Rovnice shows the keypad (with − ␣ /); after hiding, Slovní úlohy shows only "Zobrazit klávesnici"; the same holds on a phone, where a hidden keypad means nothing can be typed until it's shown again
 - Last tested: never
 
 ### Keypad types the answer

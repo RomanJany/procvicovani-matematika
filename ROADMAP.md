@@ -110,3 +110,4 @@ Single-page React app for practising maths: the multiplication table, division, 
 ## Open questions
 
 ## Notes
+- Proposed step: the child can choose to practise only one type of slovní úloha (asked during: keypad step; replaces the decision to keep one mixed menu entry)
