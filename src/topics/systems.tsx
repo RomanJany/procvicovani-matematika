@@ -1,4 +1,5 @@
 import { MathText } from '@/components/MathText'
+import { MixedNumberHint } from '@/components/MixedNumberHint'
 import { checkEach } from '@/lib/answer'
 import type { Exercise } from '@/lib/exercise'
 import { formatMixed } from '@/lib/fraction'
@@ -23,8 +24,7 @@ export const systems: Exercise<LinearSystem> = {
           <MathText parts={[system.rows[1]]} className="justify-start text-left" />
         </div>
       </div>
-      {/* Only the reduced mixed number counts, so say so up front. */}
-      <p className="text-base text-muted-foreground">Zlomek piš jako smíšené číslo v základním tvaru, např. 3 1/2.</p>
+      <MixedNumberHint />
     </div>
   ),
   fields: () => [

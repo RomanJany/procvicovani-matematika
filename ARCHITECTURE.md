@@ -25,8 +25,8 @@ The shape every topic has, as data, so one loop shows any topic. Types only.
 One `Exercise` per topic, built from its logic module.
 - `multiplication.tsx`: `multiplication`, a × b with one whole answer, inline
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
-- `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
 - `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
+- `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
 
 ## Menu (`src/components/Menu.tsx`)
 Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
@@ -47,6 +47,9 @@ The screen of an exercise without a timer: Exercise loop for as long as the chil
 ## Exercise loop (`src/components/ExerciseLoop.tsx`)
 Shows one problem of a topic at a time with its answers, and holds the problem, the typed text of each answer and which answer is active. The problem and its answers sit in one focusable box (not inputs, so a phone never opens its own keyboard) that takes focus back whenever it loses it. Physical keys go through `keyFromKeyboard` and `applyKey` into the active answer, and on touch devices (`any-pointer: coarse`) the Keypad below does the same, with the − ␣ / row when the active answer is a fraction. An answer that becomes correct hands over to the next open one; when all are correct the next problem appears right away, without Enter. A wrong answer turns its digits red; Enter or ↵ clears the active answer; Tab, Shift+Tab or a click picks another answer.
 - `ExerciseLoop({ exercise, onCorrect? })`: `onCorrect` is called after each fully solved problem
+
+## Mixed-number hint (`src/components/MixedNumberHint.tsx`)
+- `MixedNumberHint()`: the line "Zlomek piš jako smíšené číslo v základním tvaru, např. 3 1/2." shown by topics with fraction answers
 
 ## Math text (`src/components/MathText.tsx`)
 Shows a formula from its `MathPart`s: text as it is, fractions with the numerator over the denominator and a fraction bar.
@@ -87,7 +90,7 @@ Pure functions for linear equations in x, with no React or UI code. Every equati
 ## System logic (`src/lib/system.ts`)
 Pure functions for systems of two linear equations, with no React or UI code.
 - `LinearSystem`: `{ rows, x, y }`, the two equations as text and the one solution
-- `generateSystem( previous? )`: x and y first (the equation solution mix), then coefficients that are multiples of their denominators with a1·b2 − a2·b1 ≠ 0, then the right-hand sides; never the same as `previous`
+- `generateSystem( previous? )`: x and y first (the equation solution mix), then coefficients (1–5 for a whole value, else a small multiple of its denominator) with a1·b2 − a2·b1 ≠ 0, then the right-hand sides; never the same as `previous`, also with the rows swapped
 
 ## Formula formatting (`src/lib/formula.ts`)
 Writes formulas the way a textbook would, with no React or UI code.

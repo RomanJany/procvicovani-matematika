@@ -144,6 +144,12 @@
 - Expected: the highlight stays on y both times, so the correct x can't be changed by mistake
 - Last tested: never
 
+### Soustavy rovnic shows a mix of systems
+- Start: Soustavy rovnic open
+- Steps: look at about 20 systems (solve them, or go to the menu and back)
+- Expected: only whole numbers in the equations; never "1x", "0y" or "+ −5"; minus signs are the long −; the coefficients vary, not always the same size in both rows; the same system never comes twice in a row, also not with its rows swapped
+- Last tested: never
+
 ## Answer typing (Malá násobilka)
 ### Page opens with a problem and the answer ready
 - Start: open Malá násobilka from the menu and press Start
