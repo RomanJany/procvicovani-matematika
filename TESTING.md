@@ -78,8 +78,8 @@
 
 ### Only digits can be typed
 - Start: the app open with a problem showing
-- Steps: type letters, a minus sign, a dot, a comma, a space; then paste "1a2" into the input
-- Expected: letters and symbols don't appear; the paste leaves only "12"
+- Steps: type letters, a minus sign, a dot, a comma, a space; then paste "12" into the input
+- Expected: letters and symbols don't appear, and the paste doesn't either: only digit keys (and the keypad) type
 - Last tested: never
 
 ### Czech number-row keys type digits
@@ -88,10 +88,10 @@
 - Expected: "1" and then "8" appear, and the next problem comes up; the numpad and Shift + number row work too
 - Last tested: never
 
-### A blocked character doesn't move the cursor
+### New digits always go at the end
 - Start: the app open with "25" typed (a wrong answer)
-- Steps: click between 2 and 5 (or press Left once), type a letter, then press the 3 key
-- Expected: the letter doesn't appear and the cursor stays between 2 and 5; the 3 goes there, giving "235"
+- Steps: click between 2 and 5 (or press Left once), then press the 3 key; then press Backspace twice
+- Expected: the 3 goes at the end, giving "253"; each Backspace removes the last digit, leaving "2"
 - Last tested: never
 
 ### Correct answer moves on without Enter
@@ -122,4 +122,23 @@
 - Start: the app open with a problem showing, e.g. 3 × 4
 - Steps: answer correctly many times in a row, watching each next problem
 - Expected: the next problem is never the same as the previous one, also not with the numbers swapped (4 × 3 never follows 3 × 4); a problem may come back later
+- Last tested: never
+
+## Keypad
+### Keypad shows only on touch devices
+- Start: open Malá násobilka and press Start, once on a computer with a mouse and once on a phone or tablet
+- Steps: just look below the problem
+- Expected: on the computer there's no keypad; on the phone or tablet a keypad with 1 2 3 / 4 5 6 / 7 8 9 / ⌫ 0 ↵ appears below the problem, and the phone's own keyboard doesn't open
+- Last tested: never
+
+### Keypad types the answer
+- Start: a phone or tablet with a problem showing, e.g. 3 × 5
+- Steps: tap 2; tap ⌫; tap 1, then ↵; tap 1, then 5
+- Expected: "2" appears in red; ⌫ removes it; ↵ clears the "1"; after 1 and 5 the next problem appears with an empty input and the counter goes up
+- Last tested: never
+
+### Tapping the keypad keeps focus on the input
+- Start: a phone or tablet with a problem showing
+- Steps: tap several keypad keys, then type on a connected physical keyboard if there is one
+- Expected: the tapped key never stays highlighted as focused, the input keeps its focus ring, and physical typing still goes into the input
 - Last tested: never

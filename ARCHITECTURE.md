@@ -29,7 +29,7 @@ The Malá násobilka screen. Holds the round's phase (`ready` → `running` → 
 - `TimedRound()`: no props
 
 ## Practice loop (`src/components/PracticeLoop.tsx`)
-Shows one problem at a time, with a digits-only input (at most 3 digits) to its right that takes focus back whenever it loses it. The Czech keyboard's number row without Shift (`+ěščřžýáíé`) types digits too; other characters are blocked before they're inserted, so the cursor never jumps. Holds its own state: the current problem and the typed digits. Uses Problem logic on every keystroke: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter clears the input.
+Shows one problem at a time, with an answer input to its right that takes focus back whenever it loses it. Every edit goes through Typed answer: physical key presses via `keyFromKeyboard` and `applyKey` (kind `'whole'`), and on touch devices the on-screen Keypad below the problem; any other change to the input, such as a paste, is dropped. So digits only go in at the end, at most 3, and the phone's own keyboard stays closed (`inputMode="none"`). Holds its own state: the current problem and the typed text. Uses Problem logic on every key: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter or ↵ clears the input.
 - `PracticeLoop({ onCorrect? })`: `onCorrect` is called after each correct answer
 
 ## Keypad (`src/components/Keypad.tsx`)
