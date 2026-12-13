@@ -1,11 +1,12 @@
-import type { MouseEvent } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
+import { CornerDownLeft, Delete } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import type { AnswerKey, AnswerKind } from '@/lib/answer'
 
 /** One keypad button: what it shows, what it presses, and its spoken name. */
 type KeypadKey = {
-  label: string
+  label: ReactNode
   press: AnswerKey | 'Enter'
   ariaLabel?: string
 }
@@ -22,9 +23,9 @@ const BASE_KEYS: KeypadKey[] = [
   ...(['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const).map(
     (digit): KeypadKey => ({ label: digit, press: digit }),
   ),
-  { label: '⌫', press: 'Backspace', ariaLabel: 'Smazat' },
+  { label: <Delete className="size-7" />, press: 'Backspace', ariaLabel: 'Smazat' },
   { label: '0', press: '0' },
-  { label: '↵', press: 'Enter', ariaLabel: 'Vymazat odpověď' },
+  { label: <CornerDownLeft className="size-7" />, press: 'Enter', ariaLabel: 'Vymazat odpověď' },
 ]
 
 /**
@@ -60,7 +61,7 @@ export function Keypad({ kind, onKey, onEnter }: KeypadProps) {
     <div className="grid grid-cols-3 gap-2">
       {keys.map(({ label, press: key, ariaLabel }) => (
         <Button
-          key={label}
+          key={key}
           type="button"
           variant="outline"
           aria-label={ariaLabel}

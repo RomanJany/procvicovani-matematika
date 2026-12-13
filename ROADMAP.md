@@ -46,6 +46,7 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - Decision: the fraction boxes and the parsing of typed text like 1 2/3 into its parts are built in this step too, though nothing shows them until Division
   - Decision: answers are spelled with the ASCII hyphen "-" as minus, the character the physical keyboard types; the keypad's − key types the same
   - Decision: the on-screen keypad shows only on touch devices (CSS `pointer: coarse`); computers with a mouse use the physical keyboard
+  - Decision (Claude, autonomous run): the keypad's ⌫ and ↵ use the lucide icons Delete and CornerDownLeft, because the ↵ character rendered too small
   - Decision: exact fractions in src/lib/fraction.ts (`Fraction` = { num, den }, always reduced, den > 0, sign on num)
 - [ ] Division topic
   - From an explore note: a timed round of 10 problems like multiplication, dividend 1–100 and divisor 2–10, as a random mix where some results are whole (42 : 6 = 7) and some are fractions (45 : 6 = 7 1/2); the answer always uses the fraction answer boxes

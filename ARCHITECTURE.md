@@ -34,7 +34,11 @@ Shows one problem at a time, with an answer input to its right that takes focus 
 
 ## Keypad (`src/components/Keypad.tsx`)
 On-screen keypad for typing answers on phones and tablets; it holds no state.
-- `Keypad({ kind, onKey, onEnter })`: phone-style 1–9, then ⌫ 0 ↵, plus a top row − ␣ / when `kind` is `'fraction'`; each key calls `onKey` with an `AnswerKey`, ↵ calls `onEnter`, and pressing a key doesn't move focus off the answer input
+- `Keypad({ kind, onKey, onEnter })`: phone-style 1–9, then ⌫ 0 ↵ (lucide icons Delete and CornerDownLeft), plus a top row − ␣ / when `kind` is `'fraction'`; each key calls `onKey` with an `AnswerKey`, ↵ calls `onEnter`, and pressing a key doesn't move focus off the answer input
+
+## Fraction boxes (`src/components/FractionBoxes.tsx`)
+Displays a typed fraction answer; it holds no state and doesn't handle typing.
+- `FractionBoxes({ text, wrong, focused })`: a minus when negative, the whole-part box, and the numerator over the denominator with a fraction bar; the box the next digit goes into is highlighted while `focused`, and `wrong` turns the digits red
 
 ## Problem logic (`src/lib/problem.ts`)
 Pure functions for multiplication problems, with no React or UI code.
@@ -56,6 +60,7 @@ Edits and checks the typed answer text for every kind of answer, with no React o
 - `AnswerKey`: a digit, `'-'`, `' '`, `'/'` or `'Backspace'`
 - `applyKey( text, key, kind )`: the text after one key press, edited only at its end; a key that isn't allowed there leaves it unchanged (at most 3 digits per part, `-` only first, one space before `/`, one `/`)
 - `keyFromKeyboard( eventKey )`: a physical key press as an `AnswerKey` (digits, the Czech number row `+ěščřžýáíé`, `-` or `−`, space, `/`, Backspace), or `null` for anything else, Enter included
+- `splitTyped( text )`: a typed fraction answer split into `{ negative, whole, num, den, active }` for the boxes; a space moves on to the numerator, `/` to the denominator, and `3/7` with no whole part puts the 3 in the numerator
 
 ## Fraction logic (`src/lib/fraction.ts`)
 Exact fractions for answers that aren't whole numbers, with no React or UI code and no floats.
