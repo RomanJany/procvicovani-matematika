@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react'
-import { CornerDownLeft, Delete } from 'lucide-react'
+import { CornerDownLeft, Delete, Space } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import type { AnswerKey, AnswerKind } from '@/lib/answer'
@@ -14,7 +14,7 @@ type KeypadKey = {
 /** The extra top row for fraction answers. */
 const FRACTION_KEYS: KeypadKey[] = [
   { label: '−', press: '-' },
-  { label: '␣', press: ' ', ariaLabel: 'Mezera' },
+  { label: <Space className="size-7" />, press: ' ', ariaLabel: 'Mezera' },
   { label: '/', press: '/' },
 ]
 

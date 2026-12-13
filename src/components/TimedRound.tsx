@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react'
-import { PracticeLoop } from '@/components/PracticeLoop'
+import { useRef, useState, type ComponentType } from 'react'
 import { Button } from '@/components/ui/button'
 import { formatSeconds, ROUND_LENGTH } from '@/lib/round'
 
@@ -7,11 +6,11 @@ import { formatSeconds, ROUND_LENGTH } from '@/lib/round'
 type Phase = 'ready' | 'running' | 'finished'
 
 /**
- * A timed round of Malá násobilka: Start begins the round and the clock,
- * after ROUND_LENGTH correct answers the results show the time, and
- * "Zkusit znovu" starts a new round.
+ * A timed round of one exercise's problems, shown by `Loop`: Start
+ * begins the round and the clock, after ROUND_LENGTH correct answers the
+ * results show the time, and "Zkusit znovu" starts a new round.
  */
-export function TimedRound() {
+export function TimedRound({ Loop }: { Loop: ComponentType<{ onCorrect: () => void }> }) {
   const [phase, setPhase] = useState<Phase>('ready')
   const [solved, setSolved] = useState(0)
   const [elapsedMs, setElapsedMs] = useState(0)
@@ -65,7 +64,7 @@ export function TimedRound() {
       <p className="text-2xl text-muted-foreground tabular-nums">
         {solved + 1} / {ROUND_LENGTH}
       </p>
-      <PracticeLoop onCorrect={handleCorrect} />
+      <Loop onCorrect={handleCorrect} />
     </div>
   )
 }

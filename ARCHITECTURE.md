@@ -13,8 +13,8 @@ Root component and route table. `src/main.tsx` wraps it in react-router's `HashR
 
 ## Exercises (`src/exercises.ts`)
 The one list of exercises the app offers, in menu order. Menu and the routes in App are both built from it, so a new exercise is one entry here.
-- `ExerciseRoute`: `{ path, title, Component }`; `title` is the menu label and the tab title
-- `exercises`: the list, for now only Malá násobilka at `/nasobilka`
+- `ExerciseRoute`: `{ path, title, Loop }`; `title` is the menu label and the tab title, `Loop` shows the problems and App wraps it in a Timed round
+- `exercises`: the list: Malá násobilka at `/nasobilka` (Practice loop) and Dělení at `/deleni` (Division loop)
 
 ## Menu (`src/components/Menu.tsx`)
 Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
@@ -25,16 +25,20 @@ Frame for every exercise screen: sets the tab title, shows an always-visible "Me
 - `ExerciseLayout({ title, children })`: `title` is the tab title, `children` the exercise
 
 ## Timed round (`src/components/TimedRound.tsx`)
-The Malá násobilka screen. Holds the round's phase (`ready` → `running` → `finished`), the number of solved problems and the time. `ready` shows a Start button; Start notes `performance.now()` and shows "1 / 10" (the problem being solved, counting from 1) above Practice loop; after `ROUND_LENGTH` correct answers it shows "Hotovo!", the time (`formatSeconds`) and "Zkusit znovu", which starts a new round. All at the same address.
-- `TimedRound()`: no props
+The screen of a timed exercise. Holds the round's phase (`ready` → `running` → `finished`), the number of solved problems and the time. `ready` shows a Start button; Start notes `performance.now()` and shows "1 / 10" (the problem being solved, counting from 1) above the exercise's `Loop`; after `ROUND_LENGTH` correct answers it shows "Hotovo!", the time (`formatSeconds`) and "Zkusit znovu", which starts a new round. All at the same address.
+- `TimedRound({ Loop })`: `Loop` shows the problems and calls `onCorrect` after each correct answer
 
 ## Practice loop (`src/components/PracticeLoop.tsx`)
 Shows one problem at a time, with an answer input to its right that takes focus back whenever it loses it. Every edit goes through Typed answer: physical key presses via `keyFromKeyboard` and `applyKey` (kind `'whole'`), and on touch devices the on-screen Keypad below the problem; any other change to the input, such as a paste, is dropped. So digits only go in at the end, at most 3, and the caret and any selection are kept at the end. The phone's own keyboard stays closed (`inputMode="none"`), and the Keypad shows whenever the device has a touch screen (`any-pointer: coarse`). Holds its own state: the current problem and the typed text. Uses Problem logic on every key: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter or ↵ clears the input.
 - `PracticeLoop({ onCorrect? })`: `onCorrect` is called after each correct answer
 
+## Division loop (`src/components/DivisionLoop.tsx`)
+Shows one `dividend : divisor` problem at a time, answered in Fraction boxes. The answer is a focusable box (not an input, so a phone never opens its own keyboard) that takes focus back whenever it loses it; typing goes through `keyFromKeyboard` and `applyKey` (kind `'fraction'`), and on touch devices through the Keypad with its − ␣ / row. A correct answer shows the next problem right away, a wrong one turns the digits red, and Enter or ↵ clears the answer.
+- `DivisionLoop({ onCorrect? })`: `onCorrect` is called after each correct answer
+
 ## Keypad (`src/components/Keypad.tsx`)
 On-screen keypad for typing answers on phones and tablets; it holds no state.
-- `Keypad({ kind, onKey, onEnter })`: phone-style 1–9, then ⌫ 0 ↵ (lucide icons Delete and CornerDownLeft), plus a top row − ␣ / when `kind` is `'fraction'`; each key calls `onKey` with an `AnswerKey`, ↵ calls `onEnter`, and pressing a key doesn't move focus off the answer input
+- `Keypad({ kind, onKey, onEnter })`: phone-style 1–9, then ⌫ 0 ↵ (lucide icons Delete and CornerDownLeft; ␣ is the Space icon), plus a top row − ␣ / when `kind` is `'fraction'`; each key calls `onKey` with an `AnswerKey`, ↵ calls `onEnter`, and pressing a key doesn't move focus off the answer input
 
 ## Fraction boxes (`src/components/FractionBoxes.tsx`)
 Displays a typed fraction answer; it holds no state and doesn't handle typing.
@@ -46,6 +50,13 @@ Pure functions for multiplication problems, with no React or UI code.
 - `MIN_FACTOR`, `MAX_FACTOR`: the factor range, 2–10
 - `generateProblem( previous? )`: random problem in the range that never repeats `previous`, in either order
 - `checkAnswer( problem, input )`: the typed digits checked against `a × b` through Typed answer's `checkTyped`
+
+## Division logic (`src/lib/division.ts`)
+Pure functions for division problems, with no React or UI code.
+- `DivisionProblem`: `{ dividend, divisor }`
+- `MIN_DIVISOR`, `MAX_DIVISOR`, `MAX_DIVIDEND`: divisor 2–10, dividend 1–100
+- `generateDivision( previous? )`: about half whole results (42 : 6) and half fractions (45 : 6), never repeating `previous`
+- `divisionAnswer( problem )`: the result's one correct spelling, e.g. `"7 1/2"`
 
 ## Round logic (`src/lib/round.ts`)
 Pure helpers for the timed round, with no React or UI code.

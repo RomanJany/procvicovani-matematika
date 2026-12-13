@@ -63,6 +63,37 @@
 - Expected: the Start button, not the old round; nothing from the left round is shown
 - Last tested: never
 
+## Division
+### Dělení opens with Start and a timed round
+- Start: the menu
+- Steps: click "Dělení", then Start
+- Expected: a problem "dividend : divisor =" with the divisor from 2 to 10 and the dividend from 1 to 100, the counter "1 / 10", and the fraction boxes to its right (a whole-part box, and a numerator over a denominator) with the whole-part box highlighted; after 10 correct answers "Hotovo!" with the time and "Zkusit znovu"
+- Last tested: never
+
+### A fraction result is typed with space and slash
+- Start: Dělení running with a fraction result, e.g. 65 : 8 (= 8 1/8)
+- Steps: press 8, space, 1, /, 8
+- Expected: 8 goes into the whole-part box; the space moves the highlight to the numerator, where 1 goes; / moves it to the denominator, where the 8 completes the answer and the next problem appears without Enter
+- Last tested: never
+
+### A whole result and a result below 1
+- Start: Dělení running
+- Steps: for a whole result such as 42 : 6, type 7; for a result below 1 such as 5 : 6, type 5, /, 6
+- Expected: 7 alone is correct and moves on; 5/6 goes into the numerator and denominator with the whole-part box left empty, and moves on
+- Last tested: never
+
+### Only the reduced mixed number counts
+- Start: Dělení running with 45 : 6 (= 7 1/2)
+- Steps: type 4 (as if starting 45/6); press Enter; type 7, space, 3
+- Expected: 4 turns red right away, because the answer must be written as 7 1/2; Enter clears it; 7 stays black, and 3 in the numerator turns red
+- Last tested: never
+
+### Minus, double space and a second slash are ignored where they don't fit
+- Start: Dělení running
+- Steps: type 1, -, space, space, /, /
+- Expected: the minus after a digit, the second space and the slash right after a space type nothing; the answer shows 1 in the whole-part box with the numerator highlighted
+- Last tested: never
+
 ## Practice loop
 ### Page opens with a problem and the input ready
 - Start: open Malá násobilka from the menu and press Start
