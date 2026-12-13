@@ -44,6 +44,11 @@ Pure helpers for the timed round, with no React or UI code.
 - `ROUND_LENGTH`: correct answers needed to finish a round, 10
 - `formatSeconds( ms )`: a duration as Czech text with two decimals, e.g. `"12,35 s"`
 
+## Fraction logic (`src/lib/fraction.ts`)
+Exact fractions for answers that aren't whole numbers, with no React or UI code and no floats.
+- `Fraction`: `{ num, den }`, always reduced, `den > 0`, the sign on `num`; zero is `{ num: 0, den: 1 }`
+- `makeFraction( num, den )`: the reduced fraction with the sign moved to the numerator; throws on `den = 0`
+
 ## UI components (`src/components/ui/`)
 shadcn/ui components added with `npx shadcn@latest add <name>`. Generated code: change only when a component's look or behaviour must differ from shadcn's. One change to every added component: import `cn` from `@/lib/utils` instead of the `cn` package.
 - `button.tsx`: `Button` with `variant` and `size` props
