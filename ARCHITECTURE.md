@@ -6,7 +6,7 @@ Vite + React + TypeScript single-page app, styled with Tailwind v4 and shadcn/ui
 Every push to `main` lints the app, runs the generator check and builds it on GitHub Actions, on the Node major in `.nvmrc`, and publishes `dist/` on GitHub Pages at https://romanjany.github.io/procvicovani-matematika/. Only the deploy job gets the Pages permissions. Vite's `base: './'` keeps asset paths relative, so the build works under that sub-path. `npm run preview:pages` (the `pages-preview` launch config) builds and then serves the app under the same sub-path locally.
 
 ## Generator check (`scripts/check-generators.mjs`)
-`npm run check:generators` loads the logic modules through Vite and generates many problems of every generated topic: division, equations, systems, and each word problem template until every variant has 1000 problems. It checks each answer independently with exact numbers, the ranges, the formatting and the Czech text (no NaN or undefined, the right plural, a non-breaking space before units and counted nouns, counts of at least 5 before nouns written in that form) and realistic limits (ages, distances, speeds, times), and exits with an error listing the failures.
+`npm run check:generators` loads the logic modules through Vite and generates many problems of every generated topic: division, equations, systems, and each word problem template until every variant has 1000 problems. It checks each answer independently with exact numbers, the ranges, the formatting and the Czech text (no NaN or undefined, the right plural, a non-breaking space before units and counted nouns, counts of at least 5 before nouns written in that form) and realistic limits (ages, distances, speeds, times). Every word problem must have Nápověda hints: the equations in them (after the last ": " of a hint) must hold for the answers, or for the meeting time in the distance questions, but not for x + 1 and y + 1; no equation may be just "x = …"; the maths and units must not break across lines. It exits with an error listing the failures.
 
 ## App (`src/App.tsx`)
 Root component and route table, with the Theme toggle on every screen. `src/main.tsx` applies the theme (`applyTheme( initialTheme() )`) before the first render and wraps App in react-router's `HashRouter`, so URLs look like `/#/nasobilka` and work on any static host.
@@ -116,6 +116,7 @@ The joint-work template: A alone takes a days (or hours), B alone b. Six context
 - six questions: days together from the start; after A worked alone z days, days together or total days; after both worked z days and B left, days A works alone or total days; and how long B would take alone (the together time shown is whole)
 - parameter sets come from trying every a, b, z in the context's range and keeping positive answers that are whole or have a denominator up to 10, computed once per context and question
 - `jointWorkTemplate`: a random context, a question that has parameter sets there, and a random parameter set, about half with a whole answer; one fraction answer "Počet dní:" or "Počet hodin:"
+- hints (`jointHints`), worked with each one's share of the job: x is what the question asks; A does 1/a per day, so x/a (or (z + x)/a, (x − z)/b, z/b …) of it, and the shares add up to the whole job, e.g. x/6 + x/12 = 1; each context names A, B and the job for them ("mistr", "učeň", "zakázky")
 
 ## Age problems (`src/lib/ages.ts`)
 The ages template, solved with an equation; every age asked for is at least 5, so "let" fits after the answer.
@@ -128,18 +129,21 @@ The motion template, solved with an equation.
 - towards each other (trains up to 400 km apart, cyclists up to 120 km, walkers up to 30 km, at two different speeds): worked backwards from a meeting time of 1/2–5 hours, so the distance is whole; asks for the time or the first one's distance
 - catching up (walker and cyclist, cyclist and car, lorry and car): the slower leaves 1–3 hours earlier; time v1·z / (v2 − v1) from 1/2 to 6 hours with a denominator of 2–6 or 10; asks for the time or the distance from the start
 - `motionTemplate`: one answer, "Počet hodin:" (fraction) or "Počet km:" (whole)
+- hints: x is always the time; towards: each one's distance v·x, then v1x + v2x = distance; catching up: the slower one travels x + z hours, then v2x = v1(x + z); a distance question ends with "Až vypočítáš x, … ujede v·x km"
 
 ## Counting problems (`src/lib/counting.ts`)
 The counting template, solved with a system of two equations.
 - heads and legs (slepice a králíci, pštrosi a ovce, auta a motorky), 3–20 of each kind
 - tickets for adults and children (kino, ZOO, divadlo, aquapark), 2–30 of each, prices in multiples of 10 Kč
 - `countingTemplate`: two whole answers labelled by meaning, e.g. "Dospělí:" and "Děti:"
+- hints: x and y are the two counts, then the two equations of the system, e.g. x + y = 20 and 2x + 4y = 56, or x + y = 35 and 210x + 140y = 6 300
 
 ## Czech units (`src/lib/czech.ts`)
 - `UnitForms`, `DAYS` (den / dny / dní), `HOURS` (hodinu / hodiny / hodin), `YEARS` (rok / roky / let)
 - `TIMES`: 2–6 as "dvakrát" … "šestkrát"
 - `formatAmount( n )`, `formatCrowns( amount )`: Czech digit grouping, e.g. "1 200" and "6 900 Kč"
 - `withUnit( n, forms )`: the number and the right form via `Intl.PluralRules('cs')`, joined by a non-breaking space, e.g. "3 dny"
+- `capitalize( text )`: the first letter in upper case, for a name starting a sentence
 
 ## Formula formatting (`src/lib/formula.ts`)
 Writes formulas the way a textbook would, with no React or UI code.

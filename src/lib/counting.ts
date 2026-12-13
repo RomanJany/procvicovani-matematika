@@ -1,4 +1,5 @@
-import { formatCrowns } from '@/lib/czech'
+import { capitalize, formatAmount, formatCrowns } from '@/lib/czech'
+import { noBreak } from '@/lib/formula'
 import { pick, randomInt } from '@/lib/random'
 import type { WordProblem, WordTemplate } from '@/lib/wordProblem'
 
@@ -10,6 +11,13 @@ type HeadsContext = {
   question: string
   labels: [string, string]
   legs: [number, number]
+  /** In the hints: the two kinds counted ("slepic", "králíků"), one of each ("slepice", "králík"). */
+  counted: [string, string]
+  one: [string, string]
+  /** "nohy" or "kola", after 2 and 4. */
+  limb: string
+  /** What the two totals count, starting a sentence: "Hlav", "Nohou". */
+  totals: [string, string]
 }
 
 const HEADS: HeadsContext[] = [
@@ -19,6 +27,10 @@ const HEADS: HeadsContext[] = [
     question: 'Kolik je na dvoře slepic a kolik králíků?',
     labels: ['Slepice:', 'Králíci:'],
     legs: [2, 4],
+    counted: ['slepic', 'králíků'],
+    one: ['slepice', 'králík'],
+    limb: 'nohy',
+    totals: ['Hlav', 'Nohou'],
   },
   {
     name: 'pštrosi a ovce',
@@ -26,6 +38,10 @@ const HEADS: HeadsContext[] = [
     question: 'Kolik je na farmě pštrosů a kolik ovcí?',
     labels: ['Pštrosi:', 'Ovce:'],
     legs: [2, 4],
+    counted: ['pštrosů', 'ovcí'],
+    one: ['pštros', 'ovce'],
+    limb: 'nohy',
+    totals: ['Hlav', 'Nohou'],
   },
   {
     name: 'auta a motorky',
@@ -33,6 +49,10 @@ const HEADS: HeadsContext[] = [
     question: 'Kolik je na parkovišti aut a kolik motorek?',
     labels: ['Auta:', 'Motorky:'],
     legs: [4, 2],
+    counted: ['aut', 'motorek'],
+    one: ['auto', 'motorka'],
+    limb: 'kola',
+    totals: ['Vozidel', 'Kol'],
   },
 ]
 
@@ -46,7 +66,8 @@ function headsProblem(): WordProblem {
   const a = randomInt(3, 20)
   const b = randomInt(3, 20)
   const heads = a + b
-  const legs = context.legs[0] * a + context.legs[1] * b
+  const [la, lb] = context.legs
+  const legs = la * a + lb * b
   return {
     template: 'counting',
     variant: `${context.name}/headsAndLegs`,
@@ -56,8 +77,14 @@ function headsProblem(): WordProblem {
       { label: context.labels[1], kind: 'whole' },
     ],
     answers: [String(a), String(b)],
-    params: { heads, legs, la: context.legs[0], lb: context.legs[1] },
-    hints: [],
+    params: { heads, legs, la, lb },
+    hints: [
+      [`Řekněme, že ${context.counted[0]} je x a ${context.counted[1]} y.`],
+      [`${context.totals[0]} je dohromady ${heads}: ${noBreak(`x + y = ${heads}`)}`],
+      [
+        `${capitalize(context.one[0])} má ${la}\u00a0${context.limb} a ${context.one[1]} ${lb}. ${context.totals[1]} je dohromady ${legs}: ${noBreak(`${la}x + ${lb}y = ${legs}`)}`,
+      ],
+    ],
   }
 }
 
@@ -104,7 +131,13 @@ function ticketProblem(): WordProblem {
     ],
     answers: [String(adults), String(children)],
     params: { people, adultPrice, childPrice, total },
-    hints: [],
+    hints: [
+      ['Řekněme, že dospělých přišlo x a dětí y.'],
+      [`Lidí je dohromady ${people}: ${noBreak(`x + y = ${people}`)}`],
+      [
+        `Dospělí zaplatili ${adultPrice}x\u00a0Kč, děti ${childPrice}y\u00a0Kč, celkem ${formatCrowns(total)}: ${noBreak(`${adultPrice}x + ${childPrice}y = ${formatAmount(total)}`)}`,
+      ],
+    ],
   }
 }
 

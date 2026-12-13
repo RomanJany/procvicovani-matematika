@@ -1,7 +1,8 @@
 // Generates many problems of every generated topic and checks each one:
 // the answer is right (worked out independently, with exact numbers),
 // the numbers stay in range, and the text has no NaN, undefined or wrong
-// Czech plural. Run with `npm run check:generators`; CI runs it before
+// Czech plural. Every word problem also has Nápověda hints whose
+// equation holds for its answers and doesn't give the result away. Run with `npm run check:generators`; CI runs it before
 // the build. It loads the app's modules through Vite, so the `@/` alias
 // and TypeScript work without a test framework.
 import { createServer } from 'vite'
@@ -139,6 +140,56 @@ const UGLY_FORMULA = /(^|[^\d])[01][xy]|\+ −|− −|\+ -|NaN|undefined/
         a.p + c.p === people && adultPrice * a.p + childPrice * c.p === total,
     },
   }
+  // What x (and y) stand for in a problem's hints when they aren't simply its
+  // answers: the distance questions solve for the time first.
+  const hintUnknowns = {
+    motion: {
+      towardsDistance: ({ d, v1, v2 }) => ({ x: d / (v1 + v2) }),
+      catchUpDistance: ({ v1, v2, z }) => ({ x: (v1 * z) / (v2 - v1) }),
+    },
+  }
+
+  /** A hint as plain text, fractions written as "x/6". */
+  const hintText = (hint) => hint.map((p) => (typeof p === 'string' ? p : `${p.num}/${p.den}`)).join('')
+
+  /** The equation ending a hint ("…: x + y = 20") as shown and as JavaScript, or null. */
+  function hintEquation(hint) {
+    const at = hint.findLastIndex((part) => typeof part === 'string' && part.includes(': '))
+    if (at === -1) return null
+    const parts = [hint[at].slice(hint[at].lastIndexOf(': ') + 2), ...hint.slice(at + 1)]
+    const shown = hintText(parts)
+    if (!shown.includes('=')) return null
+    // The digit groups of "6 300" belong to the number.
+    const joined = parts.map((p) => (typeof p === 'string' ? p.replace(/(\d)\u00a0(?=\d)/g, '$1') : p))
+    return { shown, js: formulaToJs(joined) }
+  }
+
+  /** The hints set the problem up as an equation that holds for its answers, and leave solving it to the child. */
+  function checkHints(template, wp, parsed, where) {
+    if (wp.hints.length === 0) return fail('word hints missing', wp.variant)
+    const text = wp.hints.map(hintText).join(' | ')
+    if (/NaN|undefined|null|\[object|Infinity/.test(text)) fail('word hint text', text)
+    if (/\d (den|dny|dní|hodinu|hodiny|hodin|rok|roky|let|km|Kč|nohy|kola)(?![\p{L}])/u.test(text)) {
+      fail('word hint unit space', text)
+    }
+    // A normal space next to an operator lets a line break inside the maths.
+    if (/[xy\d)] [+−=]|[+−=] [xy\d(]/.test(text)) fail('word hint maths wraps', text)
+    const variant = wp.variant.split('/').at(-1)
+    const value = (f) => (f ? f.p / f.q : undefined)
+    const { x, y } = hintUnknowns[template]?.[variant]?.(wp.params) ?? { x: value(parsed[0]), y: value(parsed[1]) }
+    const equations = wp.hints.map(hintEquation).filter((e) => e !== null)
+    if (equations.length === 0) fail('word hint equation missing', where)
+    for (const { shown, js } of equations) {
+      const [left, right] = js.split('=')
+      if ([left, right].some((side) => /^\s*[xy]\s*$/.test(side))) fail('word hint gives the result', shown)
+      const sides = new Function('x', 'y', `return [${left}, ${right}]`)
+      const [l, r] = sides(x, y)
+      const [l2, r2] = sides(x + 1, y + 1)
+      // Holds for the answers, but not for x + 1 and y + 1, so it isn't true for any numbers.
+      if (!(Math.abs(l - r) < 1e-9) || !(Math.abs(l2 - r2) > 1e-9)) fail('word hint equation', `${where} ${shown}`)
+    }
+  }
+
   for (const template of TEMPLATES) {
     const seen = new Map()
     let tries = 0
@@ -171,6 +222,7 @@ const UGLY_FORMULA = /(^|[^\d])[01][xy]|\+ −|− −|\+ -|NaN|undefined/
       else if (parsed.every((f) => f !== null) && !verify(wp.params, parsed)) {
         fail('word answer', `${where} ${wp.answers}`)
       }
+      if (parsed.every((f) => f !== null)) checkHints(template.name, wp, parsed, where)
     }
     console.log(`${template.name}: ${seen.size} variants, ${tries} problems`)
   }

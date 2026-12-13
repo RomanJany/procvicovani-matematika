@@ -1,5 +1,6 @@
-import { DAYS, HOURS, withUnit, type UnitForms } from '@/lib/czech'
+import { capitalize, DAYS, HOURS, withUnit, type UnitForms } from '@/lib/czech'
 import { formatMixed, makeFraction, type Fraction } from '@/lib/fraction'
+import { MINUS, noBreak, type MathPart } from '@/lib/formula'
 import { pick } from '@/lib/random'
 import type { WordProblem, WordTemplate } from '@/lib/wordProblem'
 
@@ -89,6 +90,10 @@ type JointContext = {
   askAloneAtEnd: string
   /** A alone takes a, both together t; how long would B take alone? */
   otherAlone(a: string, t: string): string
+  /** A and B in the hints, lowercase: "mistr", "učeň". */
+  names: [a: string, b: string]
+  /** The job in the genitive, for "1/6 zakázky". */
+  job: string
 }
 
 const CONTEXTS: JointContext[] = [
@@ -108,6 +113,8 @@ const CONTEXTS: JointContext[] = [
     askAloneAtEnd: 'Kolik dní pracuje mistr na konci sám?',
     otherAlone: (a, t) =>
       `Mistr udělá zakázku sám za ${a}. Když pracuje společně s učněm, mají ji hotovou za ${t}. Za kolik dní by zakázku udělal učeň sám?`,
+    names: ['mistr', 'učeň'],
+    job: 'zakázky',
   },
   {
     name: 'malíři',
@@ -126,6 +133,8 @@ const CONTEXTS: JointContext[] = [
     askAloneAtEnd: 'Kolik dní maluje pan Novák na konci sám?',
     otherAlone: (a, t) =>
       `Pan Novák vymaluje byt sám za ${a}. S panem Svobodou ho vymalují za ${t}. Za kolik dní by byt vymaloval pan Svoboda sám?`,
+    names: ['pan Novák', 'pan Svoboda'],
+    job: 'bytu',
   },
   {
     name: 'bazén a dva přívody',
@@ -143,6 +152,8 @@ const CONTEXTS: JointContext[] = [
     askAloneAtEnd: 'Kolik hodin teče na konci jen první přívod?',
     otherAlone: (a, t) =>
       `Bazén se prvním přívodem napustí za ${a}. Oběma přívody současně se napustí za ${t}. Za kolik hodin by se napustil jen druhým přívodem?`,
+    names: ['první přívod', 'druhý přívod'],
+    job: 'bazénu',
   },
   {
     name: 'bagry',
@@ -160,6 +171,8 @@ const CONTEXTS: JointContext[] = [
     askAloneAtEnd: 'Kolik dní kope velký bagr na konci sám?',
     otherAlone: (a, t) =>
       `Velký bagr vykope jámu sám za ${a}. S malým bagrem ji vykopou za ${t}. Za kolik dní by jámu vykopal malý bagr sám?`,
+    names: ['velký bagr', 'malý bagr'],
+    job: 'jámy',
   },
   {
     name: 'babička a vnučka',
@@ -177,6 +190,8 @@ const CONTEXTS: JointContext[] = [
     askAloneAtEnd: 'Kolik hodin peče babička na konci sama?',
     otherAlone: (a, t) =>
       `Babička napeče cukroví sama za ${a}. S vnučkou ho napečou za ${t}. Za kolik hodin by cukroví napekla vnučka sama?`,
+    names: ['babička', 'vnučka'],
+    job: 'cukroví',
   },
   {
     name: 'tiskárny',
@@ -194,6 +209,8 @@ const CONTEXTS: JointContext[] = [
     askAloneAtEnd: 'Kolik hodin tiskne nová tiskárna na konci sama?',
     otherAlone: (a, t) =>
       `Nová tiskárna vytiskne letáky sama za ${a}. Obě tiskárny současně je vytisknou za ${t}. Za kolik hodin by letáky vytiskla stará tiskárna sama?`,
+    names: ['nová tiskárna', 'stará tiskárna'],
+    job: 'letáků',
   },
 ]
 
@@ -265,6 +282,73 @@ function jointText(context: JointContext, question: Question, params: Record<str
   }
 }
 
+/** A drawn fraction for the hints, its numerator kept on one line: frac('3 + x', 6). */
+function frac(num: string, den: number | string): MathPart {
+  return { num: noBreak(num), den: String(den) }
+}
+
+/**
+ * The Nápověda for one parameter set, worked with the share of the job
+ * each one does: A does 1/a of it per day, so x/a in x days, and the
+ * shares add up to the whole job, 1. x is always what the question asks.
+ */
+function jointHints(context: JointContext, question: Question, params: Record<string, number>): MathPart[][] {
+  const u = (n: number) => withUnit(n, context.unit)
+  const { a, b, z, t } = params
+  const [nameA, nameB] = context.names
+  const [A, B] = [capitalize(nameA), capitalize(nameB)]
+  const { job } = context
+  // "x dní", "x + 3 dní": an expression takes the unit's form for 5 and more.
+  const days = (expression: string) => `${noBreak(expression)}\u00a0${context.unitLabel}`
+  const perUnit = `za ${u(1)}`
+  const whole = 'Spolu je to celá práce, tedy 1: '
+  const plus = noBreak(' + ')
+  switch (question) {
+    case 'together':
+      return [
+        [`Řekněme, že společně jim to trvá ${days('x')}.`],
+        [`${A} ${perUnit}: `, frac('1', a), ` ${job}, za ${days('x')}: `, frac('x', a), '.'],
+        [`${B} ${perUnit}: `, frac('1', b), ` ${job}, za ${days('x')}: `, frac('x', b), '.'],
+        [whole, frac('x', a), plus, frac('x', b), noBreak(' = 1')],
+      ]
+    case 'firstAloneTogether':
+      return [
+        [`Řekněme, že společná práce trvá ${days('x')}.`],
+        [`${A} celkem ${days(`${z} + x`)}: `, frac(`${z} + x`, a), ` ${job}.`],
+        [`${B} jen ${days('x')}: `, frac('x', b), ` ${job}.`],
+        [whole, frac(`${z} + x`, a), plus, frac('x', b), noBreak(' = 1')],
+      ]
+    case 'firstAloneTotal':
+      return [
+        [`Řekněme, že od začátku do konce to trvá ${days('x')}.`],
+        [`${A} celých ${days('x')}: `, frac('x', a), ` ${job}.`],
+        [`${B} jen ${days(`x ${MINUS} ${z}`)}: `, frac(`x ${MINUS} ${z}`, b), ` ${job}.`],
+        [whole, frac('x', a), plus, frac(`x ${MINUS} ${z}`, b), noBreak(' = 1')],
+      ]
+    case 'leavesAlone':
+      return [
+        [`Řekněme, že konec, kdy zbývá jen ${nameA}, trvá ${days('x')}.`],
+        [`${A} celkem ${days(`${z} + x`)}: `, frac(`${z} + x`, a), ` ${job}.`],
+        [`${B} jen ${u(z)}: `, frac(String(z), b), ` ${job}.`],
+        [whole, frac(`${z} + x`, a), plus, frac(String(z), b), noBreak(' = 1')],
+      ]
+    case 'leavesTotal':
+      return [
+        [`Řekněme, že od začátku do konce to trvá ${days('x')}.`],
+        [`${A} celých ${days('x')}: `, frac('x', a), ` ${job}.`],
+        [`${B} jen ${u(z)}: `, frac(String(z), b), ` ${job}.`],
+        [whole, frac('x', a), plus, frac(String(z), b), noBreak(' = 1')],
+      ]
+    case 'otherAlone':
+      return [
+        [`Řekněme, že jen ${nameB} to zvládne za ${days('x')}.`],
+        [`${A} ${perUnit}: `, frac('1', a), ` ${job}, za ${u(t)}: `, frac(String(t), a), '.'],
+        [`${B} ${perUnit}: `, frac('1', 'x'), ` ${job}, za ${u(t)}: `, frac(String(t), 'x'), '.'],
+        [whole, frac(String(t), a), plus, frac(String(t), 'x'), noBreak(' = 1')],
+      ]
+  }
+}
+
 /**
  * Joint work word problems: a random context and question, then a
  * random parameter set, about half the time with a whole answer and
@@ -292,7 +376,7 @@ export const jointWorkTemplate: WordTemplate = {
       fields: [{ label: `Počet ${context.unitLabel}:`, kind: 'fraction' }],
       answers: [formatMixed(answer)],
       params,
-      hints: [],
+      hints: jointHints(context, question, params),
     }
   },
 }

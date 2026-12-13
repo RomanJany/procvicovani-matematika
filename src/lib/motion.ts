@@ -1,4 +1,5 @@
-import { formatAmount, HOURS, withUnit } from '@/lib/czech'
+import { capitalize, formatAmount, HOURS, withUnit } from '@/lib/czech'
+import { noBreak } from '@/lib/formula'
 import { formatMixed, makeFraction, type Fraction } from '@/lib/fraction'
 import { pick, randomInt } from '@/lib/random'
 import type { WordProblem, WordTemplate } from '@/lib/wordProblem'
@@ -73,6 +74,11 @@ type CatchUpContext = {
   askTime: string
   /** "Kolik kilometrů od města auto cyklistu dohoní?" */
   askDistance: string
+  /** The two in the hints, slower first: "chodec", "cyklista". */
+  names: [slow: string, fast: string]
+  /** "jde" or "jede", and "ujde" or "ujede", for the slower one; the faster one always "jede", "ujede". */
+  slowGoes: string
+  slowCovers: string
   slow: [number, number]
   fast: [number, number]
 }
@@ -84,6 +90,9 @@ const CATCH_UP: CatchUpContext[] = [
     follows: (z, v2) => `Za ${z} za ním ze stejného místa vyjede cyklista rychlostí ${v2}\u00a0km/h.`,
     askTime: 'Za kolik hodin od svého výjezdu cyklista chodce dohoní?',
     askDistance: 'Kolik kilometrů od vesnice cyklista chodce dohoní?',
+    names: ['chodec', 'cyklista'],
+    slowGoes: 'jde',
+    slowCovers: 'ujde',
     slow: [3, 6],
     fast: [12, 24],
   },
@@ -93,6 +102,9 @@ const CATCH_UP: CatchUpContext[] = [
     follows: (z, v2) => `Za ${z} za ním ze stejného místa vyjede auto rychlostí ${v2}\u00a0km/h.`,
     askTime: 'Za kolik hodin od svého výjezdu auto cyklistu dohoní?',
     askDistance: 'Kolik kilometrů od města auto cyklistu dohoní?',
+    names: ['cyklista', 'auto'],
+    slowGoes: 'jede',
+    slowCovers: 'ujede',
     slow: [12, 25],
     fast: [40, 90],
   },
@@ -102,6 +114,9 @@ const CATCH_UP: CatchUpContext[] = [
     follows: (z, v2) => `Za ${z} za ním ze stejného místa vyjede osobní auto rychlostí ${v2}\u00a0km/h.`,
     askTime: 'Za kolik hodin od svého výjezdu osobní auto nákladní auto dohoní?',
     askDistance: 'Kolik kilometrů od skladu osobní auto nákladní auto dohoní?',
+    names: ['nákladní auto', 'osobní auto'],
+    slowGoes: 'jede',
+    slowCovers: 'ujede',
     slow: [50, 70],
     fast: [80, 120],
   },
@@ -148,7 +163,13 @@ function towardsProblem(): WordProblem {
         : [{ label: 'Počet hodin:', kind: 'fraction' }],
       answers: [askDistance ? String(d1) : formatMixed(t)],
       params: { d, v1, v2 },
-      hints: [],
+      hints: [
+        [`Řekněme, že se ${context.both} potkají za x\u00a0hodin.`],
+        [`${capitalize(context.first)} za x\u00a0hodin ${context.covers} ${v1}x\u00a0km, druhý ${v2}x\u00a0km.`],
+        [`Dohromady je to celých ${formatAmount(d)}\u00a0km: ${noBreak(`${v1}x + ${v2}x = ${formatAmount(d)}`)}`],
+        // The distance comes from the time, so the last step is to work it out.
+        ...(askDistance ? [[`Až vypočítáš x, ${context.first} ${context.covers} ${v1}x\u00a0km.`]] : []),
+      ],
     }
   }
 }
@@ -172,6 +193,7 @@ function catchUpProblem(): WordProblem {
     if (![1, 2, 3, 4, 5, 6, 10].includes(t.den) || 2 * t.num < t.den || t.num > 6 * t.den) continue
     if (askDistance && !Number.isInteger(distance)) continue
     const setup = `${context.leaves(v1)} ${context.follows(withUnit(z, HOURS), v2)}`
+    const [slow, fast] = context.names
     return {
       template: 'motion',
       variant: `${context.name}/${askDistance ? 'catchUpDistance' : 'catchUpTime'}`,
@@ -181,13 +203,15 @@ function catchUpProblem(): WordProblem {
         : [{ label: 'Počet hodin:', kind: 'fraction' }],
       answers: [askDistance ? String(distance) : formatMixed(t)],
       params: { v1, v2, z },
-      hints: [],
+      hints: [
+        [`Řekněme, že ${fast} jede až do dohonění x\u00a0hodin.`],
+        [`${capitalize(slow)} ${context.slowGoes} o ${withUnit(z, HOURS)} déle, tedy ${noBreak(`x + ${z}`)}\u00a0hodin.`],
+        [`${capitalize(fast)} ujede ${v2}x\u00a0km, ${slow} ${context.slowCovers} ${noBreak(`${v1}(x + ${z})`)}\u00a0km.`],
+        [`V místě dohonění mají oba za sebou stejně kilometrů: ${noBreak(`${v2}x = ${v1}(x + ${z})`)}`],
+        ...(askDistance ? [[`Až vypočítáš x, ${fast} ujede ${v2}x\u00a0km.`]] : []),
+      ],
     }
   }
-}
-
-function capitalize(text: string): string {
-  return text[0].toUpperCase() + text.slice(1)
 }
 
 /**

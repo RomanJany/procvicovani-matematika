@@ -43,3 +43,8 @@ export function withUnit(n: number, forms: UnitForms): string {
   const word = category === 'one' ? forms.one : category === 'few' ? forms.few : forms.other
   return `${n}\u00a0${word}`
 }
+
+/** The text with its first letter in upper case: "první vlak" → "První vlak". */
+export function capitalize(text: string): string {
+  return text[0].toUpperCase() + text.slice(1)
+}

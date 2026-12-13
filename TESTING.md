@@ -211,10 +211,22 @@
 - Expected: "Vyřešeno" goes up as usual, and the next problem shows no hints; if it is an "o d let starší" problem again, only the Nápověda button
 - Last tested: never
 
-### No Nápověda where a problem has no hints yet
+### Every word problem has a Nápověda
 - Start: Slovní úlohy
-- Steps: go through problems of other kinds (joint work, motion, counting)
-- Expected: no Nápověda button on them (until their hints are added)
+- Steps: go through about 20 problems of all kinds (joint work, ages, motion, counting) and show all hints of a few
+- Expected: each has a Nápověda button; the last hint (or the last two for slepice a králíci and tickets) is the equation or system with the story's numbers; no hint gives the answers themselves
+- Last tested: never
+
+### Nápověda for joint work
+- Start: Slovní úlohy with a problem like "Mistr udělá zakázku sám za 9 dní, učeň sám za 33 dní. Nejdřív pracuje 7 dní jen mistr…" asking for the days from the start
+- Steps: press Nápověda four times
+- Expected: "1. Řekněme, že od začátku do konce to trvá x dní.", "2. Mistr celých x dní: x/9 zakázky.", "3. Učeň jen x − 7 dní: (x − 7)/33 zakázky.", "4. Spolu je to celá práce, tedy 1: x/9 + (x − 7)/33 = 1", with each fraction drawn with a fraction bar; the answer 8 4/7 is then accepted
+- Last tested: never
+
+### Nápověda for motion and counting
+- Start: Slovní úlohy with a motion problem (two towards each other, or catching up) and later a slepice a králíci or ticket problem
+- Steps: show all hints of each
+- Expected: towards: "Řekněme, že se vlaky potkají za x hodin.", each one's distance as 110x km and 90x km, then 110x + 90x = 200; catching up: the slower one's x + 2 hodin, then 14x = 6(x + 2); a "Kolik kilometrů" question adds "Až vypočítáš x, … ujede 120x km."; slepice a králíci: x + y = 29 and 2x + 4y = 76; tickets: x + y = 19 and 180x + 130y = 3 120
 - Last tested: never
 
 ## Answer typing (Malá násobilka)
