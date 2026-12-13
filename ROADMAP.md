@@ -103,6 +103,9 @@ Single-page React app for practising maths: the multiplication table, division, 
 
 - [ ] A button shows or hides the on-screen keypad, on every device including a computer
   - From a note (asked during: Nápověda step)
+  - Decision: a "Klávesnice" button (keyboard icon) right under the answers, with the keypad below it; the state stays inside ExerciseLoop
+  - Decision: until the child chooses, the keypad starts as before (shown on touch devices, hidden on computers); the choice is saved in localStorage (src/lib/keypad.ts) and used on later visits and in every exercise
+  - Note: on a phone the keypad is the only way to type, so while it's hidden nothing can be typed until it's shown again
 
 ## Open questions
 

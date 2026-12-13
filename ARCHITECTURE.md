@@ -155,6 +155,13 @@ Writes formulas the way a textbook would, with no React or UI code.
 - `formatNumber( n )`: `-5` → `"−5"`
 - `formatLinear( terms, constant? )`: e.g. `"5x − 3"`, `"−x + 2y"`; leaves out zero terms, writes 1x as x and never "+ −5"
 
+## Keypad choice (`src/lib/keypad.ts`)
+Whether the on-screen keypad shows, remembered between visits, with no React or UI code.
+- `KEYPAD_STORAGE_KEY`, `TOUCH_SCREEN` (`(any-pointer: coarse)`)
+- `savedKeypad()`: true shown, false hidden, null when the child never chose
+- `initialKeypad()`: the saved choice, else whether the device has a touch screen
+- `saveKeypad( shown )`: saves the choice; blocked storage just keeps it until the page is closed
+
 ## Theme (`src/lib/theme.ts`)
 - `Theme`: `'light' | 'dark'`
 - `savedTheme()`, `systemTheme()`, `initialTheme()`: the theme saved in `localStorage` (key `THEME_STORAGE_KEY`), the system's `prefers-color-scheme`, and the saved one else the system's; an inline script in `index.html` applies the same rule before the first paint
