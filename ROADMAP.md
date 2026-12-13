@@ -101,13 +101,17 @@ Single-page React app for practising maths: the multiplication table, division, 
   - Review, left as decided: the Nápověda button is mouse/touch only like the Menu and theme buttons (Tab on one-answer problems bounces back to the answers), and a newly shown hint isn't announced to screen readers
   - Decision: joint work hints use the work done in x days, as at the child's school: za 1 den mistr udělá 1/6 práce, za x dní x/6, so x/6 + x/12 = 1.
 
-- [ ] A button shows or hides the on-screen keypad, on every device including a computer
+- [x] A button shows or hides the on-screen keypad, on every device including a computer
   - From a note (asked during: Nápověda step)
-  - Decision: a "Klávesnice" button (keyboard icon) right under the answers, with the keypad below it; the state stays inside ExerciseLoop
+  - Decision: a "Zobrazit klávesnici" / "Skrýt klávesnici" button (keyboard / crossed-out keyboard icon) right under the answers, with the keypad below it; the state stays inside ExerciseLoop
   - Decision: until the child chooses, the keypad starts as before (shown on touch devices, hidden on computers); the choice is saved in localStorage (src/lib/keypad.ts) and used on later visits and in every exercise
   - Note: on a phone the keypad is the only way to type, so while it's hidden nothing can be typed until it's shown again
+  - Review: fixed the default no longer following a touch screen connected mid-exercise (followed live again until the child chooses), the choice not lasting the page visit when storage is blocked (kept in memory then), the roadmap's button name, screen readers not hearing whether the keypad is open (aria-expanded, aria-controls), and tightened the gaps around the button by 20 px; on a 375 × 667 phone the five-row fraction keypad still needs about 60 px of scrolling (25 px before this step)
+  - Review, left as decided: the button is mouse/touch only like the other buttons, and another open tab follows a change only when its next exercise opens
+
+- [ ] The child can choose to practise only one type of slovní úloha
+  - From a note (asked during: keypad step); replaces the Nápověda step's decision to keep one mixed menu entry
 
 ## Open questions
 
 ## Notes
-- Proposed step: the child can choose to practise only one type of slovní úloha (asked during: keypad step; replaces the decision to keep one mixed menu entry)

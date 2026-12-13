@@ -309,6 +309,12 @@
 - Expected: on the mouse-only computer only a "Zobrazit klávesnici" button shows under the answer; on the phone, tablet and touch-screen laptop a "Skrýt klávesnici" button with a keypad 1 2 3 / 4 5 6 / 7 8 9 / ⌫ 0 ↵ below it appears, and the phone's own keyboard doesn't open
 - Last tested: never
 
+### Until a choice, the keypad follows the device
+- Start: a laptop with a detachable or connectable touch screen (or the browser's device emulation), the site's data cleared, Rovnice open with no keypad
+- Steps: connect the touch screen (or switch the emulation to a phone); then press "Skrýt klávesnici" and disconnect and reconnect it
+- Expected: the keypad appears by itself when the touch screen arrives; after hiding it, connecting the touch screen again no longer shows it
+- Last tested: never
+
 ### Showing and hiding the keypad is remembered
 - Start: a computer, Malá násobilka running with the keypad hidden
 - Steps: press "Zobrazit klávesnici", tap 9 and 0 on the keypad for 10 × 9; reload the page and open Rovnice; press "Skrýt klávesnici"; open Slovní úlohy

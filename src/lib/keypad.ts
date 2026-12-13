@@ -8,6 +8,12 @@ export const KEYPAD_STORAGE_KEY = 'keypad'
  */
 export const TOUCH_SCREEN = '(any-pointer: coarse)'
 
+/**
+ * A choice the browser wouldn't store (storage blocked, e.g. in some
+ * private windows), kept for the rest of the page visit instead.
+ */
+let unsaved: boolean | null = null
+
 /** The child's earlier choice: true shown, false hidden, null when they never chose. */
 export function savedKeypad(): boolean | null {
   try {
@@ -15,9 +21,9 @@ export function savedKeypad(): boolean | null {
     if (saved === 'shown') return true
     if (saved === 'hidden') return false
   } catch {
-    // Storage can be blocked, e.g. in some private windows.
+    // Storage can be blocked; the choice of this visit is used then.
   }
-  return null
+  return unsaved
 }
 
 /** Whether the keypad starts shown: the saved choice, else whether the device has a touch screen. */
@@ -25,11 +31,15 @@ export function initialKeypad(): boolean {
   return savedKeypad() ?? window.matchMedia(TOUCH_SCREEN).matches
 }
 
-/** Remembers the choice for the next visit, if the browser allows it. */
+/**
+ * Remembers the choice for later visits, or, when the browser won't
+ * store it, until the page is closed.
+ */
 export function saveKeypad(shown: boolean): void {
   try {
     localStorage.setItem(KEYPAD_STORAGE_KEY, shown ? 'shown' : 'hidden')
+    unsaved = null
   } catch {
-    // Without storage the choice just lasts until the page is closed.
+    unsaved = shown
   }
 }

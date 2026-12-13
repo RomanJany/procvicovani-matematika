@@ -5,7 +5,7 @@ import { Keypad } from '@/components/Keypad'
 import { Button } from '@/components/ui/button'
 import { applyKey, keyFromKeyboard, type AnswerKey, type AnswerStatus } from '@/lib/answer'
 import type { Exercise } from '@/lib/exercise'
-import { initialKeypad, saveKeypad } from '@/lib/keypad'
+import { initialKeypad, saveKeypad, savedKeypad, TOUCH_SCREEN } from '@/lib/keypad'
 import { cn } from '@/lib/utils'
 
 /** The problem on screen, the typed text of each answer, and which one is typed into. */
@@ -98,6 +98,7 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
   const [keypadShown, setKeypadShown] = useState(initialKeypad)
   const boxRef = useRef<HTMLDivElement>(null)
   const problemId = useId()
+  const keypadId = useId()
   // The latest onCorrect, so a parent passing a new function each render
   // doesn't make the effect below call it again for the same problem.
   const onCorrectRef = useRef(onCorrect)
@@ -108,6 +109,17 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
 
   useEffect(() => {
     boxRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    // Until the child chooses, follow the device: a touch screen connected
+    // during the exercise shows the keypad, as the old CSS rule did.
+    const touch = window.matchMedia(TOUCH_SCREEN)
+    function handleChange() {
+      if (savedKeypad() === null) setKeypadShown(touch.matches)
+    }
+    touch.addEventListener('change', handleChange)
+    return () => touch.removeEventListener('change', handleChange)
   }, [])
 
   useEffect(() => {
@@ -161,7 +173,7 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-8">
+    <div className="flex flex-col items-center gap-6">
       <div
         ref={boxRef}
         tabIndex={0}
@@ -205,11 +217,13 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
           ))}
         </div>
       </div>
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-2">
         <Button
           type="button"
           variant="outline"
-          className="h-10 touch-manipulation gap-2 px-3 text-base"
+          className="h-9 touch-manipulation gap-2 px-3 text-base"
+          aria-expanded={keypadShown}
+          aria-controls={keypadId}
           // Keeps focus on the answers, as the keypad keys do; the click still fires.
           onMouseDown={(event) => event.preventDefault()}
           onClick={toggleKeypad}
@@ -217,7 +231,9 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
           {keypadShown ? <KeyboardOff className="size-5" /> : <Keyboard className="size-5" />}
           {keypadShown ? 'Skrýt klávesnici' : 'Zobrazit klávesnici'}
         </Button>
-        {keypadShown && <Keypad kind={fields[active].kind} onKey={pressKey} onEnter={clearActive} />}
+        <div id={keypadId}>
+          {keypadShown && <Keypad kind={fields[active].kind} onKey={pressKey} onEnter={clearActive} />}
+        </div>
       </div>
     </div>
   )

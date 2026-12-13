@@ -53,7 +53,7 @@ The screen of an exercise without a timer: Exercise loop for as long as the chil
 - `FreePractice({ exercise })`
 
 ## Exercise loop (`src/components/ExerciseLoop.tsx`)
-Shows one problem of a topic at a time with its answers, and holds the problem, the typed text of each answer and which answer is active. The problem and its answers sit in one focusable box (not inputs, so a phone never opens its own keyboard) that takes focus back whenever it loses it. Physical keys go through `keyFromKeyboard` and `applyKey` into the active answer, and the Keypad below does the same, with the − ␣ / row when the active answer is a fraction. A "Zobrazit / Skrýt klávesnici" button under the answers shows or hides the Keypad and saves the choice (src/lib/keypad.ts); until the child chooses, it starts shown only on devices with a touch screen. An answer that becomes correct hands over to the next open one; when all are correct the next problem appears right away, without Enter. A wrong answer turns its digits red; Enter or ↵ clears the active answer; Tab, Shift+Tab or a click picks another answer. When an answer's label and boxes don't fit on one line (a fraction answer like "Počet dní:" on a phone), the boxes move below the label together with their unit.
+Shows one problem of a topic at a time with its answers, and holds the problem, the typed text of each answer and which answer is active. The problem and its answers sit in one focusable box (not inputs, so a phone never opens its own keyboard) that takes focus back whenever it loses it. Physical keys go through `keyFromKeyboard` and `applyKey` into the active answer, and the Keypad below does the same, with the − ␣ / row when the active answer is a fraction. A "Zobrazit / Skrýt klávesnici" button under the answers shows or hides the Keypad and saves the choice (src/lib/keypad.ts); until the child chooses, it shows only on devices with a touch screen, following a touch screen connected during the exercise. An answer that becomes correct hands over to the next open one; when all are correct the next problem appears right away, without Enter. A wrong answer turns its digits red; Enter or ↵ clears the active answer; Tab, Shift+Tab or a click picks another answer. When an answer's label and boxes don't fit on one line (a fraction answer like "Počet dní:" on a phone), the boxes move below the label together with their unit.
 - `ExerciseLoop({ exercise, onCorrect? })`: `onCorrect` is called after each fully solved problem
 
 ## Mixed-number hint (`src/components/MixedNumberHint.tsx`)
@@ -158,9 +158,9 @@ Writes formulas the way a textbook would, with no React or UI code.
 ## Keypad choice (`src/lib/keypad.ts`)
 Whether the on-screen keypad shows, remembered between visits, with no React or UI code.
 - `KEYPAD_STORAGE_KEY`, `TOUCH_SCREEN` (`(any-pointer: coarse)`)
-- `savedKeypad()`: true shown, false hidden, null when the child never chose
+- `savedKeypad()`: true shown, false hidden, null when the child never chose; when the browser won't store the choice, the one made during this visit
 - `initialKeypad()`: the saved choice, else whether the device has a touch screen
-- `saveKeypad( shown )`: saves the choice; blocked storage just keeps it until the page is closed
+- `saveKeypad( shown )`: saves the choice in localStorage, or, when storage is blocked, keeps it in memory until the page is closed
 
 ## Theme (`src/lib/theme.ts`)
 - `Theme`: `'light' | 'dark'`
