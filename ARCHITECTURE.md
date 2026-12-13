@@ -25,7 +25,7 @@ The shape every topic has, as data, so one loop shows any topic. Types only.
 One `Exercise` per topic, built from its logic module.
 - `multiplication.tsx`: `multiplication`, a × b with one whole answer, inline
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
-- `equations.tsx`: `equations`, a linear equation (Math text) with one fraction answer `x =`, stacked
+- `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
 
 ## Menu (`src/components/Menu.tsx`)
 Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
@@ -81,7 +81,7 @@ Pure functions for linear equations in x, with no React or UI code. Every equati
 - `Equation`: `{ parts, solution }`, the equation as Math text parts and its one solution as a `Fraction`
 - `randomSolution()`: about 60 % whole numbers from −10 to 10, else fractions with a denominator 2–10 between −5 and 5
 - `coefficientFor( x, minWhole, maxWhole )`, `wholeTimes( m, x )`: a coefficient that keeps m · x whole, and that product
-- `generateEquation( previous? )`: a random mix of ax + b = c (with x + 3 = 7 and 3x = 12), x on both sides, brackets and fraction bars (x/a + b = c, kx/a = c, (x + b)/a = c), never the same as `previous`
+- `generateEquation( previous? )`: a random mix of ax + b = c (with x + 3 = 7 and 3x = 12), x on both sides, brackets and fraction bars (x/a + b = c, kx/a = c, (kx + b)/a = c), never the same as `previous`
 
 ## Formula formatting (`src/lib/formula.ts`)
 Writes formulas the way a textbook would, with no React or UI code.

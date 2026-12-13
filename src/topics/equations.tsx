@@ -11,7 +11,13 @@ import { formatMixed } from '@/lib/fraction'
 export const equations: Exercise<Equation> = {
   layout: 'stacked',
   generate: generateEquation,
-  render: (equation) => <MathText parts={equation.parts} />,
+  render: (equation) => (
+    <div className="flex flex-col items-center gap-3">
+      <MathText parts={equation.parts} />
+      {/* Only the reduced mixed number counts, so say so up front. */}
+      <p className="text-base text-muted-foreground">Zlomek piš jako smíšené číslo v základním tvaru, např. 3 1/2.</p>
+    </div>
+  ),
   fields: () => [{ label: 'x =', kind: 'fraction' }],
   check: (equation, inputs) => checkEach([formatMixed(equation.solution)], inputs),
 }

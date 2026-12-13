@@ -1,4 +1,4 @@
-import { makeFraction, type Fraction } from '@/lib/fraction'
+import { gcd, makeFraction, type Fraction } from '@/lib/fraction'
 import { formatLinear, formatNumber, MINUS, type MathPart } from '@/lib/formula'
 import { pick, randomInt, randomNonZero } from '@/lib/random'
 
@@ -35,11 +35,6 @@ export function coefficientFor(x: Fraction, minWhole: number, maxWhole: number):
     return Math.random() < 0.5 ? -size : size
   }
   return x.den * randomNonZero(Math.max(1, Math.floor(12 / x.den)))
-}
-
-/** Greatest common divisor of two positive integers. */
-function gcd(a: number, b: number): number {
-  return b === 0 ? a : gcd(b, a % b)
 }
 
 /** " + 5" or " − 5": a constant added after a term. */
@@ -99,15 +94,18 @@ function bracketEquation(x: Fraction): Equation {
 }
 
 /**
- * An equation with a fraction bar, which picks its own solution so every
- * number stays whole: x/a + b = c, kx/a = c (a fraction solution), or
- * (x + b)/a = c.
+ * An equation with a fraction bar, every number shown whole:
+ * x/a + b = c (a whole solution, a multiple of a, up to 10 in size),
+ * kx/a = c (k and a without a common factor, so the fraction can't be
+ * reduced; the solution ac/k can be a fraction) or (kx + b)/a = c, built
+ * from a random solution like the other forms, with k a multiple of its
+ * denominator.
  */
 function fractionEquation(): Equation {
   const a = randomInt(2, 6)
   const variant = randomInt(1, 3)
   if (variant === 1) {
-    const t = randomNonZero(6)
+    const t = randomNonZero(Math.floor(10 / a))
     const b = randomNonZero(9)
     return {
       parts: [{ num: 'x', den: String(a) }, `${plusConstant(b)} = ${formatNumber(t + b)}`],
@@ -119,17 +117,19 @@ function fractionEquation(): Equation {
     do {
       k = randomInt(2, 5)
     } while (gcd(k, a) !== 1)
-    const c = randomNonZero(6)
+    const c = randomNonZero(3)
     return {
       parts: [{ num: `${k}x`, den: String(a) }, ` = ${formatNumber(c)}`],
       solution: makeFraction(a * c, k),
     }
   }
-  const b = randomNonZero(9)
+  const x = randomSolution()
+  const k = coefficientFor(x, 1, 3)
   const c = randomNonZero(6)
+  const b = a * c - wholeTimes(k, x)
   return {
-    parts: [{ num: formatLinear([[1, 'x']], b), den: String(a) }, ` = ${formatNumber(c)}`],
-    solution: makeFraction(a * c - b, 1),
+    parts: [{ num: formatLinear([[k, 'x']], b), den: String(a) }, ` = ${formatNumber(c)}`],
+    solution: x,
   }
 }
 

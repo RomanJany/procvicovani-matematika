@@ -9,13 +9,14 @@ export function MathText({ parts, className }: { parts: MathPart[]; className?: 
   return (
     <p
       className={cn(
-        'flex flex-wrap items-center justify-center text-4xl font-semibold tabular-nums sm:text-5xl',
+        'flex flex-wrap items-center justify-center text-center text-3xl font-semibold tabular-nums sm:text-5xl',
         className,
       )}
     >
       {parts.map((part, i) =>
         typeof part === 'string' ? (
-          <span key={i} className="whitespace-pre">
+          // pre-wrap keeps the spaces but lets a long equation wrap on a phone.
+          <span key={i} className="whitespace-pre-wrap">
             {part}
           </span>
         ) : (
