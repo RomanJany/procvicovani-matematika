@@ -1,4 +1,5 @@
 import { formatMixed, makeFraction } from '@/lib/fraction'
+import { randomInt } from '@/lib/random'
 
 /** A division problem: dividend : divisor. */
 export type DivisionProblem = { dividend: number; divisor: number }
@@ -6,11 +7,6 @@ export type DivisionProblem = { dividend: number; divisor: number }
 export const MIN_DIVISOR = 2
 export const MAX_DIVISOR = 10
 export const MAX_DIVIDEND = 100
-
-/** Random integer from min to max, both inclusive. */
-function randomInt(min: number, max: number): number {
-  return min + Math.floor(Math.random() * (max - min + 1))
-}
 
 /**
  * A random problem whose result is a whole number (42 : 6 = 7) or, about
