@@ -15,10 +15,23 @@ export type ExerciseRoute = {
 }
 
 /**
+ * One entry of the list, checked against its own topic's problem type P,
+ * so a topic whose generate and render don't match can't be listed.
+ */
+function route<P>(entry: {
+  path: string
+  title: string
+  exercise: Exercise<P>
+  timed: boolean
+}): ExerciseRoute {
+  return entry as ExerciseRoute
+}
+
+/**
  * Every exercise, in the order the menu shows them. Both the menu and
  * the routes in App are built from this list.
  */
 export const exercises: ExerciseRoute[] = [
-  { path: '/nasobilka', title: 'Malá násobilka', exercise: multiplication, timed: true },
-  { path: '/deleni', title: 'Dělení', exercise: division, timed: true },
+  route({ path: '/nasobilka', title: 'Malá násobilka', exercise: multiplication, timed: true }),
+  route({ path: '/deleni', title: 'Dělení', exercise: division, timed: true }),
 ]

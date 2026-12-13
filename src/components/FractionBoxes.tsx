@@ -21,7 +21,7 @@ export function FractionBoxes({ text, wrong, focused }: FractionBoxesProps) {
 
   function boxClass(part: AnswerPart, size: string) {
     return cn(
-      'flex items-center justify-center rounded-lg border border-input font-semibold tabular-nums',
+      'flex items-center justify-center rounded-lg border border-input bg-transparent font-semibold tabular-nums dark:bg-input/30',
       size,
       focused && parts.active === part && 'border-ring ring-3 ring-ring/50',
     )

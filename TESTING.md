@@ -36,7 +36,7 @@
 ### Start begins the round
 - Start: open Malá násobilka from the menu
 - Steps: click "Start" (or press Enter, since Start is focused)
-- Expected: "1 / 10" above a problem, the input focused; the clock starts now
+- Expected: "1 / 10" above a problem, the answer box highlighted; the clock starts now
 - Last tested: never
 
 ### Counter shows the problem being solved
@@ -48,13 +48,13 @@
 ### Results after 10 correct answers
 - Start: a round at "10 / 10"
 - Steps: answer the last problem correctly
-- Expected: the problem and input disappear; "Hotovo!" and "Čas: X,XX s" with a decimal comma and two decimals, about as long as the round took; a "Zkusit znovu" button, not focused, so a stray Enter does nothing
+- Expected: the problem and answer box disappear; "Hotovo!" and "Čas: X,XX s" with a decimal comma and two decimals, about as long as the round took; a "Zkusit znovu" button, not focused, so a stray Enter does nothing
 - Last tested: never
 
 ### Zkusit znovu starts a new round
 - Start: the results screen
 - Steps: click "Zkusit znovu"
-- Expected: a fresh round at "1 / 10" with the input focused; the next result times only this round
+- Expected: a fresh round at "1 / 10" with the answer box highlighted; the next result times only this round
 - Last tested: never
 
 ### Leaving mid-round
@@ -95,7 +95,7 @@
 - Last tested: never
 
 ## Answer typing (Malá násobilka)
-### Page opens with a problem and the input ready
+### Page opens with a problem and the answer ready
 - Start: open Malá násobilka from the menu and press Start
 - Steps: just look, and type a digit without clicking anywhere
 - Expected: a problem "a × b =" with both numbers from 2 to 10, and the answer box to its right on the same line, highlighted; the digit appears in the box, because the answer has the focus
@@ -128,25 +128,25 @@
 ### Correct answer moves on without Enter
 - Start: the app open with a problem showing, e.g. 8 × 2
 - Steps: type the correct answer digit by digit (1, then 6)
-- Expected: after the first digit the input shows "1" with a normal border; right after the last digit a new problem appears and the input is empty and still focused; no Enter needed
+- Expected: after the first digit the answer box shows "1" with a normal border; right after the last digit a new problem appears and the answer box is empty and still highlighted; no Enter needed
 - Last tested: never
 
 ### Wrong digit turns the digits red right away
 - Start: the app open with a problem showing, e.g. 7 × 9 (= 63)
 - Steps: type 5
-- Expected: the typed digit turns red at once, without waiting for a second digit, while the input's border stays grey; typing 6 instead keeps the digit black, and 64 turns the digits red
+- Expected: the typed digit turns red at once, without waiting for a second digit, while the answer box's border stays grey; typing 6 instead keeps the digit black, and 64 turns the digits red
 - Last tested: never
 
-### Enter clears the input
+### Enter clears the answer
 - Start: the app open with some digits typed, red or not
 - Steps: press Enter
-- Expected: the input is empty; the same problem stays, and the next digit typed is black again unless it's wrong
+- Expected: the answer box is empty; the same problem stays, and the next digit typed is black again unless it's wrong
 - Last tested: never
 
 ### At most 3 digits
 - Start: the app open with a problem showing
 - Steps: type 9999
-- Expected: the input shows "999" in red
+- Expected: the answer box shows "999" in red
 - Last tested: never
 
 ### The same problem never comes twice in a row
@@ -165,7 +165,7 @@
 ### Keypad types the answer
 - Start: a phone or tablet with a problem showing, e.g. 3 × 5
 - Steps: tap 2; tap ⌫; tap 1, then ↵; tap 1, then 5
-- Expected: "2" appears in red; ⌫ removes it; ↵ clears the "1"; after 1 and 5 the next problem appears with an empty input and the counter goes up
+- Expected: "2" appears in red; ⌫ removes it; ↵ clears the "1"; after 1 and 5 the next problem appears with an empty answer box and the counter goes up
 - Last tested: never
 
 ### Tapping the keypad keeps focus on the answer

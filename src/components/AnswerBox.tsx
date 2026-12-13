@@ -25,7 +25,7 @@ export function AnswerBox({ kind, text, wrong, focused }: AnswerBoxProps) {
     <span
       aria-hidden="true"
       className={cn(
-        'flex h-20 min-w-36 items-center justify-center rounded-lg border border-input px-3 text-6xl font-semibold tabular-nums',
+        'flex h-20 min-w-36 items-center justify-center rounded-lg border border-input bg-transparent px-3 text-6xl font-semibold tabular-nums dark:bg-input/30',
         focused && 'border-ring ring-3 ring-ring/50',
         wrong && 'text-destructive',
       )}
