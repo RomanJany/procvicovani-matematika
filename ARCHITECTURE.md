@@ -43,7 +43,12 @@ Start screen with the tab title and heading "Procvičování matematiky" and one
 
 ## Exercise layout (`src/components/ExerciseLayout.tsx`)
 Frame for every exercise screen: sets the tab title, shows an always-visible "Menu" button in the top-left corner that goes back to `/`, and centers the exercise below.
-- `ExerciseLayout({ title, children })`: `title` is the tab title, `children` the exercise
+- `ExerciseLayout({ title, choices?, children })`: `title` is the tab title, `children` the exercise; with `choices` (an exercise with variants), a Variant picker above the exercise, below the corner buttons on a phone
+
+## Variant picker (`src/components/VariantPicker.tsx`)
+A row of buttons that switch between an exercise and its variants, e.g. "Vše · Společná práce · Věk · Pohyb · Počty", each a link to its own address; the current one is filled and marked `aria-current="page"`, and pressing one keeps the focus on the answers.
+- `Choice`: `{ path, label, current }`
+- `VariantPicker({ choices, className? })`
 
 ## Timed round (`src/components/TimedRound.tsx`)
 The screen of a timed exercise. Holds the round's phase (`ready` → `running` → `finished`), the number of solved problems and the time. `ready` shows a Start button; Start notes `performance.now()` and shows "1 / 10" (the problem being solved, counting from 1) above Exercise loop; after `ROUND_LENGTH` correct answers it shows "Hotovo!", the time (`formatSeconds`) and "Zkusit znovu", which starts a new round. All at the same address.

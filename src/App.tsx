@@ -13,16 +13,18 @@ function App() {
       <ThemeToggle />
       <Routes>
         <Route path="/" element={<Menu />} />
-        {exercises.flatMap(({ path, title, exercise, timed, variants = [] }) =>
+        {exercises.flatMap(({ path, title, exercise, timed, variants = [] }) => {
           // The exercise itself, then each of its variants at its own address.
-          [
-            { path, title, exercise },
+          const screens = [
+            { path, title, exercise, label: 'Vše' },
             ...variants.map((variant) => ({
               path: variant.path,
               title: `${title}: ${variant.label}`,
               exercise: variant.exercise,
+              label: variant.label,
             })),
-          ].map((screen) => (
+          ]
+          return screens.map((screen) => (
             <Route
               key={screen.path}
               path={screen.path}
@@ -31,13 +33,22 @@ function App() {
                 // put the Route's key on what it renders, so without it a running
                 // round would carry over when the address switches straight to
                 // another exercise.
-                <ExerciseLayout key={screen.path} title={screen.title}>
+                <ExerciseLayout
+                  key={screen.path}
+                  title={screen.title}
+                  // With variants, every screen of the exercise offers all of them.
+                  choices={
+                    variants.length === 0
+                      ? undefined
+                      : screens.map(({ path: to, label }) => ({ path: to, label, current: to === screen.path }))
+                  }
+                >
                   {timed ? <TimedRound exercise={screen.exercise} /> : <FreePractice exercise={screen.exercise} />}
                 </ExerciseLayout>
               }
             />
-          )),
-        )}
+          ))
+        })}
         {/* Any unknown path goes back to the menu. */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

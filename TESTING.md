@@ -157,6 +157,18 @@
 - Last tested: never
 
 ## Word problems
+### Choosing one type of slovní úloha
+- Start: the menu
+- Steps: open Slovní úlohy; press "Věk"; solve a few problems; reload the page; press "Počty", then "Vše"
+- Expected: the menu still has one "Slovní úlohy" entry; its screen shows "Vše · Společná práce · Věk · Pohyb · Počty" with "Vše" filled; after "Věk" the address ends with `#/slovni-ulohy/vek`, the tab says "Slovní úlohy: Věk", "Věk" is filled, "Vyřešeno" starts from 0 and every problem is an age problem; the reload keeps "Věk"; "Počty" gives only slepice a králíci (pštrosi a ovce, auta a motorky) and tickets; "Vše" mixes all kinds again; after each switch you can type the answer right away
+- Last tested: never
+
+### The type row on a phone
+- Start: a phone (or a window about 375 px wide), Slovní úlohy
+- Steps: just look at the top of the page
+- Expected: the row of types sits below the Menu and theme buttons, wraps onto two lines without running off the screen, and nothing overlaps
+- Last tested: never
+
 ### Slovní úlohy shows a story and a labelled answer
 - Start: the menu
 - Steps: click "Slovní úlohy"
