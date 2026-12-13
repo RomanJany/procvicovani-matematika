@@ -266,3 +266,23 @@
 - Steps: change the address to #/deleni (type it, or jump there in the browser history)
 - Expected: Dělení shows its Start button; nothing from the násobilka round carries over
 - Last tested: never
+
+## Theme
+### The first visit follows the system
+- Start: a browser that never opened the app, with the system set to dark (then again set to light)
+- Steps: open the app
+- Expected: the app is dark (or light) like the system, with no flash of the other theme; the button in the top-right corner shows a sun in the dark theme and a moon in the light one
+- Last tested: never
+
+### Switching the theme and remembering it
+- Start: any screen
+- Steps: click the button in the top-right corner; reload the page
+- Expected: the whole page switches theme at once, answer boxes and keypad included; after the reload the chosen theme stays
+- Last tested: never
+
+### The theme button doesn't take the focus
+- Start: an exercise with a problem showing
+- Steps: click the theme button, then type a digit
+- Expected: the digit goes into the answer, which stays highlighted
+- Last tested: never
+

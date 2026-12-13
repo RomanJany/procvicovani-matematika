@@ -9,7 +9,7 @@ Every push to `main` lints the app, runs the generator check and builds it on Gi
 `npm run check:generators` loads the logic modules through Vite and generates many problems of every generated topic: division, equations, systems, and each word problem template until every variant has 1000 problems. It checks each answer independently with exact numbers, the ranges, the formatting and the Czech text (no NaN or undefined, the right plural, a non-breaking space before units and counted nouns, counts of at least 5 before nouns written in that form) and realistic limits (ages, distances, speeds, times), and exits with an error listing the failures.
 
 ## App (`src/App.tsx`)
-Root component and route table. `src/main.tsx` wraps it in react-router's `HashRouter`, so URLs look like `/#/nasobilka` and work on any static host.
+Root component and route table, with the Theme toggle on every screen. `src/main.tsx` applies the theme (`applyTheme( initialTheme() )`) before the first render and wraps App in react-router's `HashRouter`, so URLs look like `/#/nasobilka` and work on any static host.
 - `/`: Menu
 - one route per entry in Exercises, inside Exercise layout (keyed by path, so each exercise has its own state): Timed round for a `timed` entry, Free practice otherwise
 - any other path: redirects to `/`
@@ -31,6 +31,10 @@ One `Exercise` per topic, built from its logic module.
 - `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
 - `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
 - `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (joint work, ages, motion, counting; exported for the generator check), its text, the mixed-number hint when an answer can be a fraction, and the answers it asks for, stacked
+
+## Theme toggle (`src/components/ThemeToggle.tsx`)
+A button fixed in the top-right corner that switches between the light and the dark theme and saves the choice; it shows a moon in the light theme and a sun in the dark one, and pressing it doesn't move focus off the answers.
+- `ThemeToggle()`: no props
 
 ## Menu (`src/components/Menu.tsx`)
 Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
@@ -138,6 +142,12 @@ Writes formulas the way a textbook would, with no React or UI code.
 - `MINUS`: the minus sign shown in formulas, `−` (U+2212)
 - `formatNumber( n )`: `-5` → `"−5"`
 - `formatLinear( terms, constant? )`: e.g. `"5x − 3"`, `"−x + 2y"`; leaves out zero terms, writes 1x as x and never "+ −5"
+
+## Theme (`src/lib/theme.ts`)
+- `Theme`: `'light' | 'dark'`
+- `initialTheme()`: the theme saved in `localStorage`, else the system's `prefers-color-scheme`
+- `applyTheme( theme )`: toggles the `dark` class on `<html>` (the shadcn theme's dark colours) and sets `color-scheme`
+- `saveTheme( theme )`: saves it for the next visit; without storage the choice lasts until the page closes
 
 ## Random helpers (`src/lib/random.ts`)
 - `randomInt( min, max )`, `randomNonZero( max )`, `pick( items )`
