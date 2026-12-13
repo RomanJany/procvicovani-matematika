@@ -16,7 +16,16 @@ export type ExerciseRoute = {
   /** A timed round of 10 problems, or practice without a timer. */
   timed: boolean
   /** Narrower versions offered on the exercise's screen, e.g. one type of word problem. */
-  variants?: ExerciseVariant[]
+  variants?: ExerciseVariants
+}
+
+/** An exercise's variants and how its screen names them. */
+export type ExerciseVariants = {
+  /** What the row of buttons is called for screen readers, e.g. "Typ úloh". */
+  name: string
+  /** The button for the whole exercise, e.g. "Vše". */
+  all: string
+  list: ExerciseVariant[]
 }
 
 /** A narrower version of an exercise, with its own address, timed like the exercise. */
@@ -38,7 +47,7 @@ function route<P>(entry: {
   title: string
   exercise: Exercise<P>
   timed: boolean
-  variants?: Array<{ path: string; label: string; exercise: Exercise<P> }>
+  variants?: { name: string; all: string; list: Array<{ path: string; label: string; exercise: Exercise<P> }> }
 }): ExerciseRoute {
   return entry as ExerciseRoute
 }
@@ -58,6 +67,10 @@ export const exercises: ExerciseRoute[] = [
     title: 'Slovní úlohy',
     exercise: wordProblems,
     timed: false,
-    variants: WORD_PROBLEM_TYPES.map(({ slug, label, exercise }) => ({ path: `/slovni-ulohy/${slug}`, label, exercise })),
+    variants: {
+      name: 'Typ úloh',
+      all: 'Vše',
+      list: WORD_PROBLEM_TYPES.map(({ slug, label, exercise }) => ({ path: `/slovni-ulohy/${slug}`, label, exercise })),
+    },
   }),
 ]

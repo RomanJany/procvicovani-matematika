@@ -8,13 +8,20 @@ import { jointWorkTemplate } from '@/lib/jointWork'
 import { motionTemplate } from '@/lib/motion'
 import { generateWordProblem, type WordProblem, type WordTemplate } from '@/lib/wordProblem'
 
-/** Every word problem template the topic mixes, each equally likely. */
-export const TEMPLATES: WordTemplate[] = [
-  jointWorkTemplate,
-  agesTemplate,
-  motionTemplate,
-  countingTemplate,
+/**
+ * Every type of word problem: its template, its address part and its
+ * Czech label. The mixed topic and the one-type topics both come from
+ * this list, so a new template gets its own button too.
+ */
+const TYPES: Array<{ slug: string; label: string; template: WordTemplate }> = [
+  { slug: 'spolecna-prace', label: 'Společná práce', template: jointWorkTemplate },
+  { slug: 'vek', label: 'Věk', template: agesTemplate },
+  { slug: 'pohyb', label: 'Pohyb', template: motionTemplate },
+  { slug: 'pocty', label: 'Počty', template: countingTemplate },
 ]
+
+/** Every word problem template the mixed topic uses, each equally likely. */
+export const TEMPLATES: WordTemplate[] = TYPES.map(({ template }) => template)
 
 /**
  * Slovní úlohy from `templates`, each equally likely: one word problem
@@ -35,12 +42,9 @@ export function wordProblemsOf(templates: WordTemplate[]): Exercise<WordProblem>
 export const wordProblems = wordProblemsOf(TEMPLATES)
 
 /** The types of word problem the child can also practise on their own. */
-export const WORD_PROBLEM_TYPES: Array<{ slug: string; label: string; exercise: Exercise<WordProblem> }> = [
-  { slug: 'spolecna-prace', label: 'Společná práce', exercise: wordProblemsOf([jointWorkTemplate]) },
-  { slug: 'vek', label: 'Věk', exercise: wordProblemsOf([agesTemplate]) },
-  { slug: 'pohyb', label: 'Pohyb', exercise: wordProblemsOf([motionTemplate]) },
-  { slug: 'pocty', label: 'Počty', exercise: wordProblemsOf([countingTemplate]) },
-]
+export const WORD_PROBLEM_TYPES: Array<{ slug: string; label: string; exercise: Exercise<WordProblem> }> = TYPES.map(
+  ({ slug, label, template }) => ({ slug, label, exercise: wordProblemsOf([template]) }),
+)
 
 /** A word problem as shown: the story, the fraction hint when needed, and the Nápověda. */
 function renderWordProblem(problem: WordProblem) {

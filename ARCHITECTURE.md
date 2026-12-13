@@ -17,6 +17,7 @@ Root component and route table, with the Theme toggle on every screen. `src/main
 ## Exercises (`src/exercises.ts`)
 The one list of exercises the app offers, in menu order. Menu and the routes in App are both built from it, so a new exercise is one entry here plus its topic.
 - `ExerciseRoute`: `{ path, title, exercise, timed, variants? }`; `title` is the menu label and the tab title, `exercise` the topic, `timed` picks a timed round of 10 or practice without a timer
+- `ExerciseVariants`: `{ name, all, list }`, an exercise's variants with the name of their row for screen readers ("Typ úloh") and the label of the whole exercise's button ("Vše")
 - `ExerciseVariant`: `{ path, label, exercise }`, a narrower version chosen on the exercise's screen rather than in the menu; timed like its exercise
 - `exercises`: the list (see Topics): Malá násobilka `/nasobilka` and Dělení `/deleni` timed, Rovnice `/rovnice`, Soustavy rovnic `/soustavy` and Slovní úlohy `/slovni-ulohy` without a timer; Slovní úlohy has a variant per type at `/slovni-ulohy/spolecna-prace`, `/vek`, `/pohyb` and `/pocty`
 
@@ -31,7 +32,7 @@ One `Exercise` per topic, built from its logic module.
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
 - `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
 - `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
-- `wordProblems.tsx`: `wordProblemsOf( templates )`, a Slovní úlohy topic from those templates (its text, the mixed-number hint when an answer can be a fraction, the Nápověda (WordHints), and the answers it asks for, stacked); `wordProblems`, every template in `TEMPLATES` mixed (joint work, ages, motion, counting; exported for the generator check); `WORD_PROBLEM_TYPES`, one topic per template with its slug and Czech label (Společná práce, Věk, Pohyb, Počty)
+- `wordProblems.tsx`: `wordProblemsOf( templates )`, a Slovní úlohy topic from those templates (its text, the mixed-number hint when an answer can be a fraction, the Nápověda (WordHints), and the answers it asks for, stacked); `wordProblems`, every template in `TEMPLATES` mixed (joint work, ages, motion, counting; exported for the generator check); `WORD_PROBLEM_TYPES`, one topic per template with its slug and Czech label (Společná práce, Věk, Pohyb, Počty); `TEMPLATES` and `WORD_PROBLEM_TYPES` come from one list of types, so a new template gets its own button too
 
 ## Theme toggle (`src/components/ThemeToggle.tsx`)
 A button in the top-right corner (scrolling with the page) that switches between the light and the dark theme and saves the choice; it shows a moon in the light theme and a sun in the dark one, and pressing it doesn't move focus off the answers. Until a theme is chosen it follows changes of the system's preference, and it follows a choice made in another tab.
@@ -43,11 +44,11 @@ Start screen with the tab title and heading "Procvičování matematiky" and one
 
 ## Exercise layout (`src/components/ExerciseLayout.tsx`)
 Frame for every exercise screen: sets the tab title, shows an always-visible "Menu" button in the top-left corner that goes back to `/`, and centers the exercise below.
-- `ExerciseLayout({ title, choices?, children })`: `title` is the tab title, `children` the exercise; with `choices` (an exercise with variants), a Variant picker above the exercise, below the corner buttons on a phone
+- `ExerciseLayout({ title, choices?, children })`: `title` is the tab title, `children` the exercise; with `choices` (an exercise with variants), a Variant picker above the exercise, always below the corner buttons
 
 ## Variant picker (`src/components/VariantPicker.tsx`)
 A row of buttons that switch between an exercise and its variants, e.g. "Vše · Společná práce · Věk · Pohyb · Počty", each a link to its own address; the current one is filled and marked `aria-current="page"`, and pressing one keeps the focus on the answers.
-- `Choice`: `{ path, label, current }`
+- `Choice`: `{ path, label, current }`; `Choices`: `{ name, list }`, the buttons and the row's name for screen readers
 - `VariantPicker({ choices, className? })`
 
 ## Timed round (`src/components/TimedRound.tsx`)

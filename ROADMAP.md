@@ -109,11 +109,13 @@ Single-page React app for practising maths: the multiplication table, division, 
   - Review: fixed the default no longer following a touch screen connected mid-exercise (followed live again until the child chooses), the choice not lasting the page visit when storage is blocked (kept in memory then), the roadmap's button name, screen readers not hearing whether the keypad is open (aria-expanded, aria-controls), and tightened the gaps around the button by 20 px; on a 375 × 667 phone the five-row fraction keypad still needs about 60 px of scrolling (25 px before this step)
   - Review, left as decided: the button is mouse/touch only like the other buttons, and another open tab follows a change only when its next exercise opens
 
-- [ ] The child can choose to practise only one type of slovní úloha
+- [x] The child can choose to practise only one type of slovní úloha
   - From a note (asked during: keypad step); replaces the Nápověda step's decision to keep one mixed menu entry
   - Decision (Claude, autonomous run): the menu keeps one "Slovní úlohy" entry; its screen gets a row of buttons "Vše · Společná práce · Věk · Pohyb · Počty", the current one highlighted
   - Decision (Claude, autonomous run): each type has its own address (`#/slovni-ulohy/spolecna-prace`, `/vek`, `/pohyb`, `/pocty`; "Vše" stays `#/slovni-ulohy`), so a reload or a bookmark keeps the type; switching type starts a fresh practice, so "Vyřešeno" starts from 0
   - Decision (Claude, autonomous run): "Počty" covers slepice a králíci and the tickets, the two systems of equations
+  - Review (autonomous run): fixed the types being listed apart from the templates (now one list, so a new template gets its own button), "Vše" and the row's screen-reader name being fixed in shared code (now on the exercise entry), and the row touching the corner buttons on a phone held sideways (now always below them)
+  - Review, left as decided (autonomous run): the type buttons are mouse/touch only, like the other buttons on exercise screens
 
 ## Open questions
 
