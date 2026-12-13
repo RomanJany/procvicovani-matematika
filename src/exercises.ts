@@ -1,5 +1,6 @@
 import type { Exercise } from '@/lib/exercise'
 import { division } from '@/topics/division'
+import { equations } from '@/topics/equations'
 import { multiplication } from '@/topics/multiplication'
 
 /** One exercise the app offers: its address, its name and its topic. */
@@ -34,4 +35,5 @@ function route<P>(entry: {
 export const exercises: ExerciseRoute[] = [
   route({ path: '/nasobilka', title: 'Malá násobilka', exercise: multiplication, timed: true }),
   route({ path: '/deleni', title: 'Dělení', exercise: division, timed: true }),
+  route({ path: '/rovnice', title: 'Rovnice', exercise: equations, timed: false }),
 ]

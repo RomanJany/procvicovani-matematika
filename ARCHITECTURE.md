@@ -14,7 +14,7 @@ Root component and route table. `src/main.tsx` wraps it in react-router's `HashR
 ## Exercises (`src/exercises.ts`)
 The one list of exercises the app offers, in menu order. Menu and the routes in App are both built from it, so a new exercise is one entry here plus its topic.
 - `ExerciseRoute`: `{ path, title, exercise, timed }`; `title` is the menu label and the tab title, `exercise` the topic, `timed` picks a timed round of 10 or practice without a timer
-- `exercises`: the list (see Topics)
+- `exercises`: the list (see Topics): Malá násobilka `/nasobilka` and Dělení `/deleni` timed, Rovnice `/rovnice` without a timer
 
 ## Exercise interface (`src/lib/exercise.ts`)
 The shape every topic has, as data, so one loop shows any topic. Types only.
@@ -25,6 +25,7 @@ The shape every topic has, as data, so one loop shows any topic. Types only.
 One `Exercise` per topic, built from its logic module.
 - `multiplication.tsx`: `multiplication`, a × b with one whole answer, inline
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
+- `equations.tsx`: `equations`, a linear equation (Math text) with one fraction answer `x =`, stacked
 
 ## Menu (`src/components/Menu.tsx`)
 Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
@@ -45,6 +46,10 @@ The screen of an exercise without a timer: Exercise loop for as long as the chil
 ## Exercise loop (`src/components/ExerciseLoop.tsx`)
 Shows one problem of a topic at a time with its answers, and holds the problem, the typed text of each answer and which answer is active. The problem and its answers sit in one focusable box (not inputs, so a phone never opens its own keyboard) that takes focus back whenever it loses it. Physical keys go through `keyFromKeyboard` and `applyKey` into the active answer, and on touch devices (`any-pointer: coarse`) the Keypad below does the same, with the − ␣ / row when the active answer is a fraction. An answer that becomes correct hands over to the next open one; when all are correct the next problem appears right away, without Enter. A wrong answer turns its digits red; Enter or ↵ clears the active answer; Tab, Shift+Tab or a click picks another answer.
 - `ExerciseLoop({ exercise, onCorrect? })`: `onCorrect` is called after each fully solved problem
+
+## Math text (`src/components/MathText.tsx`)
+Shows a formula from its `MathPart`s: text as it is, fractions with the numerator over the denominator and a fraction bar.
+- `MathText({ parts, className? })`
 
 ## Answer box (`src/components/AnswerBox.tsx`)
 Displays one typed answer; it holds no state and doesn't handle typing.
@@ -70,6 +75,23 @@ Pure functions for division problems, with no React or UI code.
 - `MIN_DIVISOR`, `MAX_DIVISOR`, `MAX_DIVIDEND`: divisor 2–10, dividend 1–100
 - `generateDivision( previous? )`: about half whole results (42 : 6) and half fractions (45 : 6), never repeating `previous`
 - `divisionAnswer( problem )`: the result's one correct spelling, e.g. `"7 1/2"`
+
+## Equation logic (`src/lib/equation.ts`)
+Pure functions for linear equations in x, with no React or UI code. Every equation is generated backwards from its solution, so all numbers shown are whole.
+- `Equation`: `{ parts, solution }`, the equation as Math text parts and its one solution as a `Fraction`
+- `randomSolution()`: about 60 % whole numbers from −10 to 10, else fractions with a denominator 2–10 between −5 and 5
+- `coefficientFor( x, minWhole, maxWhole )`, `wholeTimes( m, x )`: a coefficient that keeps m · x whole, and that product
+- `generateEquation( previous? )`: a random mix of ax + b = c (with x + 3 = 7 and 3x = 12), x on both sides, brackets and fraction bars (x/a + b = c, kx/a = c, (x + b)/a = c), never the same as `previous`
+
+## Formula formatting (`src/lib/formula.ts`)
+Writes formulas the way a textbook would, with no React or UI code.
+- `MathPart`: a text piece or a `{ num, den }` fraction
+- `MINUS`: the minus sign shown in formulas, `−` (U+2212)
+- `formatNumber( n )`: `-5` → `"−5"`
+- `formatLinear( terms, constant? )`: e.g. `"5x − 3"`, `"−x + 2y"`; leaves out zero terms, writes 1x as x and never "+ −5"
+
+## Random helpers (`src/lib/random.ts`)
+- `randomInt( min, max )`, `randomNonZero( max )`, `pick( items )`
 
 ## Round logic (`src/lib/round.ts`)
 Pure helpers for the timed round, with no React or UI code.

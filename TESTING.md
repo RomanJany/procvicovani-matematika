@@ -94,6 +94,31 @@
 - Expected: the minus after a digit, the second space and the slash right after a space type nothing; the answer shows 7 in the whole-part box with the numerator highlighted
 - Last tested: never
 
+## Equations
+### Rovnice opens without a timer
+- Start: the menu
+- Steps: click "Rovnice"
+- Expected: no Start button; "Vyřešeno: 0", an equation in x, and below it "x =" with the fraction boxes, the whole-part box highlighted; the keypad on touch devices has the − ␣ / row
+- Last tested: never
+
+### Solving moves on and counts
+- Start: Rovnice open, e.g. with 10(x − 9) = 5x − 130 (x = −8)
+- Steps: type -, 8
+- Expected: the minus appears in front of the boxes and 8 in the whole-part box; right away a new equation appears and the counter shows "Vyřešeno: 1"; there is no time and no end
+- Last tested: never
+
+### A fraction solution
+- Start: Rovnice open with an equation such as 5x = −3 (x = −3/5)
+- Steps: type -, 3, /, 5
+- Expected: the 3 goes into the numerator (the whole-part box stays empty), the 5 into the denominator, and a new equation appears
+- Last tested: never
+
+### Equations look like a textbook
+- Start: Rovnice open
+- Steps: solve or skip through about 30 equations (Enter clears, Menu and back gives new ones)
+- Expected: a mix of ax + b = c, x + b = c, ax = c, x on both sides, brackets like 2(x + 3) = x + 10 and fraction bars like x/3 + 1 = 4; never "1x", "0x", "+ −5" or a fraction that could be reduced, like 2x/4; minus signs are the long −
+- Last tested: never
+
 ## Answer typing (Malá násobilka)
 ### Page opens with a problem and the answer ready
 - Start: open Malá násobilka from the menu and press Start
