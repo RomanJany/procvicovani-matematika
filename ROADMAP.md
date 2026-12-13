@@ -93,6 +93,7 @@ Single-page React app for practising maths: the multiplication table, division, 
   - Decision: `WordProblem.hints` is `MathPart[][]`: each hint is one line of text and drawn fractions, shown with MathText; each template writes as many hints as it needs, in its own order.
   - Decision: the Nápověda lives in Slovní úlohy's own view (WordHints under the story); the Exercise interface and ExerciseLoop stay as they are
   - Decision: a problem solved after a hint counts in "Vyřešeno" as usual
+  - Decision: the maths in a hint is kept on one line with non-breaking spaces (`noBreak`), so it never wraps mid-expression on a phone; the text around it wraps normally
   - Decision: joint work hints use the work done in x days, as at the child's school: za 1 den mistr udělá 1/6 práce, za x dní x/6, so x/6 + x/12 = 1.
 
 ## Open questions

@@ -4,6 +4,14 @@
  */
 export type MathPart = string | { num: string; den: string }
 
+/**
+ * Keeps a formula on one line: every space becomes a non-breaking space,
+ * so "x + (x + 4) = 18" never wraps in the middle on a phone.
+ */
+export function noBreak(formula: string): string {
+  return formula.replaceAll(' ', '\u00a0')
+}
+
 /** The minus sign shown in formulas (U+2212), wider than a hyphen. */
 export const MINUS = '−'
 

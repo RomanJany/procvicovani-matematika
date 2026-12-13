@@ -121,7 +121,7 @@ The joint-work template: A alone takes a days (or hours), B alone b. Six context
 The ages template, solved with an equation; every age asked for is at least 5, so "let" fits after the answer.
 - older by d with the sum of both ages (two siblings, either older), or k times older now and m times older in n years (a parent or grandparent and a child, worked backwards from the child's age so n is whole, the gap realistic and nobody too old in n years)
 - `agesTemplate`: two whole answers labelled by name, e.g. "Jana:" … "let"
-- hints: older by d gives three (the younger one has x let, the older one x + d, then x + (x + d) = sum); times older has none yet
+- hints: older by d gives three (the younger one has x let, the older one x + d, then x + (x + d) = sum); times older gives four (the child has x let, the older one kx, both ages in n years, then kx + n = m(x + n))
 
 ## Motion problems (`src/lib/motion.ts`)
 The motion template, solved with an equation.
@@ -144,6 +144,7 @@ The counting template, solved with a system of two equations.
 ## Formula formatting (`src/lib/formula.ts`)
 Writes formulas the way a textbook would, with no React or UI code.
 - `MathPart`: a text piece or a `{ num, den }` fraction
+- `noBreak( formula )`: every space becomes a non-breaking space, so a formula in a hint never wraps mid-expression
 - `MINUS`: the minus sign shown in formulas, `−` (U+2212)
 - `formatNumber( n )`: `-5` → `"−5"`
 - `formatLinear( terms, constant? )`: e.g. `"5x − 3"`, `"−x + 2y"`; leaves out zero terms, writes 1x as x and never "+ −5"

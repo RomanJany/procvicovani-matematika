@@ -187,6 +187,18 @@
 - Expected: each press adds one numbered line under the story: "1. Řekněme, že Jana má x let.", "2. Petr je o 6 let starší, má tedy x + 6 let.", "3. Dohromady je jim 26 let: x + (x + 6) = 26"; after the third the button is gone; no hint gives the ages themselves
 - Last tested: never
 
+### Nápověda for a "kolikrát starší" problem
+- Start: Slovní úlohy with a problem like "Otec je čtyřikrát starší než syn. Za 18 let bude jen dvakrát starší." (reload until one appears)
+- Steps: press Nápověda four times
+- Expected: "1. Řekněme, že syn má x let.", "2. Otec je čtyřikrát starší, má tedy 4x let.", "3. Za 18 let bude mít syn x + 18 let a otec 4x + 18 let.", "4. Pak bude otec dvakrát starší: 4x + 18 = 2(x + 18)"; "otec", "maminka", "dědeček" and "babička" are lowercase inside the hints; after the fourth the button is gone
+- Last tested: never
+
+### Hint maths stays on one line on a phone
+- Start: a phone (or a narrow window), Slovní úlohy with an age problem
+- Steps: show all its hints
+- Expected: a line may wrap between words of the text, but never inside the maths: "x + 18 let" and "4x + 18 = 2(x + 18)" each stay whole
+- Last tested: never
+
 ### Nápověda keeps the answers focused
 - Start: Slovní úlohy with an "o d let starší" problem
 - Steps: press Nápověda, then type the first answer on the keyboard (or tap the keypad on a phone)
@@ -201,7 +213,7 @@
 
 ### No Nápověda where a problem has no hints yet
 - Start: Slovní úlohy
-- Steps: go through problems of other kinds (joint work, "kolikrát starší", motion, counting)
+- Steps: go through problems of other kinds (joint work, motion, counting)
 - Expected: no Nápověda button on them (until their hints are added)
 - Last tested: never
 

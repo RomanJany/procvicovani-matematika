@@ -1,4 +1,5 @@
 import { TIMES, withUnit, YEARS } from '@/lib/czech'
+import { noBreak } from '@/lib/formula'
 import { pick, randomInt } from '@/lib/random'
 import type { WordProblem, WordTemplate } from '@/lib/wordProblem'
 
@@ -47,8 +48,8 @@ function olderByProblem(): WordProblem {
     params: { d, s },
     hints: [
       [`Řekněme, že ${younger.nom} má x\u00a0let.`],
-      [`${older.nom} je o ${withUnit(d, YEARS)} starší, má tedy x + ${d}\u00a0let.`],
-      [`Dohromady je jim ${withUnit(s, YEARS)}: x + (x + ${d}) = ${s}`],
+      [`${older.nom} je o ${withUnit(d, YEARS)} starší, má tedy ${noBreak(`x + ${d}`)}\u00a0let.`],
+      [`Dohromady je jim ${withUnit(s, YEARS)}: ${noBreak(`x + (x + ${d}) = ${s}`)}`],
     ],
   }
 }
@@ -70,6 +71,8 @@ function timesOlderProblem(): WordProblem {
     if (!Number.isInteger(n) || n < 1 || n > 30) continue
     // Realistic now and in n years too.
     if (older - child < family.minGap || older + n > family.maxOlder) continue
+    // "Otec" starts the story's sentences, but not the hints' sentences.
+    const olderName = family.older.nom.toLowerCase()
     return {
       template: 'ages',
       variant: `${family.older.nom} a ${family.younger.nom}/timesOlder`,
@@ -80,7 +83,14 @@ function timesOlderProblem(): WordProblem {
       ],
       answers: [String(child), String(older)],
       params: { k, m, n },
-      hints: [],
+      hints: [
+        [`Řekněme, že ${family.younger.nom} má x\u00a0let.`],
+        [`${family.older.nom} je ${TIMES[k]} starší, má tedy ${k}x\u00a0let.`],
+        [
+          `Za ${withUnit(n, YEARS)} bude mít ${family.younger.nom} ${noBreak(`x + ${n}`)}\u00a0let a ${olderName} ${noBreak(`${k}x + ${n}`)}\u00a0let.`,
+        ],
+        [`Pak bude ${olderName} ${TIMES[m]} starší: ${noBreak(`${k}x + ${n} = ${m}(x + ${n})`)}`],
+      ],
     }
   }
 }
