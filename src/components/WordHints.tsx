@@ -4,6 +4,7 @@ import { Lightbulb } from 'lucide-react'
 import { MathText } from '@/components/MathText'
 import { Button } from '@/components/ui/button'
 import type { MathPart } from '@/lib/formula'
+import { splitEquation } from '@/lib/wordProblem'
 
 /**
  * Keeps focus on the answers: without this, pressing the button would
@@ -14,26 +15,8 @@ function keepFocus(event: MouseEvent) {
   event.preventDefault()
 }
 
-/** How a hint's text is shown: smaller than the story, left-aligned. */
+/** How a hint is shown: smaller than the story, left-aligned. */
 const HINT_TEXT = 'justify-start text-left text-xl font-normal sm:text-2xl'
-
-/**
- * Splits a hint at its last ": " when what follows is an equation, so the
- * equation can be kept on one line: "Dohromady je jim 30 let: x + (x + 8) = 30"
- * gives the text "Dohromady je jim 30 let:" and the equation
- * "x + (x + 8) = 30". A hint without one stays as it is.
- */
-function splitEquation(hint: MathPart[]): { text: MathPart[]; equation: MathPart[] | null } {
-  const at = hint.findLastIndex((part) => typeof part === 'string' && part.includes(': '))
-  if (at === -1) return { text: hint, equation: null }
-  const part = hint[at] as string
-  const cut = part.lastIndexOf(': ')
-  const equation = [part.slice(cut + 2), ...hint.slice(at + 1)].filter((piece) => piece !== '')
-  if (!equation.some((piece) => typeof piece === 'string' && piece.includes('='))) {
-    return { text: hint, equation: null }
-  }
-  return { text: [...hint.slice(0, at), part.slice(0, cut + 1)], equation }
-}
 
 /**
  * The Nápověda for one word problem: each press of the button shows one
@@ -58,7 +41,7 @@ export function WordHints({ hints }: { hints: MathPart[][] }) {
               <li key={i} className="flex items-baseline gap-2 text-xl sm:text-2xl">
                 <span className="text-muted-foreground tabular-nums">{i + 1}.</span>
                 <div className="flex flex-wrap items-center gap-x-1.5">
-                  <MathText parts={text} className={HINT_TEXT} />
+                  <MathText inline parts={text} className={HINT_TEXT} />
                   {equation !== null && <MathText parts={equation} className={`${HINT_TEXT} flex-nowrap`} />}
                 </div>
               </li>

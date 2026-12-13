@@ -86,7 +86,7 @@ Single-page React app for practising maths: the multiplication table, division, 
   - From a note (noted during: Menu step)
   - Decision (Claude, autonomous run): an icon button in the top-right corner of every screen (moon in the light theme, sun in the dark one); the choice is saved in localStorage, and until one is chosen the system's preference is followed; an inline script in index.html sets the theme before the first paint
   - Review (autonomous run): fixed a possible light flash before the bundle loads, the fixed button covering long word problems on phones (now scrolls with the page), buttons fading instead of switching at once, and not following system or other-tab changes; kept as decided: on exercise screens the button is mouse-only, like Menu
-- [ ] Slovní úlohy offer a Nápověda that shows how to set up the equation or system
+- [x] Slovní úlohy offer a Nápověda that shows how to set up the equation or system
   - Decision: a "Nápověda" button under the problem shows one more hint per press, written for this exact problem: what x (and y) stands for, each sentence written as maths, then the whole equation or system. The child still solves it; the hints never show the result. Each template writes its hints together with its text.
   - Decision: only Slovní úlohy get hints; Rovnice and Soustavy rovnic don't.
   - Decision: Slovní úlohy stays one menu entry that mixes every type, with no entry per type.
@@ -97,6 +97,8 @@ Single-page React app for practising maths: the multiplication table, division, 
   - Decision: `npm run check:generators` checks the hints of every word problem: they exist, their equations hold for the answers, none gives the result, and the maths never breaks
   - Decision: a hint's equation is kept whole on one line (WordHints splits it off after the hint's last ": ")
   - Decision: also in this step, the fraction answer boxes for "Počet dní:" are made to fit on a 375 px phone (found while checking the hints): when an answer's label and boxes don't fit on one line, the boxes move below the label; the label never breaks
+  - Review: fixed "oba" for the two cars in the catch-up hint (now "obě", and "stejnou vzdálenost"), a "." or word after a fraction starting a line on its own in hints on a phone (hint text now flows, fractions glued to their neighbours), the generator check copying splitEquation (now shared from wordProblem.ts), the hints skipping the formula and plural checks (a unit after ":" now counts too), and `label()` not using `capitalize`
+  - Review, left as decided: the Nápověda button is mouse/touch only like the Menu and theme buttons (Tab on one-answer problems bounces back to the answers), and a newly shown hint isn't announced to screen readers
   - Decision: joint work hints use the work done in x days, as at the child's school: za 1 den mistr udělá 1/6 práce, za x dní x/6, so x/6 + x/12 = 1.
 
 - [ ] A button shows or hides the on-screen keypad, on every device including a computer

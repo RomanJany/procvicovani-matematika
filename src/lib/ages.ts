@@ -1,4 +1,4 @@
-import { TIMES, withUnit, YEARS } from '@/lib/czech'
+import { capitalize, TIMES, withUnit, YEARS } from '@/lib/czech'
 import { noBreak } from '@/lib/formula'
 import { pick, randomInt } from '@/lib/random'
 import type { WordProblem, WordTemplate } from '@/lib/wordProblem'
@@ -26,7 +26,7 @@ const FAMILIES: Family[] = [
 
 /** "Jana" → "Jana:", "syn" → "Syn:", the label of an age answer. */
 function label(person: Person): string {
-  return `${person.nom[0].toUpperCase()}${person.nom.slice(1)}:`
+  return `${capitalize(person.nom)}:`
 }
 
 /** "Petr je o 3 roky starší než Jana. Dohromady je jim 27 let." Ages 5–15 and +1–10 years. */

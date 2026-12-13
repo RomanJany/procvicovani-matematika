@@ -79,6 +79,8 @@ type CatchUpContext = {
   /** "jde" or "jede", and "ujde" or "ujede", for the slower one; the faster one always "jede", "ujede". */
   slowGoes: string
   slowCovers: string
+  /** "oba", or "obě" when both are neuter (the two cars). */
+  both: string
   slow: [number, number]
   fast: [number, number]
 }
@@ -93,6 +95,7 @@ const CATCH_UP: CatchUpContext[] = [
     names: ['chodec', 'cyklista'],
     slowGoes: 'jde',
     slowCovers: 'ujde',
+    both: 'oba',
     slow: [3, 6],
     fast: [12, 24],
   },
@@ -105,6 +108,7 @@ const CATCH_UP: CatchUpContext[] = [
     names: ['cyklista', 'auto'],
     slowGoes: 'jede',
     slowCovers: 'ujede',
+    both: 'oba',
     slow: [12, 25],
     fast: [40, 90],
   },
@@ -117,6 +121,7 @@ const CATCH_UP: CatchUpContext[] = [
     names: ['nákladní auto', 'osobní auto'],
     slowGoes: 'jede',
     slowCovers: 'ujede',
+    both: 'obě',
     slow: [50, 70],
     fast: [80, 120],
   },
@@ -207,7 +212,7 @@ function catchUpProblem(): WordProblem {
         [`Řekněme, že ${fast} jede až do dohonění x\u00a0hodin.`],
         [`${capitalize(slow)} ${context.slowGoes} o ${withUnit(z, HOURS)} déle, tedy ${noBreak(`x + ${z}`)}\u00a0hodin.`],
         [`${capitalize(fast)} ujede ${v2}x\u00a0km, ${slow} ${context.slowCovers} ${noBreak(`${v1}(x + ${z})`)}\u00a0km.`],
-        [`V místě dohonění mají oba za sebou stejně kilometrů: ${noBreak(`${v2}x = ${v1}(x + ${z})`)}`],
+        [`V místě dohonění mají ${context.both} za sebou stejnou vzdálenost: ${noBreak(`${v2}x = ${v1}(x + ${z})`)}`],
         ...(askDistance ? [[`Až vypočítáš x, ${fast} ujede ${v2}x\u00a0km.`]] : []),
       ],
     }

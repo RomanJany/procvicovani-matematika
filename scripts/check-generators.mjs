@@ -108,8 +108,10 @@ const UGLY_FORMULA = /(^|[^\d])[01][xy]|\+ −|− −|\+ -|NaN|undefined/
 // Word problems: every variant of every template, ROUNDS times each.
 {
   const { TEMPLATES } = await load('/src/topics/wordProblems.tsx')
+  const { splitEquation } = await load('/src/lib/wordProblem.ts')
   const WRONG_PLURAL =
-    /(^|[^\d])1 (dny|dní|hodiny|hodin|roky|let|km)[ .,?]|(^|[^\d])[234] (den|dní|hodinu|hodin|rok|let)[ .,?]|(^|[^\d])([05-9]|1\d|[2-9]\d) (den|dny|hodinu|hodiny|rok|roky)[ .,?]/
+    // A count with the wrong form of the unit after it, the unit ending at anything but a letter.
+    /(^|[^\d])1 (dny|dní|hodiny|hodin|roky|let|km)(?!\p{L})|(^|[^\d])[234] (den|dní|hodinu|hodin|rok|let)(?!\p{L})|(^|[^\d])([05-9]|1\d|[2-9]\d) (den|dny|hodinu|hodiny|rok|roky)(?!\p{L})/u
   // Independent checks per template and question, on exact numbers: p/q is the answer.
   const verifiers = {
     'joint-work': {
@@ -152,16 +154,13 @@ const UGLY_FORMULA = /(^|[^\d])[01][xy]|\+ −|− −|\+ -|NaN|undefined/
   /** A hint as plain text, fractions written as "x/6". */
   const hintText = (hint) => hint.map((p) => (typeof p === 'string' ? p : `${p.num}/${p.den}`)).join('')
 
-  /** The equation ending a hint ("…: x + y = 20") as shown and as JavaScript, or null. */
+  /** The equation ending a hint ("…: x + y = 20"), found the way Nápověda finds it, as shown and as JavaScript, or null. */
   function hintEquation(hint) {
-    const at = hint.findLastIndex((part) => typeof part === 'string' && part.includes(': '))
-    if (at === -1) return null
-    const parts = [hint[at].slice(hint[at].lastIndexOf(': ') + 2), ...hint.slice(at + 1)]
-    const shown = hintText(parts)
-    if (!shown.includes('=')) return null
+    const { equation } = splitEquation(hint)
+    if (equation === null) return null
     // The digit groups of "6 300" belong to the number.
-    const joined = parts.map((p) => (typeof p === 'string' ? p.replace(/(\d)\u00a0(?=\d)/g, '$1') : p))
-    return { shown, js: formulaToJs(joined) }
+    const joined = equation.map((p) => (typeof p === 'string' ? p.replace(/(\d)\u00a0(?=\d)/g, '$1') : p))
+    return { shown: hintText(equation), js: formulaToJs(joined) }
   }
 
   /** The hints set the problem up as an equation that holds for its answers, and leave solving it to the child. */
@@ -174,6 +173,8 @@ const UGLY_FORMULA = /(^|[^\d])[01][xy]|\+ −|− −|\+ -|NaN|undefined/
     }
     // A normal space next to an operator lets a line break inside the maths.
     if (/[xy\d)] [+−=]|[+−=] [xy\d(]/.test(text)) fail('word hint maths wraps', text)
+    // As for the stories, except a number inside an expression: "x + 2 hodin" is the agreed form.
+    if (WRONG_PLURAL.test(text.replaceAll('\u00a0', ' ').replace(/([+−] )\d+/g, '$1x'))) fail('word hint plural', text)
     const variant = wp.variant.split('/').at(-1)
     const value = (f) => (f ? f.p / f.q : undefined)
     const { x, y } = hintUnknowns[template]?.[variant]?.(wp.params) ?? { x: value(parsed[0]), y: value(parsed[1]) }
@@ -182,6 +183,7 @@ const UGLY_FORMULA = /(^|[^\d])[01][xy]|\+ −|− −|\+ -|NaN|undefined/
     for (const { shown, js } of equations) {
       const [left, right] = js.split('=')
       if ([left, right].some((side) => /^\s*[xy]\s*$/.test(side))) fail('word hint gives the result', shown)
+      if (UGLY_FORMULA.test(shown.replaceAll('\u00a0', ' '))) fail('word hint formatting', shown)
       const sides = new Function('x', 'y', `return [${left}, ${right}]`)
       const [l, r] = sides(x, y)
       const [l2, r2] = sides(x + 1, y + 1)

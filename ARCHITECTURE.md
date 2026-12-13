@@ -62,11 +62,11 @@ Shows one problem of a topic at a time with its answers, and holds the problem, 
 ## Word hints (`src/components/WordHints.tsx`)
 The Nápověda for one word problem, shown by Slovní úlohy under the story.
 - `WordHints({ hints })`: a "Nápověda" button; each press shows one more hint as a numbered line drawn with MathText, and the button goes after the last one; no button when there are no hints; pressing it never takes focus from the answers; keyed by the problem's text, so a new problem starts with none shown
-- `splitEquation( hint )`: splits a hint after its last ": " when an equation follows, so WordHints keeps the equation whole on one line (moving to the next line when it doesn't fit)
+- the hint text flows like a sentence (MathText `inline`), and the equation found by `splitEquation` stays whole on one line, moving to the next line when it doesn't fit
 
 ## Math text (`src/components/MathText.tsx`)
 Shows a formula from its `MathPart`s: text as it is, fractions with the numerator over the denominator and a fraction bar.
-- `MathText({ parts, className? })`
+- `MathText({ parts, className?, inline? })`: a centred formula by default; with `inline`, flowing text whose lines break only at spaces, each fraction glued to the characters right next to it (so "x/6." never splits)
 
 ## Answer box (`src/components/AnswerBox.tsx`)
 Displays one typed answer; it holds no state and doesn't handle typing.
@@ -109,6 +109,7 @@ Pure functions for systems of two linear equations, with no React or UI code.
 The template system for word problems, with no React or UI code: each template keeps its maths apart from its Czech texts.
 - `WordProblem`: `{ template, variant, text, fields, answers, params, hints }`, the text, the answers labelled by meaning and their spellings, the numbers it was built from, and the Nápověda hints (`MathPart[][]`, one line of text and fractions each: who x is, the story's facts as maths, then the equation or system, never the result)
 - `WordTemplate`: `{ name, generate() }`
+- `splitEquation( hint )`: splits a hint after its last ": " when an equation follows, giving `{ text, equation }`; WordHints shows the equation this way, and check:generators checks it
 - `generateWordProblem( templates, previous? )`: a problem from a random template, never the same text as `previous`
 
 ## Joint work (`src/lib/jointWork.ts`)
