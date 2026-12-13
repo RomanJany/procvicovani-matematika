@@ -7,7 +7,7 @@ export function Menu() {
   return (
     <main className="flex min-h-svh flex-col items-center justify-center gap-8">
       <title>Procvičování matematiky</title>
-      <h1 className="text-4xl font-semibold">Procvičování matematiky</h1>
+      <h1 className="px-4 text-center text-4xl font-semibold">Procvičování matematiky</h1>
       <nav className="flex flex-col gap-4">
         {exercises.map((exercise) => (
           <Button

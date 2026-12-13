@@ -14,6 +14,12 @@
 - Expected: the heading "Procvičování matematiky" and a big "Malá násobilka" button below it; the browser tab says "Procvičování matematiky"
 - Last tested: never
 
+### The menu heading on a phone
+- Start: the menu on a phone (or a window about 375 px wide)
+- Steps: just look
+- Expected: "Procvičování matematiky" wraps onto two lines, and both lines are centred above the buttons
+- Last tested: never
+
 ### Choosing Malá násobilka opens it
 - Start: the menu
 - Steps: click "Malá násobilka"
@@ -196,7 +202,7 @@
 ### Hint maths stays on one line on a phone
 - Start: a phone (or a narrow window), Slovní úlohy with an age problem
 - Steps: show all its hints
-- Expected: a line may wrap between words of the text, but never inside the maths: "x + 18 let" and "4x + 18 = 2(x + 18)" each stay whole
+- Expected: a line may wrap between words of the text, but never inside the maths: "x + 18 let" and "4x + 18 = 2(x + 18)" each stay whole; a joint work equation with fractions such as "x/9 + (x − 7)/33 = 1" moves to the next line as a whole when it doesn't fit after the text, and stays after the text on a wide screen
 - Last tested: never
 
 ### Nápověda keeps the answers focused

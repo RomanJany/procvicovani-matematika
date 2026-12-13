@@ -62,6 +62,7 @@ Shows one problem of a topic at a time with its answers, and holds the problem, 
 ## Word hints (`src/components/WordHints.tsx`)
 The Nápověda for one word problem, shown by Slovní úlohy under the story.
 - `WordHints({ hints })`: a "Nápověda" button; each press shows one more hint as a numbered line drawn with MathText, and the button goes after the last one; no button when there are no hints; pressing it never takes focus from the answers; keyed by the problem's text, so a new problem starts with none shown
+- `splitEquation( hint )`: splits a hint after its last ": " when an equation follows, so WordHints keeps the equation whole on one line (moving to the next line when it doesn't fit)
 
 ## Math text (`src/components/MathText.tsx`)
 Shows a formula from its `MathPart`s: text as it is, fractions with the numerator over the denominator and a fraction bar.

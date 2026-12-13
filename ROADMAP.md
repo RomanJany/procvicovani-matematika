@@ -95,7 +95,12 @@ Single-page React app for practising maths: the multiplication table, division, 
   - Decision: a problem solved after a hint counts in "Vyřešeno" as usual
   - Decision: the maths in a hint is kept on one line with non-breaking spaces (`noBreak`), so it never wraps mid-expression on a phone; the text around it wraps normally
   - Decision: `npm run check:generators` checks the hints of every word problem: they exist, their equations hold for the answers, none gives the result, and the maths never breaks
+  - Decision: a hint's equation is kept whole on one line (WordHints splits it off after the hint's last ": ")
+  - Decision: also in this step, the fraction answer boxes for "Počet dní:" are made to fit on a 375 px phone (found while checking the hints)
   - Decision: joint work hints use the work done in x days, as at the child's school: za 1 den mistr udělá 1/6 práce, za x dní x/6, so x/6 + x/12 = 1.
+
+- [ ] A button shows or hides the on-screen keypad, on every device including a computer
+  - From a note (asked during: Nápověda step)
 
 ## Open questions
 
