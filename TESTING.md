@@ -286,3 +286,9 @@
 - Expected: the digit goes into the answer, which stays highlighted
 - Last tested: never
 
+### Following the system and other tabs
+- Start: a browser where no theme was chosen yet, with the app open in two tabs
+- Steps: switch the system between light and dark; then click the theme button in one tab and look at the other
+- Expected: while nothing is chosen, both tabs follow the system right away; after the click, the other tab switches to the chosen theme too, and from then on the system no longer changes it
+- Last tested: never
+

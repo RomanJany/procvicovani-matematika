@@ -128,3 +128,10 @@
     @apply font-sans;
     }
 }
+
+/* Set by applyTheme while the colours change, so a theme switch is instant everywhere. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}

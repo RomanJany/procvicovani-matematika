@@ -82,8 +82,10 @@ Single-page React app for practising maths: the multiplication table, division, 
   - Decision (Claude, autonomous run): three new templates mixed into Slovní úlohy equally with joint work: ages (older by, times older now and later), motion (towards each other, catching up; time or distance) and counting (heads and legs, tickets); answers labelled by meaning ("Jana:" … "let", "Dospělí:", "Počet km:"); whole-only answers use the whole keypad and hide the mixed-number hint
   - Review (autonomous run): fixed "ujede" for walkers (now "ujde"), grandparents over 100 in the future, distances up to 1200 km (now at most 400/120/30 km with digit grouping), ordinary spaces in the counting texts, catch-up times below half an hour or in sevenths to ninths, equal speeds, and the generator check not covering the new nouns and limits
   - From an explore note: age and more/less (Petr je o 3 roky starší než Jana, dohromady mají 27 let) and motion (two trains towards each other, catching up) as equations, heads and legs (slepice a králíci) and tickets for adults and children as systems; answer fields are labelled by meaning (Jana: ___ let), not x and y; numbers are generated backwards from realistic answers
-- [ ] A theme switch changes between light and dark
+- [x] A theme switch changes between light and dark
   - From a note (noted during: Menu step)
+  - Decision (Claude, autonomous run): an icon button in the top-right corner of every screen (moon in the light theme, sun in the dark one); the choice is saved in localStorage, and until one is chosen the system's preference is followed; an inline script in index.html sets the theme before the first paint
+  - Review (autonomous run): fixed a possible light flash before the bundle loads, the fixed button covering long word problems on phones (now scrolls with the page), buttons fading instead of switching at once, and not following system or other-tab changes; kept as decided: on exercise screens the button is mouse-only, like Menu
 
 ## Open questions
 

@@ -33,7 +33,7 @@ One `Exercise` per topic, built from its logic module.
 - `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (joint work, ages, motion, counting; exported for the generator check), its text, the mixed-number hint when an answer can be a fraction, and the answers it asks for, stacked
 
 ## Theme toggle (`src/components/ThemeToggle.tsx`)
-A button fixed in the top-right corner that switches between the light and the dark theme and saves the choice; it shows a moon in the light theme and a sun in the dark one, and pressing it doesn't move focus off the answers.
+A button in the top-right corner (scrolling with the page) that switches between the light and the dark theme and saves the choice; it shows a moon in the light theme and a sun in the dark one, and pressing it doesn't move focus off the answers. Until a theme is chosen it follows changes of the system's preference, and it follows a choice made in another tab.
 - `ThemeToggle()`: no props
 
 ## Menu (`src/components/Menu.tsx`)
@@ -145,8 +145,8 @@ Writes formulas the way a textbook would, with no React or UI code.
 
 ## Theme (`src/lib/theme.ts`)
 - `Theme`: `'light' | 'dark'`
-- `initialTheme()`: the theme saved in `localStorage`, else the system's `prefers-color-scheme`
-- `applyTheme( theme )`: toggles the `dark` class on `<html>` (the shadcn theme's dark colours) and sets `color-scheme`
+- `savedTheme()`, `systemTheme()`, `initialTheme()`: the theme saved in `localStorage` (key `THEME_STORAGE_KEY`), the system's `prefers-color-scheme`, and the saved one else the system's; an inline script in `index.html` applies the same rule before the first paint
+- `applyTheme( theme )`: toggles the `dark` class on `<html>` (the shadcn theme's dark colours) and sets `color-scheme`, with transitions off while the colours change (`.theme-switching` in `index.css`)
 - `saveTheme( theme )`: saves it for the next visit; without storage the choice lasts until the page closes
 
 ## Random helpers (`src/lib/random.ts`)
