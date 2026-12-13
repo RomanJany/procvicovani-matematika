@@ -119,6 +119,31 @@
 - Expected: a mix of ax + b = c, x + b = c, ax = c, x on both sides, brackets like 2(x + 3) = x + 10 and fraction bars like x/3 + 1 = 4; never "1x", "0x", "+ −5" or a fraction that could be reduced, like 2x/4; minus signs are the long −
 - Last tested: never
 
+## Systems of equations
+### Soustavy rovnic shows two equations and two answers
+- Start: the menu
+- Steps: click "Soustavy rovnic"
+- Expected: "Vyřešeno: 0", two equations in x and y joined by a brace on the left, the mixed-number hint, and "x =" and "y =" each with fraction boxes; the x answer is highlighted
+- Last tested: never
+
+### A correct answer hands over, both correct moves on
+- Start: Soustavy rovnic open, e.g. x + 8y = −34 and −2x − 2y = 5 (x = 2, y = −4 1/2)
+- Steps: press Tab; type -, 4, space, 1, /, 2; then type 2
+- Expected: Tab highlights y; once y is −4 1/2 the highlight goes back to x by itself; typing 2 there shows a new system and "Vyřešeno: 1"
+- Last tested: never
+
+### Picking an answer and clearing only that one
+- Start: Soustavy rovnic open with something typed in both x and y, both wrong
+- Steps: click the x answer, press Enter; then Shift+Tab, press Enter
+- Expected: the click highlights x and Enter clears only x; Shift+Tab highlights y and Enter clears only y
+- Last tested: never
+
+### A correct answer can't be picked again
+- Start: Soustavy rovnic open with x already correct and y empty
+- Steps: click the x answer, then press Tab
+- Expected: the highlight stays on y both times, so the correct x can't be changed by mistake
+- Last tested: never
+
 ## Answer typing (Malá násobilka)
 ### Page opens with a problem and the answer ready
 - Start: open Malá násobilka from the menu and press Start

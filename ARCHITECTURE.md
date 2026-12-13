@@ -14,7 +14,7 @@ Root component and route table. `src/main.tsx` wraps it in react-router's `HashR
 ## Exercises (`src/exercises.ts`)
 The one list of exercises the app offers, in menu order. Menu and the routes in App are both built from it, so a new exercise is one entry here plus its topic.
 - `ExerciseRoute`: `{ path, title, exercise, timed }`; `title` is the menu label and the tab title, `exercise` the topic, `timed` picks a timed round of 10 or practice without a timer
-- `exercises`: the list (see Topics): Malá násobilka `/nasobilka` and Dělení `/deleni` timed, Rovnice `/rovnice` without a timer
+- `exercises`: the list (see Topics): Malá násobilka `/nasobilka` and Dělení `/deleni` timed, Rovnice `/rovnice` and Soustavy rovnic `/soustavy` without a timer
 
 ## Exercise interface (`src/lib/exercise.ts`)
 The shape every topic has, as data, so one loop shows any topic. Types only.
@@ -25,6 +25,7 @@ The shape every topic has, as data, so one loop shows any topic. Types only.
 One `Exercise` per topic, built from its logic module.
 - `multiplication.tsx`: `multiplication`, a × b with one whole answer, inline
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
+- `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
 - `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
 
 ## Menu (`src/components/Menu.tsx`)
@@ -82,6 +83,11 @@ Pure functions for linear equations in x, with no React or UI code. Every equati
 - `randomSolution()`: about 60 % whole numbers from −10 to 10, else fractions with a denominator 2–10 between −5 and 5
 - `coefficientFor( x, minWhole, maxWhole )`, `wholeTimes( m, x )`: a coefficient that keeps m · x whole, and that product
 - `generateEquation( previous? )`: a random mix of ax + b = c (with x + 3 = 7 and 3x = 12), x on both sides, brackets and fraction bars (x/a + b = c, kx/a = c, (kx + b)/a = c), never the same as `previous`
+
+## System logic (`src/lib/system.ts`)
+Pure functions for systems of two linear equations, with no React or UI code.
+- `LinearSystem`: `{ rows, x, y }`, the two equations as text and the one solution
+- `generateSystem( previous? )`: x and y first (the equation solution mix), then coefficients that are multiples of their denominators with a1·b2 − a2·b1 ≠ 0, then the right-hand sides; never the same as `previous`
 
 ## Formula formatting (`src/lib/formula.ts`)
 Writes formulas the way a textbook would, with no React or UI code.
