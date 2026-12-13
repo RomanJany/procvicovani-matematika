@@ -121,12 +121,16 @@ const UGLY_FORMULA = /(^|[^\d])[01][xy]|\+ −|− −|\+ -|NaN|undefined/
     },
     ages: {
       olderBy: ({ d, s }, [young, old]) => old.p - young.p === d && old.p + young.p === s,
-      timesOlder: ({ k, m, n }, [child, older]) => older.p === k * child.p && older.p + n === m * (child.p + n),
+      // Also realistic: nobody is older than 90 in n years.
+      timesOlder: ({ k, m, n }, [child, older]) =>
+        older.p === k * child.p && older.p + n === m * (child.p + n) && older.p + n <= 90,
     },
     motion: {
-      towardsTime: ({ d, v1, v2 }, [{ p, q }]) => p * (v1 + v2) === d * q,
-      towardsDistance: ({ d, v1, v2 }, [{ p, q }]) => p * (v1 + v2) === d * v1 * q,
-      catchUpTime: ({ v1, v2, z }, [{ p, q }]) => p * v2 === v1 * (p + z * q),
+      // Also realistic: at most 400 km apart, and two different speeds.
+      towardsTime: ({ d, v1, v2 }, [{ p, q }]) => p * (v1 + v2) === d * q && d <= 400 && v1 !== v2,
+      towardsDistance: ({ d, v1, v2 }, [{ p, q }]) => p * (v1 + v2) === d * v1 * q && d <= 400 && v1 !== v2,
+      // Also realistic: at least half an hour.
+      catchUpTime: ({ v1, v2, z }, [{ p, q }]) => p * v2 === v1 * (p + z * q) && 2 * p >= q,
       catchUpDistance: ({ v1, v2, z }, [{ p, q }]) => p * v2 === v1 * (p + z * v2 * q),
     },
     counting: {
@@ -145,7 +149,13 @@ const UGLY_FORMULA = /(^|[^\d])[01][xy]|\+ −|− −|\+ -|NaN|undefined/
       seen.set(wp.variant, (seen.get(wp.variant) ?? 0) + 1)
       const where = `${wp.variant} ${JSON.stringify(wp.params)}`
       if (/NaN|undefined|null|\[object|Infinity/.test(wp.text)) fail('word text', wp.text)
-      if (/\d (den|dny|dní|hodinu|hodiny|hodin|rok|roky|let)\b/.test(wp.text)) fail('word unit space', wp.text)
+      if (/\d (den|dny|dní|hodinu|hodiny|hodin|rok|roky|let|km|Kč|hlav|nohou|kol|vozidel|lidí)(?![\p{L}])/u.test(wp.text)) {
+        fail('word unit space', wp.text)
+      }
+      // These nouns are written in the form for 5 and more, so every count before them must be at least 5.
+      for (const m of wp.text.matchAll(/(\d+)\u00a0(hlav|nohou|kol|vozidel|lidí)(?![\p{L}])/gu)) {
+        if (Number(m[1]) < 5) fail('word plural', wp.text)
+      }
       if (WRONG_PLURAL.test(wp.text.replaceAll(' ', ' '))) fail('word plural', wp.text)
       if (wp.fields.length !== wp.answers.length || wp.fields.length === 0) fail('word fields', where)
       const parsed = wp.answers.map(parseMixed)

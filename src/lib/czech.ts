@@ -21,9 +21,14 @@ export const TIMES: Record<number, string> = {
 
 const moneyFormat = new Intl.NumberFormat('cs-CZ')
 
+/** A whole number with Czech digit grouping: 6900 → "6 900". */
+export function formatAmount(n: number): string {
+  return moneyFormat.format(n)
+}
+
 /** An amount in crowns with Czech digit grouping: 6900 → "6 900 Kč". */
 export function formatCrowns(amount: number): string {
-  return `${moneyFormat.format(amount)}\u00a0Kč`
+  return `${formatAmount(amount)}\u00a0Kč`
 }
 
 const pluralRules = new Intl.PluralRules('cs')

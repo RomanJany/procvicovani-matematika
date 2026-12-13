@@ -13,14 +13,14 @@ const PAIRS: Array<[Person, Person]> = [
   [{ nom: 'Lucie', dat: 'Lucii' }, { nom: 'Marek', dat: 'Markovi' }],
 ]
 
-/** A parent or grandparent and a child, with the youngest age gap that is realistic. */
+/** A parent or grandparent and a child, with the smallest realistic age gap and the oldest realistic age. */
 type Family = { older: Person; younger: Person; minGap: number; maxOlder: number }
 
 const FAMILIES: Family[] = [
-  { older: { nom: 'Otec', dat: 'otci' }, younger: { nom: 'syn', dat: 'synovi' }, minGap: 20, maxOlder: 55 },
-  { older: { nom: 'Maminka', dat: 'mamince' }, younger: { nom: 'dcera', dat: 'dceři' }, minGap: 20, maxOlder: 50 },
-  { older: { nom: 'Dědeček', dat: 'dědečkovi' }, younger: { nom: 'vnuk', dat: 'vnukovi' }, minGap: 45, maxOlder: 85 },
-  { older: { nom: 'Babička', dat: 'babičce' }, younger: { nom: 'vnučka', dat: 'vnučce' }, minGap: 45, maxOlder: 85 },
+  { older: { nom: 'Otec', dat: 'otci' }, younger: { nom: 'syn', dat: 'synovi' }, minGap: 20, maxOlder: 65 },
+  { older: { nom: 'Maminka', dat: 'mamince' }, younger: { nom: 'dcera', dat: 'dceři' }, minGap: 20, maxOlder: 60 },
+  { older: { nom: 'Dědeček', dat: 'dědečkovi' }, younger: { nom: 'vnuk', dat: 'vnukovi' }, minGap: 45, maxOlder: 90 },
+  { older: { nom: 'Babička', dat: 'babičce' }, younger: { nom: 'vnučka', dat: 'vnučce' }, minGap: 45, maxOlder: 90 },
 ]
 
 /** "Jana" → "Jana:", "syn" → "Syn:", the label of an age answer. */
@@ -63,7 +63,8 @@ function timesOlderProblem(): WordProblem {
     const older = k * child
     const n = ((k - m) * child) / (m - 1)
     if (!Number.isInteger(n) || n < 1 || n > 30) continue
-    if (older - child < family.minGap || older > family.maxOlder) continue
+    // Realistic now and in n years too.
+    if (older - child < family.minGap || older + n > family.maxOlder) continue
     return {
       template: 'ages',
       variant: `${family.older.nom} a ${family.younger.nom}/timesOlder`,

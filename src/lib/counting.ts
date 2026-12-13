@@ -15,21 +15,21 @@ type HeadsContext = {
 const HEADS: HeadsContext[] = [
   {
     name: 'slepice a králíci',
-    text: (h, l) => `Na dvoře jsou slepice a králíci. Dohromady mají ${h} hlav a ${l} nohou.`,
+    text: (h, l) => `Na dvoře jsou slepice a králíci. Dohromady mají ${h}\u00a0hlav a ${l}\u00a0nohou.`,
     question: 'Kolik je na dvoře slepic a kolik králíků?',
     labels: ['Slepice:', 'Králíci:'],
     legs: [2, 4],
   },
   {
     name: 'pštrosi a ovce',
-    text: (h, l) => `Na farmě jsou pštrosi a ovce. Dohromady mají ${h} hlav a ${l} nohou.`,
+    text: (h, l) => `Na farmě jsou pštrosi a ovce. Dohromady mají ${h}\u00a0hlav a ${l}\u00a0nohou.`,
     question: 'Kolik je na farmě pštrosů a kolik ovcí?',
     labels: ['Pštrosi:', 'Ovce:'],
     legs: [2, 4],
   },
   {
     name: 'auta a motorky',
-    text: (h, l) => `Na parkovišti stojí ${h} vozidel, auta a motorky. Dohromady mají ${l} kol.`,
+    text: (h, l) => `Na parkovišti stojí ${h}\u00a0vozidel, auta a motorky. Dohromady mají ${l}\u00a0kol.`,
     question: 'Kolik je na parkovišti aut a kolik motorek?',
     labels: ['Auta:', 'Motorky:'],
     legs: [4, 2],
@@ -70,10 +70,10 @@ type TicketContext = {
 }
 
 const TICKETS: TicketContext[] = [
-  { name: 'kino', arrive: (n) => `Do kina přišlo ${n} lidí, dospělí a děti.`, adult: [150, 220], child: [90, 140] },
-  { name: 'ZOO', arrive: (n) => `Do ZOO přišlo ${n} lidí, dospělí a děti.`, adult: [180, 260], child: [90, 150] },
-  { name: 'divadlo', arrive: (n) => `Na představení v divadle přišlo ${n} lidí, dospělí a děti.`, adult: [200, 350], child: [100, 180] },
-  { name: 'aquapark', arrive: (n) => `Do aquaparku přišlo ${n} lidí, dospělí a děti.`, adult: [250, 400], child: [150, 250] },
+  { name: 'kino', arrive: (n) => `Do kina přišlo ${n}\u00a0lidí, dospělí a děti.`, adult: [150, 220], child: [90, 140] },
+  { name: 'ZOO', arrive: (n) => `Do ZOO přišlo ${n}\u00a0lidí, dospělí a děti.`, adult: [180, 260], child: [90, 150] },
+  { name: 'divadlo', arrive: (n) => `Na představení v divadle přišlo ${n}\u00a0lidí, dospělí a děti.`, adult: [200, 350], child: [100, 180] },
+  { name: 'aquapark', arrive: (n) => `Do aquaparku přišlo ${n}\u00a0lidí, dospělí a děti.`, adult: [250, 400], child: [150, 250] },
 ]
 
 /** A random multiple of 10 from min to max. */

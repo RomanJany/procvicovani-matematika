@@ -1,4 +1,4 @@
-import { HOURS, withUnit } from '@/lib/czech'
+import { formatAmount, HOURS, withUnit } from '@/lib/czech'
 import { formatMixed, makeFraction, type Fraction } from '@/lib/fraction'
 import { pick, randomInt } from '@/lib/random'
 import type { WordProblem, WordTemplate } from '@/lib/wordProblem'
@@ -13,6 +13,10 @@ type TowardsContext = {
   first: string
   /** "jede" or "jde", for "První vlak jede rychlostí …". */
   goes: string
+  /** "ujede" or "ujde", for "Kolik kilometrů ujede …?". */
+  covers: string
+  /** The longest distance between the two places that is realistic. */
+  maxDistance: number
   /** Speeds as multiples of `step` from min to max, distances whole. */
   minSpeed: number
   maxSpeed: number
@@ -26,6 +30,8 @@ const TOWARDS: TowardsContext[] = [
     both: 'vlaky',
     first: 'první vlak',
     goes: 'jede',
+    covers: 'ujede',
+    maxDistance: 400,
     minSpeed: 50,
     maxSpeed: 120,
     step: 10,
@@ -36,6 +42,8 @@ const TOWARDS: TowardsContext[] = [
     both: 'cyklisté',
     first: 'první cyklista',
     goes: 'jede',
+    covers: 'ujede',
+    maxDistance: 120,
     minSpeed: 12,
     maxSpeed: 24,
     step: 2,
@@ -46,6 +54,8 @@ const TOWARDS: TowardsContext[] = [
     both: 'kamarádi',
     first: 'první kamarád',
     goes: 'jde',
+    covers: 'ujde',
+    maxDistance: 30,
     minSpeed: 3,
     maxSpeed: 6,
     step: 1,
@@ -118,17 +128,20 @@ function towardsProblem(): WordProblem {
     const context = pick(TOWARDS)
     const v1 = randomSpeed(context.minSpeed, context.maxSpeed, context.step)
     const v2 = randomSpeed(context.minSpeed, context.maxSpeed, context.step)
+    // Different speeds, so the distance question isn't just half the way.
+    if (v2 === v1) continue
     const t = randomHours()
     const askDistance = Math.random() < 0.4
     const d = ((v1 + v2) * t.num) / t.den
     const d1 = (v1 * t.num) / t.den
-    if (!Number.isInteger(d) || (askDistance && !Number.isInteger(d1))) continue
-    const setup = `${context.start} Jsou od sebe ${d}\u00a0km. ${capitalize(context.first)} ${context.goes} rychlostí ${v1}\u00a0km/h, druhý ${v2}\u00a0km/h.`
+    if (!Number.isInteger(d) || d > context.maxDistance) continue
+    if (askDistance && !Number.isInteger(d1)) continue
+    const setup = `${context.start} Jsou od sebe ${formatAmount(d)}\u00a0km. ${capitalize(context.first)} ${context.goes} rychlostí ${v1}\u00a0km/h, druhý ${v2}\u00a0km/h.`
     return {
       template: 'motion',
       variant: `${context.name}/${askDistance ? 'towardsDistance' : 'towardsTime'}`,
       text: askDistance
-        ? `${setup} Kolik kilometrů ujede do setkání ${context.first}?`
+        ? `${setup} Kolik kilometrů ${context.covers} do setkání ${context.first}?`
         : `${setup} Za kolik hodin se ${context.both} potkají?`,
       fields: askDistance
         ? [{ label: 'Počet km:', kind: 'whole' }]
@@ -142,7 +155,8 @@ function towardsProblem(): WordProblem {
 /**
  * Catching up: the slower one leaves z hours earlier at v1 km/h, the
  * faster follows at v2 km/h and catches up after v1·z / (v2 − v1) hours,
- * kept when that time is up to 6 hours with a denominator up to 10.
+ * kept when that time is from 1/2 to 6 hours with a denominator of 2–6
+ * or 10.
  */
 function catchUpProblem(): WordProblem {
   for (;;) {
@@ -153,7 +167,8 @@ function catchUpProblem(): WordProblem {
     const t = makeFraction(v1 * z, v2 - v1)
     const askDistance = Math.random() < 0.4
     const distance = (v2 * t.num) / t.den
-    if (t.den > 10 || t.num > 6 * t.den) continue
+    // Between half an hour and 6 hours, in halves, thirds … sixths or tenths.
+    if (![1, 2, 3, 4, 5, 6, 10].includes(t.den) || 2 * t.num < t.den || t.num > 6 * t.den) continue
     if (askDistance && !Number.isInteger(distance)) continue
     const setup = `${context.leaves(v1)} ${context.follows(withUnit(z, HOURS), v2)}`
     return {
