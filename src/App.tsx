@@ -13,7 +13,11 @@ function App() {
           key={path}
           path={path}
           element={
-            <ExerciseLayout title={title}>
+            // The key gives every exercise its own round: react-router doesn't
+            // put the Route's key on what it renders, so without it a running
+            // round would carry over when the address switches straight to
+            // another exercise.
+            <ExerciseLayout key={path} title={title}>
               <TimedRound Loop={Loop} />
             </ExerciseLayout>
           }

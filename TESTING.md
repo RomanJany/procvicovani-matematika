@@ -89,9 +89,9 @@
 - Last tested: never
 
 ### Minus, double space and a second slash are ignored where they don't fit
-- Start: Dělení running
-- Steps: type 1, -, space, space, /, /
-- Expected: the minus after a digit, the second space and the slash right after a space type nothing; the answer shows 1 in the whole-part box with the numerator highlighted
+- Start: Dělení running with 45 : 6 (= 7 1/2)
+- Steps: type 7, -, space, space, /, /
+- Expected: the minus after a digit, the second space and the slash right after a space type nothing; the answer shows 7 in the whole-part box with the numerator highlighted
 - Last tested: never
 
 ## Practice loop
@@ -172,4 +172,10 @@
 - Start: a phone or tablet with a problem showing
 - Steps: tap several keypad keys, then type on a connected physical keyboard if there is one
 - Expected: the tapped key never stays highlighted as focused, the input keeps its focus ring, and physical typing still goes into the input
+- Last tested: never
+
+### Switching straight to another exercise mid-round
+- Start: Malá násobilka running at "5 / 10"
+- Steps: change the address to #/deleni (type it, or jump there in the browser history)
+- Expected: Dělení shows its Start button; nothing from the násobilka round carries over
 - Last tested: never

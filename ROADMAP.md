@@ -50,7 +50,10 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - Decision: exact fractions in src/lib/fraction.ts (`Fraction` = { num, den }, always reduced, den > 0, sign on num)
   - Review (autonomous run): fixed the keypad showing only for a coarse primary pointer (now `any-pointer: coarse`, matching `inputMode="none"`), the number row mapped by `event.code` (Caps Lock and the numpad + key), `makeFraction` rejecting non-whole numbers, and the caret kept at the end
   - Decision (Claude, autonomous run): the keypad shows whenever the device has any touch screen (`any-pointer: coarse`), replacing "only for a coarse primary pointer"
-- [ ] Division topic
+- [x] Division topic
+  - Decision (Claude, autonomous run): menu entry "Dělení" at `/deleni`; about half the problems have a whole result; problems are written "45 : 6 ="
+  - Decision (Claude, autonomous run): a `DivisionLoop` next to Practice loop for now, and `TimedRound` takes the loop to show, so the next step can pull the shared shape out of both
+  - Review (autonomous run): fixed a running round carrying over when the address switched straight from one exercise to the other (the layout is now keyed by path)
   - From an explore note: a timed round of 10 problems like multiplication, dividend 1–100 and divisor 2–10, as a random mix where some results are whole (42 : 6 = 7) and some are fractions (45 : 6 = 7 1/2); the answer always uses the fraction answer boxes
 - [ ] Topic selection and exercise kinds
   - Decision: moved after the Division topic, so the shared shape comes from two real topics (multiplication and division)
