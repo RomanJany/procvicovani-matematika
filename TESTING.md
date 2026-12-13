@@ -205,6 +205,12 @@
 - Expected: a line may wrap between words of the text, but never inside the maths: "x + 18 let" and "4x + 18 = 2(x + 18)" each stay whole; a joint work equation with fractions such as "x/9 + (x − 7)/33 = 1" moves to the next line as a whole when it doesn't fit after the text, and stays after the text on a wide screen
 - Last tested: never
 
+### Answer boxes fit on a phone
+- Start: a phone (or a window about 375 px wide), Slovní úlohy with a joint work ("Počet dní:") or motion time ("Počet hodin:") problem
+- Steps: just look, then type the answer
+- Expected: the label stays on one line, the fraction boxes sit centred below it, and nothing runs past the right edge; two-answer problems such as "Jana: … let  Petr: … let" and Soustavy rovnic ("x =", "y =") keep the label next to the boxes; on a wide screen every label stays next to its boxes
+- Last tested: never
+
 ### Nápověda keeps the answers focused
 - Start: Slovní úlohy with an "o d let starší" problem
 - Steps: press Nápověda, then type the first answer on the keyboard (or tap the keypad on a phone)

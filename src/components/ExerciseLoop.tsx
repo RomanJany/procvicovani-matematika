@@ -168,22 +168,27 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
         <div id={problemId}>{exercise.render(problem)}</div>
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
           {fields.map((field, i) => (
-            // A click picks this answer; focus stays on the outer box.
+            // A click picks this answer; focus stays on the outer box. When
+            // the label and the boxes don't fit on one line (a fraction
+            // answer like "Počet dní:" on a phone), the boxes move below
+            // the label, together with their unit.
             <div
               key={i}
-              className="flex items-center gap-3"
+              className="flex flex-wrap items-center justify-center gap-3"
               onClick={() => dispatch({ type: 'select', index: i })}
             >
               {field.label !== undefined && (
-                <span className="text-3xl font-semibold sm:text-4xl">{field.label}</span>
+                <span className="text-3xl font-semibold whitespace-nowrap sm:text-4xl">{field.label}</span>
               )}
-              <AnswerBox
-                kind={field.kind}
-                text={inputs[i]}
-                wrong={statuses[i] === 'wrong'}
-                focused={focused && i === active}
-              />
-              {field.unit !== undefined && <span className="text-2xl sm:text-3xl">{field.unit}</span>}
+              <span className="flex items-center gap-3">
+                <AnswerBox
+                  kind={field.kind}
+                  text={inputs[i]}
+                  wrong={statuses[i] === 'wrong'}
+                  focused={focused && i === active}
+                />
+                {field.unit !== undefined && <span className="text-2xl sm:text-3xl">{field.unit}</span>}
+              </span>
             </div>
           ))}
         </div>
