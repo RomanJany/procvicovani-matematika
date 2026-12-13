@@ -3,7 +3,7 @@ import { division } from '@/topics/division'
 import { equations } from '@/topics/equations'
 import { multiplication } from '@/topics/multiplication'
 import { systems } from '@/topics/systems'
-import { wordProblems } from '@/topics/wordProblems'
+import { WORD_PROBLEM_TYPES, wordProblems } from '@/topics/wordProblems'
 
 /** One exercise the app offers: its address, its name and its topic. */
 export type ExerciseRoute = {
@@ -15,6 +15,18 @@ export type ExerciseRoute = {
   exercise: Exercise<unknown>
   /** A timed round of 10 problems, or practice without a timer. */
   timed: boolean
+  /** Narrower versions offered on the exercise's screen, e.g. one type of word problem. */
+  variants?: ExerciseVariant[]
+}
+
+/** A narrower version of an exercise, with its own address, timed like the exercise. */
+export type ExerciseVariant = {
+  /** Route path, e.g. `/slovni-ulohy/vek`. */
+  path: string
+  /** Shown on its button on the exercise's screen, e.g. "Věk". */
+  label: string
+  /** The narrower topic. */
+  exercise: Exercise<unknown>
 }
 
 /**
@@ -26,18 +38,26 @@ function route<P>(entry: {
   title: string
   exercise: Exercise<P>
   timed: boolean
+  variants?: Array<{ path: string; label: string; exercise: Exercise<P> }>
 }): ExerciseRoute {
   return entry as ExerciseRoute
 }
 
 /**
  * Every exercise, in the order the menu shows them. Both the menu and
- * the routes in App are built from this list.
+ * the routes in App are built from this list; the menu leaves the
+ * variants out, they are chosen on the exercise's own screen.
  */
 export const exercises: ExerciseRoute[] = [
   route({ path: '/nasobilka', title: 'Malá násobilka', exercise: multiplication, timed: true }),
   route({ path: '/deleni', title: 'Dělení', exercise: division, timed: true }),
   route({ path: '/rovnice', title: 'Rovnice', exercise: equations, timed: false }),
   route({ path: '/soustavy', title: 'Soustavy rovnic', exercise: systems, timed: false }),
-  route({ path: '/slovni-ulohy', title: 'Slovní úlohy', exercise: wordProblems, timed: false }),
+  route({
+    path: '/slovni-ulohy',
+    title: 'Slovní úlohy',
+    exercise: wordProblems,
+    timed: false,
+    variants: WORD_PROBLEM_TYPES.map(({ slug, label, exercise }) => ({ path: `/slovni-ulohy/${slug}`, label, exercise })),
+  }),
 ]

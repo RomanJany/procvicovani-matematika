@@ -11,13 +11,14 @@ Every push to `main` lints the app, runs the generator check and builds it on Gi
 ## App (`src/App.tsx`)
 Root component and route table, with the Theme toggle on every screen. `src/main.tsx` applies the theme (`applyTheme( initialTheme() )`) before the first render and wraps App in react-router's `HashRouter`, so URLs look like `/#/nasobilka` and work on any static host.
 - `/`: Menu
-- one route per entry in Exercises, inside Exercise layout (keyed by path, so each exercise has its own state): Timed round for a `timed` entry, Free practice otherwise
+- one route per entry in Exercises and per variant, inside Exercise layout (keyed by path, so each exercise has its own state): Timed round for a `timed` entry, Free practice otherwise; a variant's tab title is e.g. "Slovní úlohy: Věk"
 - any other path: redirects to `/`
 
 ## Exercises (`src/exercises.ts`)
 The one list of exercises the app offers, in menu order. Menu and the routes in App are both built from it, so a new exercise is one entry here plus its topic.
-- `ExerciseRoute`: `{ path, title, exercise, timed }`; `title` is the menu label and the tab title, `exercise` the topic, `timed` picks a timed round of 10 or practice without a timer
-- `exercises`: the list (see Topics): Malá násobilka `/nasobilka` and Dělení `/deleni` timed, Rovnice `/rovnice`, Soustavy rovnic `/soustavy` and Slovní úlohy `/slovni-ulohy` without a timer
+- `ExerciseRoute`: `{ path, title, exercise, timed, variants? }`; `title` is the menu label and the tab title, `exercise` the topic, `timed` picks a timed round of 10 or practice without a timer
+- `ExerciseVariant`: `{ path, label, exercise }`, a narrower version chosen on the exercise's screen rather than in the menu; timed like its exercise
+- `exercises`: the list (see Topics): Malá násobilka `/nasobilka` and Dělení `/deleni` timed, Rovnice `/rovnice`, Soustavy rovnic `/soustavy` and Slovní úlohy `/slovni-ulohy` without a timer; Slovní úlohy has a variant per type at `/slovni-ulohy/spolecna-prace`, `/vek`, `/pohyb` and `/pocty`
 
 ## Exercise interface (`src/lib/exercise.ts`)
 The shape every topic has, as data, so one loop shows any topic. Types only.
