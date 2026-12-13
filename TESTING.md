@@ -85,13 +85,13 @@
 ### Czech number-row keys type digits
 - Start: the app open with a problem showing, on a Czech keyboard layout
 - Steps: answer with the number row without Shift, e.g. for 3 × 6 press the keys 1 and 8 (they type "+" and "á")
-- Expected: "1" and then "8" appear, and the next problem comes up; the numpad and Shift + number row work too
+- Expected: "1" and then "8" appear, and the next problem comes up; the numpad, Shift + number row and the number row with Caps Lock on work too, while the numpad's + key types nothing
 - Last tested: never
 
 ### New digits always go at the end
 - Start: the app open with "25" typed (a wrong answer)
-- Steps: click between 2 and 5 (or press Left once), then press the 3 key; then press Backspace twice
-- Expected: the 3 goes at the end, giving "253"; each Backspace removes the last digit, leaving "2"
+- Steps: click between 2 and 5 (or press Left once), then press the 3 key; then press Ctrl+A; then press Backspace twice
+- Expected: the caret jumps back to the end after the click, and the 3 goes at the end, giving "253"; Ctrl+A selects nothing; each Backspace removes the last digit, leaving "2"
 - Last tested: never
 
 ### Correct answer moves on without Enter
@@ -126,9 +126,9 @@
 
 ## Keypad
 ### Keypad shows only on touch devices
-- Start: open Malá násobilka and press Start, once on a computer with a mouse and once on a phone or tablet
+- Start: open Malá násobilka and press Start, once on a computer with only a mouse, once on a phone or tablet, and once on a laptop with a touch screen
 - Steps: just look below the problem
-- Expected: on the computer there's no keypad; on the phone or tablet a keypad with 1 2 3 / 4 5 6 / 7 8 9 / ⌫ 0 ↵ appears below the problem, and the phone's own keyboard doesn't open
+- Expected: on the mouse-only computer there's no keypad; on the phone, tablet and touch-screen laptop a keypad with 1 2 3 / 4 5 6 / 7 8 9 / ⌫ 0 ↵ appears below the problem, and the phone's own keyboard doesn't open
 - Last tested: never
 
 ### Keypad types the answer

@@ -61,33 +61,18 @@ export function applyKey(text: string, key: AnswerKey, kind: AnswerKind): string
 }
 
 /**
- * What the Czech keyboard's number row types without Shift, by digit,
- * so a child can type answers there and not only with Shift or the
- * numeric keypad.
+ * The AnswerKey for a physical key press, from its KeyboardEvent key
+ * and code, or null for any other key. The number row counts by its
+ * code (Digit1…Digit0), so it types digits whatever it prints: the
+ * Czech row's +ěščřžýáíé, with or without Shift or Caps Lock. So the
+ * numpad's '+' (code NumpadAdd) isn't taken for a 1. Also '-' and '−'
+ * → '-', and ' ', '/' and 'Backspace' as they are; 'Enter', 'a' or
+ * 'Shift' → null. Enter is left to the caller, which clears the answer.
  */
-const CZECH_NUMBER_ROW = new Map<string, Digit>([
-  ['+', '1'],
-  ['ě', '2'],
-  ['š', '3'],
-  ['č', '4'],
-  ['ř', '5'],
-  ['ž', '6'],
-  ['ý', '7'],
-  ['á', '8'],
-  ['í', '9'],
-  ['é', '0'],
-])
-
-/**
- * The AnswerKey for a physical key press, from its KeyboardEvent.key,
- * or null for any other key: '7' and 'ý' → '7', '-' and '−' → '-',
- * ' ', '/' and 'Backspace' as they are; 'Enter', 'a' or 'Shift' → null.
- * Enter is left to the caller, which clears the answer.
- */
-export function keyFromKeyboard(eventKey: string): AnswerKey | null {
+export function keyFromKeyboard(eventKey: string, code: string): AnswerKey | null {
   if (isDigit(eventKey)) return eventKey
-  const czechDigit = CZECH_NUMBER_ROW.get(eventKey)
-  if (czechDigit !== undefined) return czechDigit
+  const numberRow = /^Digit(\d)$/.exec(code)?.[1]
+  if (numberRow !== undefined && isDigit(numberRow)) return numberRow
   switch (eventKey) {
     case '-':
     case '−':

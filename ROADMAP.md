@@ -39,7 +39,7 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - Decision: the results are a screen of `TimedRound` at the same address (`#/nasobilka`), not their own route
   - Decision (review): a new round's first problem may repeat the last problem of the round before; "never twice in a row" holds within a round
   - Decision: the time is shown with a Czech decimal comma, e.g. "12,35 s" (`formatSeconds` in `src/lib/round.ts`)
-- [ ] Fraction answers and on-screen keypad
+- [x] Fraction answers and on-screen keypad
   - From an explore note: a fraction answer shows three boxes, the whole part and the numerator above the denominator, but is typed as one string like 1 2/3 (space moves on to the numerator, / to the denominator, and typing 3/7 with no whole part moves the 3 to the numerator; ⌫ goes back; − is allowed in front); an on-screen keypad with 0–9, −, space, /, ⌫ and Enter, because the app is used on phones and tablets too and their number keyboards often lack − and /, while a physical keyboard works the same; the only correct form is the reduced mixed number (1 2/3, not 5/3 or 1 4/6), so every answer has one exact spelling and the practice loop's rule carries over: what is typed turns red as soon as it can no longer become that spelling, and a correct answer moves on without Enter; answers are computed as exact fractions (a small `Fraction` type with gcd), never as floats
   - Decision: the on-screen keypad already goes under Malá násobilka in this step (digits, ⌫, Enter; −, space and / appear only for fraction answers); the three fraction boxes are first seen in the Division step
   - Decision: one key handler: a pure `applyKey(text, key)` in src/lib, called by both keydown and the keypad buttons; the boxes only display the parsed string, and the answer is always edited at the end (no cursor in the middle)
@@ -48,6 +48,8 @@ Single-page React app for practising the multiplication table. UI text is in Cze
   - Decision: the on-screen keypad shows only on touch devices (CSS `pointer: coarse`); computers with a mouse use the physical keyboard
   - Decision (Claude, autonomous run): the keypad's ⌫ and ↵ use the lucide icons Delete and CornerDownLeft, because the ↵ character rendered too small
   - Decision: exact fractions in src/lib/fraction.ts (`Fraction` = { num, den }, always reduced, den > 0, sign on num)
+  - Review (autonomous run): fixed the keypad showing only for a coarse primary pointer (now `any-pointer: coarse`, matching `inputMode="none"`), the number row mapped by `event.code` (Caps Lock and the numpad + key), `makeFraction` rejecting non-whole numbers, and the caret kept at the end
+  - Decision (Claude, autonomous run): the keypad shows whenever the device has any touch screen (`any-pointer: coarse`), replacing "only for a coarse primary pointer"
 - [ ] Division topic
   - From an explore note: a timed round of 10 problems like multiplication, dividend 1–100 and divisor 2–10, as a random mix where some results are whole (42 : 6 = 7) and some are fractions (45 : 6 = 7 1/2); the answer always uses the fraction answer boxes
 - [ ] Topic selection and exercise kinds

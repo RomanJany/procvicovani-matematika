@@ -1,4 +1,4 @@
-import { useState, type FocusEvent, type KeyboardEvent } from 'react'
+import { useState, type FocusEvent, type KeyboardEvent, type SyntheticEvent } from 'react'
 import { Keypad } from '@/components/Keypad'
 import { Input } from '@/components/ui/input'
 import { applyKey, keyFromKeyboard, type AnswerKey } from '@/lib/answer'
@@ -40,7 +40,7 @@ export function PracticeLoop({ onCorrect }: { onCorrect?: () => void }) {
     }
     // Leave shortcuts such as Ctrl+R to the browser.
     if (event.ctrlKey || event.metaKey || event.altKey) return
-    const key = keyFromKeyboard(event.key)
+    const key = keyFromKeyboard(event.key, event.code)
     if (key === null) return
     // The answer only changes through applyKey, so the browser mustn't
     // type the key into the input itself.
@@ -52,6 +52,17 @@ export function PracticeLoop({ onCorrect }: { onCorrect?: () => void }) {
     // Every edit goes through pressKey. Any other change to the input,
     // such as a letter, a paste or a phone's own keyboard, is dropped:
     // without a state update, React puts the input's value back.
+  }
+
+  function keepCaretAtEnd(event: SyntheticEvent<HTMLInputElement>) {
+    // Keys only ever edit the end of the answer, so the caret and any
+    // selection (such as after Ctrl+A) are moved back to the end instead
+    // of suggesting otherwise.
+    const input = event.currentTarget
+    const end = input.value.length
+    if (input.selectionStart !== end || input.selectionEnd !== end) {
+      input.setSelectionRange(end, end)
+    }
   }
 
   function handleBlur(event: FocusEvent<HTMLInputElement>) {
@@ -79,6 +90,7 @@ export function PracticeLoop({ onCorrect }: { onCorrect?: () => void }) {
           value={value}
           onChange={ignoreNativeChange}
           onKeyDown={handleKeyDown}
+          onSelect={keepCaretAtEnd}
           onBlur={handleBlur}
           // A wrong answer turns the digits red; the border stays as it is.
           className={cn(
@@ -87,8 +99,9 @@ export function PracticeLoop({ onCorrect }: { onCorrect?: () => void }) {
           )}
         />
       </div>
-      {/* Only on touch devices; a computer with a mouse has real keys. */}
-      <div className="hidden pointer-coarse:block">
+      {/* Whenever the device has a touch screen, even next to a mouse or
+          touchpad, because the phone's own keyboard never opens. */}
+      <div className="hidden any-pointer-coarse:block">
         <Keypad kind="whole" onKey={pressKey} onEnter={clear} />
       </div>
     </div>

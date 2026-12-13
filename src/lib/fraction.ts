@@ -20,10 +20,13 @@ function gcd(a: number, b: number): number {
 /**
  * The fraction num/den in its reduced form, with the sign moved to the
  * numerator: makeFraction(4, -6) → { num: -2, den: 3 },
- * makeFraction(6, 3) → { num: 2, den: 1 }. Expects whole numbers and
- * throws on a zero denominator.
+ * makeFraction(6, 3) → { num: 2, den: 1 }. Throws unless both parts are
+ * whole numbers, and on a zero denominator.
  */
 export function makeFraction(num: number, den: number): Fraction {
+  if (!Number.isInteger(num) || !Number.isInteger(den)) {
+    throw new Error(`Fraction parts must be whole numbers, got ${num}/${den}`)
+  }
   if (den === 0) throw new Error('Fraction denominator must not be 0')
   if (num === 0) return { num: 0, den: 1 }
   const sign = den < 0 ? -1 : 1

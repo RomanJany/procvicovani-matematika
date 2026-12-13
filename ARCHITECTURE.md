@@ -29,7 +29,7 @@ The Malá násobilka screen. Holds the round's phase (`ready` → `running` → 
 - `TimedRound()`: no props
 
 ## Practice loop (`src/components/PracticeLoop.tsx`)
-Shows one problem at a time, with an answer input to its right that takes focus back whenever it loses it. Every edit goes through Typed answer: physical key presses via `keyFromKeyboard` and `applyKey` (kind `'whole'`), and on touch devices the on-screen Keypad below the problem; any other change to the input, such as a paste, is dropped. So digits only go in at the end, at most 3, and the phone's own keyboard stays closed (`inputMode="none"`). Holds its own state: the current problem and the typed text. Uses Problem logic on every key: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter or ↵ clears the input.
+Shows one problem at a time, with an answer input to its right that takes focus back whenever it loses it. Every edit goes through Typed answer: physical key presses via `keyFromKeyboard` and `applyKey` (kind `'whole'`), and on touch devices the on-screen Keypad below the problem; any other change to the input, such as a paste, is dropped. So digits only go in at the end, at most 3, and the caret and any selection are kept at the end. The phone's own keyboard stays closed (`inputMode="none"`), and the Keypad shows whenever the device has a touch screen (`any-pointer: coarse`). Holds its own state: the current problem and the typed text. Uses Problem logic on every key: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter or ↵ clears the input.
 - `PracticeLoop({ onCorrect? })`: `onCorrect` is called after each correct answer
 
 ## Keypad (`src/components/Keypad.tsx`)
@@ -59,13 +59,13 @@ Edits and checks the typed answer text for every kind of answer, with no React o
 - `AnswerKind`: `'whole'` (digits only) or `'fraction'` (also `-`, space and `/`)
 - `AnswerKey`: a digit, `'-'`, `' '`, `'/'` or `'Backspace'`
 - `applyKey( text, key, kind )`: the text after one key press, edited only at its end; a key that isn't allowed there leaves it unchanged (at most 3 digits per part, `-` only first, one space before `/`, one `/`)
-- `keyFromKeyboard( eventKey )`: a physical key press as an `AnswerKey` (digits, the Czech number row `+ěščřžýáíé`, `-` or `−`, space, `/`, Backspace), or `null` for anything else, Enter included
+- `keyFromKeyboard( eventKey, code )`: a physical key press as an `AnswerKey`: digits, the number row by its code `Digit1`…`Digit0` (so the Czech row `+ěščřžýáíé` works with Shift or Caps Lock, and the numpad `+` doesn't type 1), `-` or `−`, space, `/`, Backspace; `null` for anything else, Enter included
 - `splitTyped( text )`: a typed fraction answer split into `{ negative, whole, num, den, active }` for the boxes; a space moves on to the numerator, `/` to the denominator, and `3/7` with no whole part puts the 3 in the numerator
 
 ## Fraction logic (`src/lib/fraction.ts`)
 Exact fractions for answers that aren't whole numbers, with no React or UI code and no floats.
 - `Fraction`: `{ num, den }`, always reduced, `den > 0`, the sign on `num`; zero is `{ num: 0, den: 1 }`
-- `makeFraction( num, den )`: the reduced fraction with the sign moved to the numerator; throws on `den = 0`
+- `makeFraction( num, den )`: the reduced fraction with the sign moved to the numerator; throws unless both are whole numbers, and on `den = 0`
 - `formatMixed( f )`: the one correct spelling as a reduced mixed number, e.g. `"1 2/3"`, `"-2/3"`, `"6"`, with the ASCII `-` as minus
 
 ## UI components (`src/components/ui/`)
