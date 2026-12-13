@@ -30,3 +30,19 @@ export function makeFraction(num: number, den: number): Fraction {
   const divisor = gcd(num, den)
   return { num: (sign * num) / divisor, den: (sign * den) / divisor }
 }
+
+/**
+ * The one correct spelling of f as a reduced mixed number, which typed
+ * answers are compared against: 5/3 → "1 2/3", -5/3 → "-1 2/3",
+ * 2/3 → "2/3", 6/1 → "6", 0 → "0". The minus is the ASCII hyphen "-",
+ * the character a physical keyboard types. Expects f from makeFraction,
+ * so the fraction part is already reduced.
+ */
+export function formatMixed(f: Fraction): string {
+  const sign = f.num < 0 ? '-' : ''
+  const whole = Math.floor(Math.abs(f.num) / f.den)
+  const rest = Math.abs(f.num) % f.den
+  if (rest === 0) return `${sign}${whole}`
+  if (whole === 0) return `${sign}${rest}/${f.den}`
+  return `${sign}${whole} ${rest}/${f.den}`
+}
