@@ -30,7 +30,7 @@ One `Exercise` per topic, built from its logic module.
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
 - `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
 - `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
-- `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (joint work, ages, motion, counting; exported for the generator check), its text, the mixed-number hint when an answer can be a fraction, the Nápověda (WordHints), and the answers it asks for, stacked
+- `wordProblems.tsx`: `wordProblemsOf( templates )`, a Slovní úlohy topic from those templates (its text, the mixed-number hint when an answer can be a fraction, the Nápověda (WordHints), and the answers it asks for, stacked); `wordProblems`, every template in `TEMPLATES` mixed (joint work, ages, motion, counting; exported for the generator check); `WORD_PROBLEM_TYPES`, one topic per template with its slug and Czech label (Společná práce, Věk, Pohyb, Počty)
 
 ## Theme toggle (`src/components/ThemeToggle.tsx`)
 A button in the top-right corner (scrolling with the page) that switches between the light and the dark theme and saves the choice; it shows a moon in the light theme and a sun in the dark one, and pressing it doesn't move focus off the answers. Until a theme is chosen it follows changes of the system's preference, and it follows a choice made in another tab.

@@ -111,6 +111,9 @@ Single-page React app for practising maths: the multiplication table, division, 
 
 - [ ] The child can choose to practise only one type of slovní úloha
   - From a note (asked during: keypad step); replaces the Nápověda step's decision to keep one mixed menu entry
+  - Decision (Claude, autonomous run): the menu keeps one "Slovní úlohy" entry; its screen gets a row of buttons "Vše · Společná práce · Věk · Pohyb · Počty", the current one highlighted
+  - Decision (Claude, autonomous run): each type has its own address (`#/slovni-ulohy/spolecna-prace`, `/vek`, `/pohyb`, `/pocty`; "Vše" stays `#/slovni-ulohy`), so a reload or a bookmark keeps the type; switching type starts a fresh practice, so "Vyřešeno" starts from 0
+  - Decision (Claude, autonomous run): "Počty" covers slepice a králíci and the tickets, the two systems of equations
 
 ## Open questions
 
