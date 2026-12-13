@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react'
+import { useEffect, useId, useReducer, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react'
 import { AnswerBox } from '@/components/AnswerBox'
 import { Keypad } from '@/components/Keypad'
 import { applyKey, keyFromKeyboard, type AnswerKey, type AnswerStatus } from '@/lib/answer'
@@ -91,6 +91,7 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
   )
   const [focused, setFocused] = useState(false)
   const boxRef = useRef<HTMLDivElement>(null)
+  const problemId = useId()
   // The latest onCorrect, so a parent passing a new function each render
   // doesn't make the effect below call it again for the same problem.
   const onCorrectRef = useRef(onCorrect)
@@ -154,6 +155,8 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
         tabIndex={0}
         role="textbox"
         aria-label={`${fields[active].label ?? 'Výsledek'} ${inputs[active]}`}
+        // A screen reader reads the problem too, such as a word problem's story.
+        aria-describedby={problemId}
         className={cn(
           'flex items-center gap-x-4 gap-y-8 outline-none',
           exercise.layout === 'inline' ? 'flex-wrap justify-center' : 'flex-col',
@@ -162,7 +165,7 @@ export function ExerciseLoop<P>({ exercise, onCorrect }: ExerciseLoopProps<P>) {
         onFocus={() => setFocused(true)}
         onBlur={handleBlur}
       >
-        {exercise.render(problem)}
+        <div id={problemId}>{exercise.render(problem)}</div>
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
           {fields.map((field, i) => (
             // A click picks this answer; focus stays on the outer box.

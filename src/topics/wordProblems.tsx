@@ -5,7 +5,7 @@ import { jointWorkTemplate } from '@/lib/jointWork'
 import { generateWordProblem, type WordProblem, type WordTemplate } from '@/lib/wordProblem'
 
 /** Every word problem template the topic mixes, each equally likely. */
-const TEMPLATES: WordTemplate[] = [jointWorkTemplate]
+export const TEMPLATES: WordTemplate[] = [jointWorkTemplate]
 
 /**
  * Slovní úlohy: one word problem at a time, its Czech text above the

@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       # A lint error stops the deploy, so the site keeps its last good version.
       - run: npm run lint
+      - run: npm run check:generators
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

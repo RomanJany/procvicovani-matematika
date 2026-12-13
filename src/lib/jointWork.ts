@@ -137,7 +137,7 @@ const CONTEXTS: JointContext[] = [
     alone: (a, b) => `Bazén se prvním přívodem napustí za ${a}, druhým přívodem za ${b}.`,
     askTogether: 'Za kolik hodin se bazén napustí, když tečou oba přívody současně od začátku?',
     firstAlone: (z) => `Nejdřív teče ${z} jen první přívod, potom se otevře i druhý.`,
-    leaves: (z) => `Nejdřív tečou oba přívody ${z}, potom se druhý zavře a bazén se dopustí jen prvním.`,
+    leaves: (z) => `Nejdřív tečou oba přívody ${z}, potom se druhý zavře a zbytek se napustí jen prvním přívodem.`,
     askTogetherAfter: 'Kolik hodin tečou oba přívody současně?',
     askTotal: 'Za kolik hodin od začátku je bazén plný?',
     askAloneAtEnd: 'Kolik hodin teče na konci jen první přívod?',
@@ -217,7 +217,7 @@ function paramSets(context: JointContext, question: Question): { whole: ParamSet
       if (question === 'otherAlone') {
         // The text shows the time together, so it must be a whole number.
         const t = togetherTime(a, b)
-        if (t.den === 1) keep({ a, t: t.num }, makeFraction(b, 1))
+        if (t.den === 1) keep({ a, t: t.num }, aloneFromTogether(a, t.num))
       }
       for (let z = 1; z < a; z++) {
         if (question === 'firstAloneTogether') keep({ a, b, z }, togetherAfterAlone(a, b, z))
@@ -275,7 +275,13 @@ export const jointWorkTemplate: WordTemplate = {
   name: 'joint-work',
   generate(): WordProblem {
     const context = pick(CONTEXTS)
-    const question = pick(QUESTIONS)
+    // Only questions with at least one parameter set in this context's ranges.
+    const question = pick(
+      QUESTIONS.filter((q) => {
+        const sets = cachedParamSets(context, q)
+        return sets.whole.length + sets.fraction.length > 0
+      }),
+    )
     const { whole, fraction } = cachedParamSets(context, question)
     const pool = fraction.length === 0 || (whole.length > 0 && Math.random() < 0.5) ? whole : fraction
     const { params, answer } = pick(pool)

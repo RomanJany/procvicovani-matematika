@@ -3,7 +3,10 @@
 Vite + React + TypeScript single-page app, styled with Tailwind v4 and shadcn/ui (Base UI primitives, `nova` preset). Imports use the `@/` alias for `src/`.
 
 ## Deployment (`.github/workflows/deploy.yml`, `vite.config.ts`)
-Every push to `main` lints and builds the app on GitHub Actions, on the Node major in `.nvmrc`, and publishes `dist/` on GitHub Pages at https://romanjany.github.io/procvicovani-matematika/. Only the deploy job gets the Pages permissions. Vite's `base: './'` keeps asset paths relative, so the build works under that sub-path. `npm run preview:pages` (the `pages-preview` launch config) builds and then serves the app under the same sub-path locally.
+Every push to `main` lints the app, runs the generator check and builds it on GitHub Actions, on the Node major in `.nvmrc`, and publishes `dist/` on GitHub Pages at https://romanjany.github.io/procvicovani-matematika/. Only the deploy job gets the Pages permissions. Vite's `base: './'` keeps asset paths relative, so the build works under that sub-path. `npm run preview:pages` (the `pages-preview` launch config) builds and then serves the app under the same sub-path locally.
+
+## Generator check (`scripts/check-generators.mjs`)
+`npm run check:generators` loads the logic modules through Vite and generates many problems of every generated topic: division, equations, systems, and each word problem template until every variant has 1000 problems. It checks each answer independently with exact numbers, the ranges, the formatting and the Czech text (no NaN or undefined, the right plural, a non-breaking space before units), and exits with an error listing the failures.
 
 ## App (`src/App.tsx`)
 Root component and route table. `src/main.tsx` wraps it in react-router's `HashRouter`, so URLs look like `/#/nasobilka` and work on any static host.
@@ -27,7 +30,7 @@ One `Exercise` per topic, built from its logic module.
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
 - `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
 - `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
-- `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (its text and the mixed-number hint), with the answers it asks for, stacked
+- `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (exported for the generator check) (its text and the mixed-number hint), with the answers it asks for, stacked
 
 ## Menu (`src/components/Menu.tsx`)
 Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
@@ -104,7 +107,7 @@ The joint-work template: A alone takes a days (or hours), B alone b. Six context
 - the maths, each giving an exact `Fraction`: `togetherTime( a, b )`, `togetherAfterAlone( a, b, z )`, `totalAfterAlone( a, b, z )`, `aloneAfterLeaving( a, b, z )`, `totalAfterLeaving( a, b, z )`, `aloneFromTogether( a, t )`
 - six questions: days together from the start; after A worked alone z days, days together or total days; after both worked z days and B left, days A works alone or total days; and how long B would take alone (the together time shown is whole)
 - parameter sets come from trying every a, b, z in the context's range and keeping positive answers that are whole or have a denominator up to 10, computed once per context and question
-- `jointWorkTemplate`: a random context, question and parameter set, about half with a whole answer; one fraction answer "Počet dní:" or "Počet hodin:"
+- `jointWorkTemplate`: a random context, a question that has parameter sets there, and a random parameter set, about half with a whole answer; one fraction answer "Počet dní:" or "Počet hodin:"
 
 ## Czech units (`src/lib/czech.ts`)
 - `UnitForms`, `DAYS` (den / dny / dní), `HOURS` (hodinu / hodiny / hodin)
