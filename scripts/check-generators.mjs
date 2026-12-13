@@ -119,6 +119,21 @@ const UGLY_FORMULA = /(^|[^\d])[01][xy]|\+ −|− −|\+ -|NaN|undefined/
       leavesTotal: ({ a, b, z }, [{ p, q }]) => z * (a + b) * q + (p - z * q) * b === a * b * q,
       otherAlone: ({ a, t }, [{ p, q }]) => p * t + q * a * t === a * p,
     },
+    ages: {
+      olderBy: ({ d, s }, [young, old]) => old.p - young.p === d && old.p + young.p === s,
+      timesOlder: ({ k, m, n }, [child, older]) => older.p === k * child.p && older.p + n === m * (child.p + n),
+    },
+    motion: {
+      towardsTime: ({ d, v1, v2 }, [{ p, q }]) => p * (v1 + v2) === d * q,
+      towardsDistance: ({ d, v1, v2 }, [{ p, q }]) => p * (v1 + v2) === d * v1 * q,
+      catchUpTime: ({ v1, v2, z }, [{ p, q }]) => p * v2 === v1 * (p + z * q),
+      catchUpDistance: ({ v1, v2, z }, [{ p, q }]) => p * v2 === v1 * (p + z * v2 * q),
+    },
+    counting: {
+      headsAndLegs: ({ heads, legs, la, lb }, [a, b]) => a.p + b.p === heads && la * a.p + lb * b.p === legs,
+      tickets: ({ people, adultPrice, childPrice, total }, [a, c]) =>
+        a.p + c.p === people && adultPrice * a.p + childPrice * c.p === total,
+    },
   }
   for (const template of TEMPLATES) {
     const seen = new Map()

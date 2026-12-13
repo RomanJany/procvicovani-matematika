@@ -7,6 +7,25 @@ export const DAYS: UnitForms = { one: 'den', few: 'dny', other: 'dní' }
 /** Hours, as after "za" or for a duration: za 1 hodinu, 2 hodiny, 5 hodin. */
 export const HOURS: UnitForms = { one: 'hodinu', few: 'hodiny', other: 'hodin' }
 
+/** Years, as after "o" or "za" or for an age: o 1 rok, 2 roky, 5 let. */
+export const YEARS: UnitForms = { one: 'rok', few: 'roky', other: 'let' }
+
+/** How many times: 2 → "dvakrát", 3 → "třikrát", up to 6. */
+export const TIMES: Record<number, string> = {
+  2: 'dvakrát',
+  3: 'třikrát',
+  4: 'čtyřikrát',
+  5: 'pětkrát',
+  6: 'šestkrát',
+}
+
+const moneyFormat = new Intl.NumberFormat('cs-CZ')
+
+/** An amount in crowns with Czech digit grouping: 6900 → "6 900 Kč". */
+export function formatCrowns(amount: number): string {
+  return `${moneyFormat.format(amount)}\u00a0Kč`
+}
+
 const pluralRules = new Intl.PluralRules('cs')
 
 /**
