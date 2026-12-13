@@ -1,3 +1,5 @@
+import { checkTyped, type AnswerStatus } from '@/lib/answer'
+
 /** A multiplication problem: a × b. */
 export type Problem = { a: number; b: number }
 
@@ -27,17 +29,11 @@ export function generateProblem(previous?: Problem): Problem {
   return problem
 }
 
-/** How the typed digits relate to a problem's answer. */
-export type AnswerStatus = 'incomplete' | 'correct' | 'wrong'
-
 /**
  * Compares the typed digits with a × b. The input is 'wrong' as soon as
  * it can no longer become the answer: for 7 × 9 = 63, "" and "6" are
  * 'incomplete', "63" is 'correct', and "5", "64" or "630" are 'wrong'.
  */
 export function checkAnswer(problem: Problem, input: string): AnswerStatus {
-  const answer = String(problem.a * problem.b)
-  if (input === answer) return 'correct'
-  if (answer.startsWith(input)) return 'incomplete'
-  return 'wrong'
+  return checkTyped(String(problem.a * problem.b), input)
 }

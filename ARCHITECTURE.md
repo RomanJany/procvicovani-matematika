@@ -37,12 +37,17 @@ Pure functions for multiplication problems, with no React or UI code.
 - `Problem`: `{ a, b }`, meaning a × b
 - `MIN_FACTOR`, `MAX_FACTOR`: the factor range, 2–10
 - `generateProblem( previous? )`: random problem in the range that never repeats `previous`, in either order
-- `checkAnswer( problem, input )`: `'correct'`, `'incomplete'` while the digits can still become the answer, or `'wrong'` as soon as they can't
+- `checkAnswer( problem, input )`: the typed digits checked against `a × b` through Answer check's `checkTyped`
 
 ## Round logic (`src/lib/round.ts`)
 Pure helpers for the timed round, with no React or UI code.
 - `ROUND_LENGTH`: correct answers needed to finish a round, 10
 - `formatSeconds( ms )`: a duration as Czech text with two decimals, e.g. `"12,35 s"`
+
+## Answer check (`src/lib/answer.ts`)
+Compares typed text with an answer's one correct spelling, for every kind of answer, with no React or UI code.
+- `AnswerStatus`: `'incomplete' | 'correct' | 'wrong'`
+- `checkTyped( expected, input )`: `'correct'` on an exact match, `'incomplete'` while `expected` still starts with the input, otherwise `'wrong'`
 
 ## Fraction logic (`src/lib/fraction.ts`)
 Exact fractions for answers that aren't whole numbers, with no React or UI code and no floats.
