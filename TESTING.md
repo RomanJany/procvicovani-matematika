@@ -150,6 +150,25 @@
 - Expected: only whole numbers in the equations; never "1x", "0y" or "+ −5"; minus signs are the long −; the coefficients vary, not always the same size in both rows; the same system never comes twice in a row, also not with its rows swapped
 - Last tested: never
 
+## Word problems
+### Slovní úlohy shows a story and a labelled answer
+- Start: the menu
+- Steps: click "Slovní úlohy"
+- Expected: "Vyřešeno: 0", a Czech story about two workers (or machines, or pool inlets) and a question, the mixed-number hint, and an answer labelled "Počet dní:" or "Počet hodin:" with fraction boxes
+- Last tested: never
+
+### A joint-work answer
+- Start: Slovní úlohy with, e.g., "Nová tiskárna vytiskne letáky sama za 7 hodin, stará tiskárna sama za 9 hodin. Nejdřív tiskne 1 hodinu jen nová tiskárna, potom se zapne i stará. Za kolik hodin od začátku jsou letáky vytištěné?" (= 4 3/8)
+- Steps: type 4, space, 3, /, 8
+- Expected: the next word problem appears and "Vyřešeno: 1"
+- Last tested: never
+
+### The texts read correctly
+- Start: Slovní úlohy open
+- Steps: go through about 20 problems
+- Expected: all six stories and all question kinds turn up (together from the start, one starts alone, one leaves, how long one would take alone); numbers and units agree in Czech ("1 den", "3 dny", "5 dní", "1 hodinu", "2 hodiny", "6 hodin") and never split across two lines; no "NaN" or "undefined"; the faster one (mistr, velký bagr, babička, nová tiskárna) is always faster
+- Last tested: never
+
 ## Answer typing (Malá násobilka)
 ### Page opens with a problem and the answer ready
 - Start: open Malá násobilka from the menu and press Start

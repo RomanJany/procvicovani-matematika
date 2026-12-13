@@ -3,6 +3,7 @@ import { division } from '@/topics/division'
 import { equations } from '@/topics/equations'
 import { multiplication } from '@/topics/multiplication'
 import { systems } from '@/topics/systems'
+import { wordProblems } from '@/topics/wordProblems'
 
 /** One exercise the app offers: its address, its name and its topic. */
 export type ExerciseRoute = {
@@ -38,4 +39,5 @@ export const exercises: ExerciseRoute[] = [
   route({ path: '/deleni', title: 'Dělení', exercise: division, timed: true }),
   route({ path: '/rovnice', title: 'Rovnice', exercise: equations, timed: false }),
   route({ path: '/soustavy', title: 'Soustavy rovnic', exercise: systems, timed: false }),
+  route({ path: '/slovni-ulohy', title: 'Slovní úlohy', exercise: wordProblems, timed: false }),
 ]

@@ -14,7 +14,7 @@ Root component and route table. `src/main.tsx` wraps it in react-router's `HashR
 ## Exercises (`src/exercises.ts`)
 The one list of exercises the app offers, in menu order. Menu and the routes in App are both built from it, so a new exercise is one entry here plus its topic.
 - `ExerciseRoute`: `{ path, title, exercise, timed }`; `title` is the menu label and the tab title, `exercise` the topic, `timed` picks a timed round of 10 or practice without a timer
-- `exercises`: the list (see Topics): Malá násobilka `/nasobilka` and Dělení `/deleni` timed, Rovnice `/rovnice` and Soustavy rovnic `/soustavy` without a timer
+- `exercises`: the list (see Topics): Malá násobilka `/nasobilka` and Dělení `/deleni` timed, Rovnice `/rovnice`, Soustavy rovnic `/soustavy` and Slovní úlohy `/slovni-ulohy` without a timer
 
 ## Exercise interface (`src/lib/exercise.ts`)
 The shape every topic has, as data, so one loop shows any topic. Types only.
@@ -27,6 +27,7 @@ One `Exercise` per topic, built from its logic module.
 - `division.tsx`: `division`, dividend : divisor with one fraction answer, inline
 - `equations.tsx`: `equations`, a linear equation (Math text) with a hint to write reduced mixed numbers, and one fraction answer `x =`, stacked
 - `systems.tsx`: `systems`, two equations joined by a brace, the mixed-number hint, and two fraction answers `x =` and `y =`, stacked
+- `wordProblems.tsx`: `wordProblems`, a word problem from the templates in `TEMPLATES` (its text and the mixed-number hint), with the answers it asks for, stacked
 
 ## Menu (`src/components/Menu.tsx`)
 Start screen with the tab title and heading "Procvičování matematiky" and one big link button per entry in Exercises.
@@ -91,6 +92,23 @@ Pure functions for linear equations in x, with no React or UI code. Every equati
 Pure functions for systems of two linear equations, with no React or UI code.
 - `LinearSystem`: `{ rows, x, y }`, the two equations as text and the one solution
 - `generateSystem( previous? )`: x and y first (the equation solution mix), then coefficients (1–5 for a whole value, else a small multiple of its denominator) with a1·b2 − a2·b1 ≠ 0, then the right-hand sides; never the same as `previous`, also with the rows swapped
+
+## Word problems (`src/lib/wordProblem.ts`)
+The template system for word problems, with no React or UI code: each template keeps its maths apart from its Czech texts.
+- `WordProblem`: `{ template, variant, text, fields, answers, params }`, the text, the answers labelled by meaning and their spellings, and the numbers it was built from
+- `WordTemplate`: `{ name, generate() }`
+- `generateWordProblem( templates, previous? )`: a problem from a random template, never the same text as `previous`
+
+## Joint work (`src/lib/jointWork.ts`)
+The joint-work template: A alone takes a days (or hours), B alone b. Six contexts (mistr a učeň, malíři, bazén a dva přívody, bagry, babička a vnučka, tiskárny), each with its own Czech texts and ranges (a ≤ 20 and b ≤ 40 days, or a ≤ 12 and b ≤ 24 hours; a < b where A is the faster one).
+- the maths, each giving an exact `Fraction`: `togetherTime( a, b )`, `togetherAfterAlone( a, b, z )`, `totalAfterAlone( a, b, z )`, `aloneAfterLeaving( a, b, z )`, `totalAfterLeaving( a, b, z )`, `aloneFromTogether( a, t )`
+- six questions: days together from the start; after A worked alone z days, days together or total days; after both worked z days and B left, days A works alone or total days; and how long B would take alone (the together time shown is whole)
+- parameter sets come from trying every a, b, z in the context's range and keeping positive answers that are whole or have a denominator up to 10, computed once per context and question
+- `jointWorkTemplate`: a random context, question and parameter set, about half with a whole answer; one fraction answer "Počet dní:" or "Počet hodin:"
+
+## Czech units (`src/lib/czech.ts`)
+- `UnitForms`, `DAYS` (den / dny / dní), `HOURS` (hodinu / hodiny / hodin)
+- `withUnit( n, forms )`: the number and the right form via `Intl.PluralRules('cs')`, joined by a non-breaking space, e.g. "3 dny"
 
 ## Formula formatting (`src/lib/formula.ts`)
 Writes formulas the way a textbook would, with no React or UI code.
