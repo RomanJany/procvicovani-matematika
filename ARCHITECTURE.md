@@ -51,6 +51,7 @@ Edits and checks the typed answer text for every kind of answer, with no React o
 - `AnswerKind`: `'whole'` (digits only) or `'fraction'` (also `-`, space and `/`)
 - `AnswerKey`: a digit, `'-'`, `' '`, `'/'` or `'Backspace'`
 - `applyKey( text, key, kind )`: the text after one key press, edited only at its end; a key that isn't allowed there leaves it unchanged (at most 3 digits per part, `-` only first, one space before `/`, one `/`)
+- `keyFromKeyboard( eventKey )`: a physical key press as an `AnswerKey` (digits, the Czech number row `+ěščřžýáíé`, `-` or `−`, space, `/`, Backspace), or `null` for anything else, Enter included
 
 ## Fraction logic (`src/lib/fraction.ts`)
 Exact fractions for answers that aren't whole numbers, with no React or UI code and no floats.

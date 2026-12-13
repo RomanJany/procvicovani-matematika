@@ -24,7 +24,7 @@ export type AnswerKey = Digit | '-' | ' ' | '/' | 'Backspace'
 /** Most digits in one part of an answer: whole part, numerator or denominator. */
 const MAX_PART_DIGITS = 3
 
-function isDigit(key: AnswerKey): key is Digit {
+function isDigit(key: string): key is Digit {
   return key.length === 1 && key >= '0' && key <= '9'
 }
 
@@ -57,5 +57,46 @@ export function applyKey(text: string, key: AnswerKey, kind: AnswerKind): string
       return afterDigit && !text.includes(' ') && !text.includes('/') ? text + ' ' : text
     case '/':
       return afterDigit && !text.includes('/') ? text + '/' : text
+  }
+}
+
+/**
+ * What the Czech keyboard's number row types without Shift, by digit,
+ * so a child can type answers there and not only with Shift or the
+ * numeric keypad.
+ */
+const CZECH_NUMBER_ROW = new Map<string, Digit>([
+  ['+', '1'],
+  ['ě', '2'],
+  ['š', '3'],
+  ['č', '4'],
+  ['ř', '5'],
+  ['ž', '6'],
+  ['ý', '7'],
+  ['á', '8'],
+  ['í', '9'],
+  ['é', '0'],
+])
+
+/**
+ * The AnswerKey for a physical key press, from its KeyboardEvent.key,
+ * or null for any other key: '7' and 'ý' → '7', '-' and '−' → '-',
+ * ' ', '/' and 'Backspace' as they are; 'Enter', 'a' or 'Shift' → null.
+ * Enter is left to the caller, which clears the answer.
+ */
+export function keyFromKeyboard(eventKey: string): AnswerKey | null {
+  if (isDigit(eventKey)) return eventKey
+  const czechDigit = CZECH_NUMBER_ROW.get(eventKey)
+  if (czechDigit !== undefined) return czechDigit
+  switch (eventKey) {
+    case '-':
+    case '−':
+      return '-'
+    case ' ':
+    case '/':
+    case 'Backspace':
+      return eventKey
+    default:
+      return null
   }
 }
