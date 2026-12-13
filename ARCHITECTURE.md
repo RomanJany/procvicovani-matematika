@@ -37,17 +37,20 @@ Pure functions for multiplication problems, with no React or UI code.
 - `Problem`: `{ a, b }`, meaning a × b
 - `MIN_FACTOR`, `MAX_FACTOR`: the factor range, 2–10
 - `generateProblem( previous? )`: random problem in the range that never repeats `previous`, in either order
-- `checkAnswer( problem, input )`: the typed digits checked against `a × b` through Answer check's `checkTyped`
+- `checkAnswer( problem, input )`: the typed digits checked against `a × b` through Typed answer's `checkTyped`
 
 ## Round logic (`src/lib/round.ts`)
 Pure helpers for the timed round, with no React or UI code.
 - `ROUND_LENGTH`: correct answers needed to finish a round, 10
 - `formatSeconds( ms )`: a duration as Czech text with two decimals, e.g. `"12,35 s"`
 
-## Answer check (`src/lib/answer.ts`)
-Compares typed text with an answer's one correct spelling, for every kind of answer, with no React or UI code.
+## Typed answer (`src/lib/answer.ts`)
+Edits and checks the typed answer text for every kind of answer, with no React or UI code. Both the physical keyboard and the on-screen keypad go through `applyKey`.
 - `AnswerStatus`: `'incomplete' | 'correct' | 'wrong'`
 - `checkTyped( expected, input )`: `'correct'` on an exact match, `'incomplete'` while `expected` still starts with the input, otherwise `'wrong'`
+- `AnswerKind`: `'whole'` (digits only) or `'fraction'` (also `-`, space and `/`)
+- `AnswerKey`: a digit, `'-'`, `' '`, `'/'` or `'Backspace'`
+- `applyKey( text, key, kind )`: the text after one key press, edited only at its end; a key that isn't allowed there leaves it unchanged (at most 3 digits per part, `-` only first, one space before `/`, one `/`)
 
 ## Fraction logic (`src/lib/fraction.ts`)
 Exact fractions for answers that aren't whole numbers, with no React or UI code and no floats.
