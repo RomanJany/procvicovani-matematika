@@ -102,7 +102,7 @@ Pure functions for systems of two linear equations, with no React or UI code.
 
 ## Word problems (`src/lib/wordProblem.ts`)
 The template system for word problems, with no React or UI code: each template keeps its maths apart from its Czech texts.
-- `WordProblem`: `{ template, variant, text, fields, answers, params }`, the text, the answers labelled by meaning and their spellings, and the numbers it was built from
+- `WordProblem`: `{ template, variant, text, fields, answers, params, hints }`, the text, the answers labelled by meaning and their spellings, the numbers it was built from, and the Nápověda hints (`MathPart[][]`, one line of text and fractions each: who x is, the story's facts as maths, then the equation or system, never the result)
 - `WordTemplate`: `{ name, generate() }`
 - `generateWordProblem( templates, previous? )`: a problem from a random template, never the same text as `previous`
 
@@ -117,6 +117,7 @@ The joint-work template: A alone takes a days (or hours), B alone b. Six context
 The ages template, solved with an equation; every age asked for is at least 5, so "let" fits after the answer.
 - older by d with the sum of both ages (two siblings, either older), or k times older now and m times older in n years (a parent or grandparent and a child, worked backwards from the child's age so n is whole, the gap realistic and nobody too old in n years)
 - `agesTemplate`: two whole answers labelled by name, e.g. "Jana:" … "let"
+- hints: older by d gives three (the younger one has x let, the older one x + d, then x + (x + d) = sum); times older has none yet
 
 ## Motion problems (`src/lib/motion.ts`)
 The motion template, solved with an equation.

@@ -86,6 +86,12 @@ Single-page React app for practising maths: the multiplication table, division, 
   - From a note (noted during: Menu step)
   - Decision (Claude, autonomous run): an icon button in the top-right corner of every screen (moon in the light theme, sun in the dark one); the choice is saved in localStorage, and until one is chosen the system's preference is followed; an inline script in index.html sets the theme before the first paint
   - Review (autonomous run): fixed a possible light flash before the bundle loads, the fixed button covering long word problems on phones (now scrolls with the page), buttons fading instead of switching at once, and not following system or other-tab changes; kept as decided: on exercise screens the button is mouse-only, like Menu
+- [ ] Slovní úlohy offer a Nápověda that shows how to set up the equation or system
+  - Decision: a "Nápověda" button under the problem shows one more hint per press, written for this exact problem: what x (and y) stands for, each sentence written as maths, then the whole equation or system. The child still solves it; the hints never show the result. Each template writes its hints together with its text.
+  - Decision: only Slovní úlohy get hints; Rovnice and Soustavy rovnic don't.
+  - Decision: Slovní úlohy stays one menu entry that mixes every type, with no entry per type.
+  - Decision: `WordProblem.hints` is `MathPart[][]`: each hint is one line of text and drawn fractions, shown with MathText; each template writes as many hints as it needs, in its own order.
+  - Decision: joint work hints use the work done in x days, as at the child's school: za 1 den mistr udělá 1/6 práce, za x dní x/6, so x/6 + x/12 = 1.
 
 ## Open questions
 

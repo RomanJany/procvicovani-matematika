@@ -148,6 +148,7 @@ function towardsProblem(): WordProblem {
         : [{ label: 'Počet hodin:', kind: 'fraction' }],
       answers: [askDistance ? String(d1) : formatMixed(t)],
       params: { d, v1, v2 },
+      hints: [],
     }
   }
 }
@@ -180,6 +181,7 @@ function catchUpProblem(): WordProblem {
         : [{ label: 'Počet hodin:', kind: 'fraction' }],
       answers: [askDistance ? String(distance) : formatMixed(t)],
       params: { v1, v2, z },
+      hints: [],
     }
   }
 }

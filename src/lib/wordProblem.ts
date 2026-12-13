@@ -1,4 +1,5 @@
 import type { AnswerField } from '@/lib/exercise'
+import type { MathPart } from '@/lib/formula'
 
 /** One word problem as shown: its text, the answers it asks for and their spellings. */
 export type WordProblem = {
@@ -14,6 +15,12 @@ export type WordProblem = {
   answers: string[]
   /** The numbers the problem was built from, e.g. { a: 6, b: 12, z: 3 }. */
   params: Record<string, number>
+  /**
+   * The Nápověda hints, shown one more per press: who x (and y) is, the
+   * facts of the story written as maths, then the equation or system.
+   * Each hint is one line of text and fractions. They never give the result.
+   */
+  hints: MathPart[][]
 }
 
 /**

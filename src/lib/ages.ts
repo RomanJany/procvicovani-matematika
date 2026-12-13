@@ -45,6 +45,11 @@ function olderByProblem(): WordProblem {
     ],
     answers: [String(young), String(young + d)],
     params: { d, s },
+    hints: [
+      [`Řekněme, že ${younger.nom} má x\u00a0let.`],
+      [`${older.nom} je o ${withUnit(d, YEARS)} starší, má tedy x + ${d}\u00a0let.`],
+      [`Dohromady je jim ${withUnit(s, YEARS)}: x + (x + ${d}) = ${s}`],
+    ],
   }
 }
 
@@ -75,6 +80,7 @@ function timesOlderProblem(): WordProblem {
       ],
       answers: [String(child), String(older)],
       params: { k, m, n },
+      hints: [],
     }
   }
 }

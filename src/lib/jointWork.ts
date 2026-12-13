@@ -292,6 +292,7 @@ export const jointWorkTemplate: WordTemplate = {
       fields: [{ label: `Počet ${context.unitLabel}:`, kind: 'fraction' }],
       answers: [formatMixed(answer)],
       params,
+      hints: [],
     }
   },
 }

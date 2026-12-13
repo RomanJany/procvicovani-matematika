@@ -57,6 +57,7 @@ function headsProblem(): WordProblem {
     ],
     answers: [String(a), String(b)],
     params: { heads, legs, la: context.legs[0], lb: context.legs[1] },
+    hints: [],
   }
 }
 
@@ -103,6 +104,7 @@ function ticketProblem(): WordProblem {
     ],
     answers: [String(adults), String(children)],
     params: { people, adultPrice, childPrice, total },
+    hints: [],
   }
 }
 
