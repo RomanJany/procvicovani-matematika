@@ -100,3 +100,35 @@ export function keyFromKeyboard(eventKey: string): AnswerKey | null {
       return null
   }
 }
+
+/** Which part of a fraction answer the next digit goes into. */
+export type AnswerPart = 'whole' | 'num' | 'den'
+
+/** A typed fraction answer split into the parts its boxes show. */
+export type TypedParts = {
+  negative: boolean
+  whole: string
+  num: string
+  den: string
+  active: AnswerPart
+}
+
+/**
+ * Splits typed text into the parts shown in the fraction boxes: digits
+ * go into the whole part until a space moves on to the numerator, and
+ * '/' moves on to the denominator. Typed without a whole part, "3/7"
+ * puts the 3 in the numerator: "-1 2/3" → negative, whole "1", num "2",
+ * den "3"; "3/7" → whole "", num "3", den "7"; "1 " → active 'num'.
+ */
+export function splitTyped(text: string): TypedParts {
+  const negative = text.startsWith('-')
+  const rest = negative ? text.slice(1) : text
+  const space = rest.indexOf(' ')
+  const whole = space === -1 ? (rest.includes('/') ? '' : rest) : rest.slice(0, space)
+  const fraction = space === -1 ? (rest.includes('/') ? rest : '') : rest.slice(space + 1)
+  const slash = fraction.indexOf('/')
+  const num = slash === -1 ? fraction : fraction.slice(0, slash)
+  const den = slash === -1 ? '' : fraction.slice(slash + 1)
+  const active: AnswerPart = slash !== -1 ? 'den' : space !== -1 ? 'num' : 'whole'
+  return { negative, whole, num, den, active }
+}
