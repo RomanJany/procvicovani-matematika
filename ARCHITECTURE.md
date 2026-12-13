@@ -32,6 +32,10 @@ The Malá násobilka screen. Holds the round's phase (`ready` → `running` → 
 Shows one problem at a time, with a digits-only input (at most 3 digits) to its right that takes focus back whenever it loses it. The Czech keyboard's number row without Shift (`+ěščřžýáíé`) types digits too; other characters are blocked before they're inserted, so the cursor never jumps. Holds its own state: the current problem and the typed digits. Uses Problem logic on every keystroke: a correct answer shows the next problem right away, a wrong one turns the typed digits red (the border stays normal), and Enter clears the input.
 - `PracticeLoop({ onCorrect? })`: `onCorrect` is called after each correct answer
 
+## Keypad (`src/components/Keypad.tsx`)
+On-screen keypad for typing answers on phones and tablets; it holds no state.
+- `Keypad({ kind, onKey, onEnter })`: phone-style 1–9, then ⌫ 0 ↵, plus a top row − ␣ / when `kind` is `'fraction'`; each key calls `onKey` with an `AnswerKey`, ↵ calls `onEnter`, and pressing a key doesn't move focus off the answer input
+
 ## Problem logic (`src/lib/problem.ts`)
 Pure functions for multiplication problems, with no React or UI code.
 - `Problem`: `{ a, b }`, meaning a × b
